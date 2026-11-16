@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
-using Utilities;
 
 using WebApplication1.Data;
 using WebApplication1.Model;
@@ -54,55 +48,55 @@ namespace WebApplication1
             }
         }
 
-private void LoadRestaurant(int restaurantId)
-{
-    RestaurantDB restaurantDB = new RestaurantDB();
-    Restaurant restaurant = restaurantDB.GetRestaurant(restaurantId);
-
-    if (restaurant != null)
-    {
-        lblRestaurant.Text = restaurant.RestaurantName;
-        lblAddress.Text = restaurant.Address;
-
-        lblCity.Text = restaurant.City + ", " + restaurant.State + " " + restaurant.ZipCode;
-
-        lblDescription.Text = restaurant.Description;
-        lblPhone.Text = restaurant.Phone;
-        lblOwner.Text = restaurant.OwnerName;
-        lblHours.Text = restaurant.Hours;
-
-        //imgRestaurant.ImageUrl = row["ImageURL"].ToString();
-        string imageUrl = restaurant.ImageURL;
-
-        if (imageUrl != "")
+        private void LoadRestaurant(int restaurantId)
         {
-            imgRestaurant.ImageUrl = imageUrl;
-            imgRestaurant.Visible = true;
-        }
-        else
-        {
-            imgRestaurant.Visible = false;
-        }
+            RestaurantDB restaurantDB = new RestaurantDB();
+            Restaurant restaurant = restaurantDB.GetRestaurant(restaurantId);
 
-        hlWebsite.NavigateUrl = restaurant.WebsiteURL;
-        hlWebsite.Text = "Website";
+            if (restaurant != null)
+            {
+                lblRestaurant.Text = restaurant.RestaurantName;
+                lblAddress.Text = restaurant.Address;
 
-        //hlSocial.NavigateUrl = row["SocialMediaURL"].ToString();
-        //hlSocial.Text = "Social Media";
-        string socialUrl = restaurant.SocialMediaURL;
+                lblCity.Text = restaurant.City + ", " + restaurant.State + " " + restaurant.ZipCode;
 
-        if (socialUrl != "")
-        {
-            hlSocial.NavigateUrl = socialUrl;
-            hlSocial.Text = "Social Media";
-            hlSocial.Visible = true;
+                lblDescription.Text = restaurant.Description;
+                lblPhone.Text = restaurant.Phone;
+                lblOwner.Text = restaurant.OwnerName;
+                lblHours.Text = restaurant.Hours;
+
+                //imgRestaurant.ImageUrl = row["ImageURL"].ToString();
+                string imageUrl = restaurant.ImageURL;
+
+                if (imageUrl != "")
+                {
+                    imgRestaurant.ImageUrl = imageUrl;
+                    imgRestaurant.Visible = true;
+                }
+                else
+                {
+                    imgRestaurant.Visible = false;
+                }
+
+                hlWebsite.NavigateUrl = restaurant.WebsiteURL;
+                hlWebsite.Text = "Website";
+
+                //hlSocial.NavigateUrl = row["SocialMediaURL"].ToString();
+                //hlSocial.Text = "Social Media";
+                string socialUrl = restaurant.SocialMediaURL;
+
+                if (socialUrl != "")
+                {
+                    hlSocial.NavigateUrl = socialUrl;
+                    hlSocial.Text = "Social Media";
+                    hlSocial.Visible = true;
+                }
+                else
+                {
+                    hlSocial.Visible = false;
+                }
+            }
         }
-        else
-        {
-            hlSocial.Visible = false;
-        }
-    }
-}
 
         private void LoadCuisine(int restaurantId)
         {

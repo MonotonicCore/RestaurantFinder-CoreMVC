@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using WebApplication1.Data;
 using WebApplication1.Helpers;
@@ -46,11 +42,11 @@ namespace WebApplication1
                 return;
             }
 
-            int restaurantId =Convert.ToInt32(restaurantData.Tables[0].Rows[0]["RestaurantId"]);
+            int restaurantId = Convert.ToInt32(restaurantData.Tables[0].Rows[0]["RestaurantId"]);
 
             ReviewDB reviewDB = new ReviewDB();
 
-            DataSet reviewData =reviewDB.GetReviews(restaurantId);
+            DataSet reviewData = reviewDB.GetReviews(restaurantId);
 
             if (reviewData.Tables[0].Rows.Count == 0)
             {

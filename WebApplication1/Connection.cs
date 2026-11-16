@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Utilities
 {
@@ -16,7 +12,7 @@ namespace Utilities
         String SqlConnectString = "server=127.0.0.1,5555;Database=YOUR_DATABASE_HERE;User id=YOUR_USERNAME_HERE;Password=YOUR_PASSWORD_HERE; TrustServerCertificate=true";
 
         // Home Connection String - used for working from home using SSH Tunneling.
-        
+
 
         SqlConnection myConnectionSql;
         SqlCommand objCmd;
@@ -170,7 +166,7 @@ namespace Utilities
             ds = myDataSet;
 
             return myDataSet;
-            
+
         }
 
         public DataRow GetRow(DataSet theDataSet, int theRow)
@@ -207,7 +203,7 @@ namespace Utilities
         {
             // Input parameter is a DataSet. This function is used to Commit
             // the Dataset to the Data Source when updating a disconnected ds.
-            
+
             SqlDataAdapter myDataAdapter = new SqlDataAdapter();
             myDataAdapter.Update(theDataSet);
         }

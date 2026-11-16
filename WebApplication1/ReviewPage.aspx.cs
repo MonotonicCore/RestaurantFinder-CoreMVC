@@ -1,16 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Data;
-using System.Data.SqlClient;
-using Utilities;
-
 using WebApplication1.Data;
-using WebApplication1.Model;
 using WebApplication1.Helpers;
+using WebApplication1.Model;
 
 namespace WebApplication1
 {

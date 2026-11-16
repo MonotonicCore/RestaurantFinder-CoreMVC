@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 using WebApplication1.Data;
 using WebApplication1.Model;
@@ -29,7 +24,7 @@ namespace WebApplication1
 
             user.Username = txtUsername.Text.Trim();
             user.Password = txtPassword.Text.Trim();
-            user.Email    = txtEmail.Text.Trim();
+            user.Email = txtEmail.Text.Trim();
             user.UserType = ddlUserType.SelectedValue;
 
             UserDB userDB = new UserDB();
@@ -40,7 +35,7 @@ namespace WebApplication1
             {
                 Response.Redirect("LoginPage.aspx");
             }
-           
+
             lblError.Text = "Unable to create account";
         }
 

@@ -13,8 +13,8 @@ namespace WebApplication1.Data
             DBConnect db = new DBConnect();
 
             SqlCommand cmd = new SqlCommand("sp_ReservationAdd");
-            cmd.CommandType = CommandType.StoredProcedure;
 
+            cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@RestaurantID", reservation.RestaurantID);
 
             if (reservation.UserID.HasValue)
