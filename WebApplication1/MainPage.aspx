@@ -361,7 +361,7 @@
             </asp:CheckBoxList>
 
             </section>
-            </div>
+        </div>
 
             <main>
             <section id="restaurantSection">
