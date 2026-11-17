@@ -2,17 +2,32 @@
     ViewData["Title"] = "Home Page";
 }
 
-<!-- https://learn.microsoft.com/en-us/aspnet/core/mvc/views/layout?view=aspnetcore-8.0 -->
+<!-- LAYOUT https://learn.microsoft.com/en-us/aspnet/core/mvc/views/layout?view=aspnetcore-8.0 -->
+
+<!-- MVC VIEW from Data https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview?view=aspnetcore-8.0 -->
+<!-- MVC & RAZOR (combine for dyn display ) https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-8.0 -->
 
 @section Styles {
     <link rel="stylesheet" href="~/css/MainPage.css" asp-append-version="true" />
 }
 
+@model List<RestaurantFinderCore.Models.Restaurant>
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Restaurant Finder</p>
     
+
+    <!-- testing dyn display -->
+    <div class="RestaurantList">
+        @foreach (var Restaurant in Model)
+        {
+            <div class="RestaurantCard">
+                <h2>@Restaurant.RestaurantName</h2>
+                <p>@Restaurant.City, @Restaurant.State</p>
+            </div>
+        }
+    </div>
     
 
 </div>

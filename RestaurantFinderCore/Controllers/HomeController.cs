@@ -15,7 +15,19 @@ namespace RestaurantFinderCore.Controllers
 
         public IActionResult MainPage()
         {
-            return View();
+            List<Restaurant> restaurants = new List<Restaurant>();
+
+
+            // temp for testing data.
+            restaurants.Add(new Restaurant
+            {
+                RestaurantID = 31,
+                RestaurantName = "Test Restaurant",
+                City = "Philadelphia",
+                State = "PA"
+            });
+
+            return View(restaurants);
         }
 
         public IActionResult Privacy()
