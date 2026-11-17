@@ -3,6 +3,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// before build, this code connect to db, dont touch this.
+// your DB code will have cosntructor dependency injection ( it just means this.db = db , and it will work.)
+builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
+
+// list the Data object according, this should be easily organized :)
+builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
