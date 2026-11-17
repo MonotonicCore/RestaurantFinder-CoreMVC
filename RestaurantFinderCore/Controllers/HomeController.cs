@@ -13,7 +13,7 @@ namespace RestaurantFinderCore.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public IActionResult MainPage()
         {
             return View();
         }
