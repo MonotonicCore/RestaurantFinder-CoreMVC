@@ -52,6 +52,36 @@ namespace RestaurantFinderCore.Data
 
             return restaurants;
         }
+    public Restaurant? GetRestaurantByID(int id)
+        {
+            SqlCommand cmd = new SqlCommand("sp_GetRestaurantByID");
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@RestaurantID", id);
 
+            DataSet ds = db.GetDataSet(cmd);
+
+            if (ds.Tables[0].Rows.Count == 0)
+            {
+                return null;
+            }
+
+            DataRow row = ds.Tables[0].Rows[0];
+
+            Restaurant restaurant = new Restaurant();
+
+            restaurant.RestaurantID = Convert.ToInt32(row["RestaurantID"]);
+            restaurant.RestaurantName = row["RestaurantName"].ToString() ?? "";
+            restaurant.Address = row["Address"].ToString() ?? "";
+            restaurant.City = row["City"].ToString() ?? "";
+            restaurant.State = row["State"].ToString() ?? "";
+            restaurant.ZipCode = row["ZipCode"].ToString() ?? "";
+            restaurant.Description = row["Description"].ToString() ?? "";
+            restaurant.Phone = row["Phone"].ToString() ?? "";
+            restaurant.WebsiteURL = row["WebsiteURL"].ToString() ?? "";
+            restaurant.Hours = row["Hours"].ToString() ?? "";
+            restaurant.ImageURL = row["ImageURL"].ToString() ?? "";
+
+            return restaurant;
+        }
     }
 }

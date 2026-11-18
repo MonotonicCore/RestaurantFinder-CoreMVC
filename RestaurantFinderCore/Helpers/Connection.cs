@@ -10,7 +10,7 @@ namespace RestaurantFinderCore.Helpers
     public class DBConnect
     {
         // Main Connection String - used for the published web application and project submissions.
-        //String SqlConnectString = "server=127.0.0.1,5555;Database=YOUR_DATABASE_HERE;User id=YOUR_USERNAME_HERE;Password=YOUR_PASSWORD_HERE; TrustServerCertificate=true";
+        String SqlConnectString = "server=127.0.0.1,5555;Database=YOUR_DATABASE_HERE;User id=YOUR_USERNAME_HERE;Password=YOUR_PASSWORD_HERE; TrustServerCertificate=true";
 
         // Home Connection String - used for working from home using SSH Tunneling.
 
