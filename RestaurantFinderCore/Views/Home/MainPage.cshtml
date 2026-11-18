@@ -36,18 +36,20 @@
                          alt="@restaurant.RestaurantName" />
                 }
 
-                <div class="ratingBox">
+                <div class="RestaurantRating">
                     <p>Overall: @(card.OverallRating == null ? "No ratings" : string.Format("{0:0.0}", card.OverallRating))</p>
                     <p>Food: @(card.FoodRating == null ? "No ratings" : string.Format("{0:0.0}", card.FoodRating))</p>
                     <p>Service: @(card.ServiceRating == null ? "No ratings" : string.Format("{0:0.0}", card.ServiceRating))</p>
                     <p>Price: @(card.PriceRating == null ? "No ratings" : string.Format("{0:0.0}", card.PriceRating))</p>
                 </div>
 
+                <div class="RestaurantDesc">
+
                 <p>@restaurant.City, @restaurant.State</p>
-
                 <p>@restaurant.Description</p>
-
                 <p>@restaurant.Hours</p>
+
+                </div>
 
                 <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID">
                     View Restaurant

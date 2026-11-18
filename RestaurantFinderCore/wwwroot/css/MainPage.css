@@ -1,2 +1,18 @@
 ﻿body {
+
+}
+
+.RestaurantList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.RestaurantCard {
+    padding: 18px;
+    width: 300px;
+    height: 500px;
+    margin: 30px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
