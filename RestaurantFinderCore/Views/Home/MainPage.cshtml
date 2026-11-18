@@ -7,18 +7,45 @@
 <!-- MVC & RAZOR (combine for dyn display ) https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-8.0 -->
 <!-- adonet https://learn.microsoft.com/en-us/sql/connect/ado-net/quickstart-asp-net-core-sql-client?view=sql-server-ver17 -->
 <!-- NuGet pack to Microsoft.Data.SqlClient -->
-@section Styles {
-    <link rel="stylesheet" href="~/css/MainPage.css" asp-append-version="true" />
-}
+
 
 <!-- model List<RestaurantFinderCore.Models.Restaurant> -->
 @model List<RestaurantFinderCore.Models.RestaurantCardViewModel>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Restaurant Finder</p>
+<!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover -->
+@section Styles {
+    <link rel="stylesheet" href="~/css/MainPage.css" asp-append-version="true" />
+}
 
-    <!-- testing dyn display -->
+<div class="text-center">
+
+    
+
+    <div class="RestaurantBanner">
+
+        <h1 class="display-4">Welcome</h1>
+        <p>Restaurant Finder</p>
+
+        <!-- temp, adding complete field after -->
+        <div class="RestaurantFindSection">
+            <h2>Find Your Next Restaurant</h2>
+
+            <form asp-controller="Home" asp-action="MainPage" method="get">
+                <input type="text" name="city" placeholder="City" />
+                <input type="text" name="state" placeholder="State" />
+
+                <select name="cuisines">
+                    <option value="">All Cuisines</option>
+                    <option value="Chinese">Chinese</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Japanese">Japanese</option>
+                </select>
+
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
 
     <div class="RestaurantList">
         @foreach (var card in Model)
@@ -37,6 +64,7 @@
                 }
 
                 <div class="RestaurantRating">
+                    
                     <p>Overall: @(card.OverallRating == null ? "No ratings" : string.Format("{0:0.0}", card.OverallRating))</p>
                     <p>Food: @(card.FoodRating == null ? "No ratings" : string.Format("{0:0.0}", card.FoodRating))</p>
                     <p>Service: @(card.ServiceRating == null ? "No ratings" : string.Format("{0:0.0}", card.ServiceRating))</p>
@@ -57,6 +85,8 @@
 
             </div>
         }
+
+
     </div>
 
 </div>
