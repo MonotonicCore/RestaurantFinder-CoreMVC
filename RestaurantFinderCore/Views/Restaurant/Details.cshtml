@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model RestaurantFinderCore.Models.Restaurant
+
+@{
+    ViewData["Title"] = Model.RestaurantName;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/RestaurantProfile.css" asp-append-version="true" />
+}
+
+<div class="restaurant-profile">
+
+    <h1>@Model.RestaurantName</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ImageURL))
+    {
+        <img src="@Model.ImageURL"
+             alt="@Model.RestaurantName"
+             class="restaurant-image" />
+    }
+
+    <h3>About</h3>
+    <p>@Model.Description</p>
+
+    <h3>Restaurant Information</h3>
+
+    <p>
+        <strong>Address:</strong>
+        @Model.Address, @Model.City,
+        @Model.State @Model.ZipCode
+    </p>
+
+    <p><strong>Phone:</strong> @Model.Phone</p>
+
+    <p><strong>Hours:</strong> @Model.Hours</p>
+
+    @if (!string.IsNullOrEmpty(Model.WebsiteURL))
+    {
+        <a href="@Model.WebsiteURL" target="_blank" rel="noopener noreferrer">
+            Visit Website
+        </a>
+    }
+
+</div>
