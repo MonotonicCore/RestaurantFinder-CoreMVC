@@ -15,8 +15,9 @@ namespace RestaurantFinderCore.Data
             this.db = db;
         }
 
+
         // testing, adding the other fields after
-        public List<Restaurant> SearchRestaurants(string city, string state, string cuisines)
+        public List<RestaurantCardViewModel> SearchRestaurants(string city, string state, string cuisines)
         {
             SqlCommand cmd = new SqlCommand("sp_RestaurantSearch");
             cmd.CommandType = CommandType.StoredProcedure;
@@ -27,21 +28,30 @@ namespace RestaurantFinderCore.Data
 
             DataSet ds = db.GetDataSet(cmd);
 
-            List<Restaurant> restaurants = new List<Restaurant>();
+            List<RestaurantCardViewModel> restaurants = new List<RestaurantCardViewModel>();
 
             foreach (DataRow row in ds.Tables[0].Rows)
             {
-                Restaurant restaurant = new Restaurant();
+                RestaurantCardViewModel card = new RestaurantCardViewModel();
 
-                restaurant.RestaurantID = Convert.ToInt32(row["RestaurantID"]);
-                restaurant.RestaurantName = row["RestaurantName"].ToString() ?? "";
-                restaurant.City = row["City"].ToString() ?? "";
-                restaurant.State = row["State"].ToString() ?? "";
+                card.Restaurant.RestaurantID = Convert.ToInt32(row["RestaurantID"]);
+                card.Restaurant.RestaurantName = row["RestaurantName"].ToString() ?? "";
+                card.Restaurant.City = row["City"].ToString() ?? "";
+                card.Restaurant.State = row["State"].ToString() ?? "";
+                card.Restaurant.Description = row["Description"].ToString() ?? "";
+                card.Restaurant.Hours = row["Hours"].ToString() ?? "";
+                card.Restaurant.ImageURL = row["ImageURL"].ToString() ?? "";
 
-                restaurants.Add(restaurant);
+                card.OverallRating = row["OverallRating"] == DBNull.Value ? null : Convert.ToDecimal(row["OverallRating"]);
+                card.FoodRating = row["FoodRating"] == DBNull.Value ? null : Convert.ToDecimal(row["FoodRating"]);
+                card.ServiceRating = row["ServiceRating"] == DBNull.Value ? null : Convert.ToDecimal(row["ServiceRating"]);
+                card.PriceRating = row["PriceRating"] == DBNull.Value ? null : Convert.ToDecimal(row["PriceRating"]);
+
+                restaurants.Add(card);
             }
 
             return restaurants;
         }
+
     }
 }

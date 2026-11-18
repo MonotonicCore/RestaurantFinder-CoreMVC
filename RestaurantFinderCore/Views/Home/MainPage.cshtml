@@ -3,34 +3,58 @@
 }
 
 <!-- LAYOUT https://learn.microsoft.com/en-us/aspnet/core/mvc/views/layout?view=aspnetcore-8.0 -->
-
 <!-- MVC VIEW from Data https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview?view=aspnetcore-8.0 -->
 <!-- MVC & RAZOR (combine for dyn display ) https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-8.0 -->
-
 <!-- adonet https://learn.microsoft.com/en-us/sql/connect/ado-net/quickstart-asp-net-core-sql-client?view=sql-server-ver17 -->
 <!-- NuGet pack to Microsoft.Data.SqlClient -->
-
 @section Styles {
     <link rel="stylesheet" href="~/css/MainPage.css" asp-append-version="true" />
 }
 
-@model List<RestaurantFinderCore.Models.Restaurant>
+<!-- model List<RestaurantFinderCore.Models.Restaurant> -->
+@model List<RestaurantFinderCore.Models.RestaurantCardViewModel>
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Restaurant Finder</p>
-    
 
     <!-- testing dyn display -->
+
     <div class="RestaurantList">
-        @foreach (var Restaurant in Model)
+        @foreach (var card in Model)
         {
+            var restaurant = card.Restaurant;
+
             <div class="RestaurantCard">
-                <h2>@Restaurant.RestaurantName</h2>
-                <p>@Restaurant.City, @Restaurant.State</p>
+
+                <h2>@restaurant.RestaurantName</h2>
+
+                @if (!string.IsNullOrEmpty(restaurant.ImageURL))
+                {
+                    <img src="@restaurant.ImageURL"
+                         class="restaurantImage"
+                         alt="@restaurant.RestaurantName" />
+                }
+
+                <div class="ratingBox">
+                    <p>Overall: @(card.OverallRating == null ? "No ratings" : string.Format("{0:0.0}", card.OverallRating))</p>
+                    <p>Food: @(card.FoodRating == null ? "No ratings" : string.Format("{0:0.0}", card.FoodRating))</p>
+                    <p>Service: @(card.ServiceRating == null ? "No ratings" : string.Format("{0:0.0}", card.ServiceRating))</p>
+                    <p>Price: @(card.PriceRating == null ? "No ratings" : string.Format("{0:0.0}", card.PriceRating))</p>
+                </div>
+
+                <p>@restaurant.City, @restaurant.State</p>
+
+                <p>@restaurant.Description</p>
+
+                <p>@restaurant.Hours</p>
+
+                <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID">
+                    View Restaurant
+                </a>
+
             </div>
         }
     </div>
-    
 
 </div>

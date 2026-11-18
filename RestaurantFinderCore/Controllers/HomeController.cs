@@ -32,7 +32,8 @@ namespace RestaurantFinderCore.Controllers
             //    State = "PA"
             //});
 
-            List<Restaurant> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
+            //List<Restaurant> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
+            List<RestaurantCardViewModel> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
 
             return View(restaurants);
         }
