@@ -54,14 +54,14 @@
 
             <div class="RestaurantCard">
 
-                <h2>@restaurant.RestaurantName</h2>
-
                 @if (!string.IsNullOrEmpty(restaurant.ImageURL))
                 {
                     <img src="@Url.Content(restaurant.ImageURL)"
                          class="restaurantImage"
                          alt="@restaurant.RestaurantName" />
                 }
+
+                <h2>@restaurant.RestaurantName</h2>
 
                 <div class="RestaurantInfo">
 

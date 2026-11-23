@@ -55,6 +55,7 @@
     color: white;
 }
 
+
 .RestaurantList {
     display: flex;
     flex-wrap: wrap;
@@ -64,13 +65,28 @@
     gap: 25px;
 }
 
+/* 
+   margin negative pulls img
+   margin bottom leaves space below image ( for clip path to do side way crop )
+    
+   clip-path: polygon() defines the visible shape of the image.
+   0 0       = top left corner
+   100% 0    = top ight corner
+   100% 85%  = tight edge, 85% down
+   0 100%    = bottom left corner
+   last two points create the diagonal bottom edge.
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon
+*/
+
 .restaurantImage {
-    width: 100%;
-    height: 150px;
+    width: calc(100% + 36px);
+    height: 170px;
+    margin: -18px;
     margin-bottom: 15px;
+
     object-fit: cover;
-    padding: 5px;
-    border-radius: 30px;
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+    border-radius: 16px 16px 0 0;
 }
 
 .RestaurantCard {
