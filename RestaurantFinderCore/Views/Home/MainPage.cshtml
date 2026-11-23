@@ -61,7 +61,9 @@
                          alt="@restaurant.RestaurantName" />
                 }
 
-                <h2>@restaurant.RestaurantName</h2>
+                <h2>
+                    @restaurant.RestaurantName
+                </h2>
 
                 <div class="RestaurantInfo">
 
@@ -81,7 +83,9 @@
                 </div>
 
                 <a class="ViewRestaurantButton" asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID">
+                    <i class="bi bi-diamond BSdiamond" aria-hidden="true"></i>
                     View Restaurant
+                    <i class="bi bi-diamond BSdiamond" aria-hidden="true"></i>
                 </a>
 
             </div>

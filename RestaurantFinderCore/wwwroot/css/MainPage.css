@@ -83,9 +83,22 @@
     height: 170px;
     margin: -18px;
     margin-bottom: 15px;
-
     object-fit: cover;
-    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+    /*clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);*/
+
+    /*clip-path: polygon(0 0, 100% 0, 100% 92%, 90% 95%, 80% 97%, 70% 95%, 60% 92%, 50% 89%, 40% 92%, 30% 95%, 20% 97%, 10% 95%, 0 92%);*/
+
+    clip-path: shape(
+        from 0 0,
+        line to 100% 0,
+        line to 100% 88%,
+        curve to 75% 88% with 87.5% 82%,
+        curve to 50% 88% with 62.5% 94%,
+        curve to 25% 88% with 37.5% 82%,
+        curve to 0 88% with 12.5% 94%,
+        close
+    );
+
     border-radius: 16px 16px 0 0;
 }
 
@@ -104,6 +117,8 @@
     background-color: white;
     border-radius: 16px;
 }
+
+
 
 .RestaurantCard h2 + .RestaurantInfo {
     margin-top: 20px;
@@ -178,3 +193,16 @@
     border-top-color: transparent;
 }
 
+/*dot adjustment https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient */
+body {
+    /*background: #eeeeee radial-gradient(circle, #aaaaaa 6px, transparent 6.5px);*/
+    background: #eeeeee url("/Images/dot.svg") repeat;
+    background-size: 120px 120px;
+    animation: dotFlow 6s linear infinite;
+}
+
+@keyframes dotFlow {
+    to {
+        background-position: 120px 120px;
+    }
+}
