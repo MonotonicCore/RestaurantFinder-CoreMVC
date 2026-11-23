@@ -19,8 +19,48 @@
     margin-left: calc(50% - 50vw);
     padding: 45px 20px;
     margin-bottom: 30px;
+    position: relative;
+
+    border-radius: 0 0 50px 50px;
+
     background-color: #353535;
     color: white;
+}
+
+.RestaurantBanner {
+    position: relative;
+}
+
+.DashboardCircle {
+    position: absolute;
+    left: 40px;
+    bottom: 30px;
+
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+    background-color: dimgrey;
+    color: white;
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.DashboardCircle:hover {
+    background-color: #454545;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.DashboardCircle i {
+    font-size: 24px;
 }
 
 .RestaurantFindSection {
