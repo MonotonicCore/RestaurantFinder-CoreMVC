@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="~/css/LoginPage.css" asp-append-version="true" />
 }
 
+@model RestaurantFinderCore.Models.LoginViewModel
 
 <div class="LoginPage">
 
@@ -20,11 +21,20 @@
             <div class="LoginHeader">
                 <h1>Welcome Back</h1>
                 <p>Sign in to RestaurantFinder</p>
+                <div asp-validation-summary="ModelOnly"></div>
             </div>
 
-            <div class="LoginFields">
+            @* <div class="LoginFields">
                 <input type="text" name="Username" placeholder="Username..." required />
                 <input type="password" name="Password" placeholder="Password..." required />
+            </div> *@
+
+            <div class="LoginFields">
+                <input asp-for="Username" placeholder="Username..." required />
+                <span asp-validation-for="Username"></span>
+
+                <input asp-for="Password" type="password" placeholder="Password..." required />
+                <span asp-validation-for="Password"></span>
             </div>
 
             <div class="LoginButton">

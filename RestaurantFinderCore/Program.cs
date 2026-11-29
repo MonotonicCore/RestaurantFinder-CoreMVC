@@ -1,6 +1,6 @@
 using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Helpers;
-
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +16,17 @@ builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
 builder.Services.AddScoped<UserDB>();
 
 
+// https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-8.0
+// Configures cookie authentication to remember logged in users,
+// and redirect unauthenticated users to login page, and secure cookie access
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Authentication/LoginPage";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,6 +41,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+// THIS is my, the one below is from the built in environment
+app.UseAuthentication();
 
 app.UseAuthorization();
 
