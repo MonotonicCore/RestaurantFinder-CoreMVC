@@ -1,5 +1,42 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+
 @{
+    ViewData["Title"] = "Login";
 }
+
+<div class="LoginPage">
+
+    <div class="LoginSection">
+
+        <form asp-controller="Authentication" asp-action="LoginPage" method="post">
+
+            <div class="LoginHeader">
+                <h1>Welcome Back</h1>
+                <p>Sign in to RestaurantFinder</p>
+            </div>
+
+            <div class="LoginFields">
+                <input type="text" name="Username" placeholder="Username..." required />
+                <input type="password" name="Password" placeholder="Password..." required />
+            </div>
+
+            <div class="LoginButton">
+                <button type="submit">Login</button>
+            </div>
+
+            <div class="LoginFooter">
+                <span>Don't have an account?</span>
+                <a asp-controller="Authentication" asp-action="RegisterPage">Register</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="LoginWaves">
+        <!-- waves will go here later -->
+    </div>
+
+</div>
