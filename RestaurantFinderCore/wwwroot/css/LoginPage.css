@@ -1,0 +1,43 @@
+﻿body {
+}
+
+.LoginPage {
+    display: flex;
+    min-height: 80vh;
+
+    align-items: center;
+}
+
+.LoginSection {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.LoginSection form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 25px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.LoginHeader {
+    text-align: center;
+}
+
+.LoginFields {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+    width: 100%;
+}
+
+.LoginFooter {
+    display: flex;
+
+    gap: 8px;
+}
