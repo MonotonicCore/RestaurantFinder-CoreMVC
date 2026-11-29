@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="~/css/RegisterPage.css" asp-append-version="true" />
 }
 
+@model RestaurantFinderCore.Models.RegisterViewModel
+
 <div class="RegisterPage">
 
     <div class="RegisterWelcome">
@@ -25,9 +27,12 @@
 
             <div class="RegisterHeader">
                 <h2>Sign Up</h2>
+
+                @* Error checking for registariton *@
+                <div asp-validation-summary="ModelOnly"></div>
             </div>
 
-            <div class="RegisterFields">
+            @* <div class="RegisterFields">
                 <label>Username</label>
                 <input type="text" name="Username" placeholder="Username..." required />
 
@@ -39,6 +44,24 @@
 
                 <label>Confirm Password</label>
                 <input type="password" name="ConfirmPassword" placeholder="Repeat password..." required />
+            </div> *@
+
+            <div class="RegisterFields">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" placeholder="Username..." required />
+                <span asp-validation-for="Username"></span>
+
+                <label asp-for="Email"></label>
+                <input asp-for="Email" type="email" placeholder="Email address..." required />
+                <span asp-validation-for="Email"></span>
+
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" placeholder="Password..." required />
+                <span asp-validation-for="Password"></span>
+
+                <label asp-for="ConfirmPassword"></label>
+                <input asp-for="ConfirmPassword" type="password" placeholder="Repeat password..." required />
+                <span asp-validation-for="ConfirmPassword"></span>
             </div>
 
             <div class="RegisterButton">

@@ -1,3 +1,7 @@
+using RestaurantFinderCore.Data;
+using RestaurantFinderCore.Helpers;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -9,6 +13,8 @@ builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
 
 // list the Data object according, this should be easily organized :)
 builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
+builder.Services.AddScoped<UserDB>();
+
 
 var app = builder.Build();
 
