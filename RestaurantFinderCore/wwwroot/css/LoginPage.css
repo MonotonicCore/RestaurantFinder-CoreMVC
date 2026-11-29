@@ -1,16 +1,65 @@
-﻿body {
+﻿main:has(.LoginPage) {
+    padding-bottom: 0 !important;
+}
+
+body {
 }
 
 .LoginPage {
     display: flex;
-    min-height: 80vh;
-
     align-items: center;
+
+    min-height: calc(100vh - 120px);
+    width: 100vw;
+
+    margin-left: calc(50% - 50vw);
+
+    background-color: #353535;
+    color: white;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.LoginWave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+
+    clip-path: shape(
+        from 0 40%,
+        curve to 50% 40% with 25% 0%,
+        curve to 100% 40% with 75% 80%,
+        line to 100% 100%,
+        line to 0 100%,
+        close
+    );
+}
+
+.Wave1 {
+    height: 150px;
+    background: #505050;
+}
+
+.Wave2 {
+    height: 100px;
+    background: #606060;
+}
+
+.Wave3 {
+    height: 50px;
+    background: #707070;
 }
 
 .LoginSection {
     display: flex;
     justify-content: center;
+
+    position: relative;
+    z-index: 1;
+
     width: 100%;
 }
 
@@ -28,16 +77,69 @@
     text-align: center;
 }
 
+.LoginHeader h1 {
+    font-weight: 700;
+}
+
+.LoginHeader p {
+    color: #cccccc;
+}
+
 .LoginFields {
     display: flex;
     flex-direction: column;
-
     gap: 20px;
     width: 100%;
 }
 
+.LoginFields input {
+    padding: 15px 5px;
+    border: none;
+    border-bottom: 1px solid #999;
+    background: transparent;
+
+    color: white;
+    outline: none;
+}
+
+.LoginFields input:focus {
+    border-bottom-color: white;
+}
+
+/*
+    overrides the browser default autofill background using an inset shadow.
+    keeps autofilled text white; match login theme.
+    https://developer.mozilla.org/en-US/docs/Web/CSS/:autofill
+*/
+
+.LoginFields input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px #353535 inset;
+    -webkit-text-fill-color: white;
+}
+
+.LoginFields input::placeholder {
+    color: #bbbbbb;
+}
+
+.LoginButton button {
+    padding: 12px 45px;
+    border: none;
+    border-radius: 25px;
+    background-color: white;
+    color: #353535;
+    transition: background-color 0.3s;
+}
+
+.LoginButton button:hover {
+    background-color: #dddddd;
+}
+
 .LoginFooter {
     display: flex;
-
     gap: 8px;
+}
+
+.LoginFooter a {
+    color: white;
+    font-weight: 600;
 }
