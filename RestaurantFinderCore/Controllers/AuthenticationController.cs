@@ -9,6 +9,15 @@ namespace RestaurantFinderCore.Controllers
             return View();
         }
 
+        public IActionResult LoginPage()
+        {
+            return View();
+        }
+        public IActionResult RegisterPage()
+        {
+            return View();
+        }
+
 
 
     }

@@ -3,3 +3,52 @@
 *@
 @{
 }
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="RegisterPage">
+
+    <div class="RegisterWelcome">
+        <h1>Welcome to RestaurantFinder!</h1>
+        <p>Discover restaurants, share your experiences, and find your next favorite place.</p>
+    </div>
+
+    <div class="RegisterSection">
+
+        <form asp-controller="Authentication" asp-action="RegisterPage" method="post">
+
+            <div class="RegisterHeader">
+                <h2>Sign Up</h2>
+            </div>
+
+            <div class="RegisterFields">
+                <label>Username</label>
+                <input type="text" name="Username" placeholder="Username..." required />
+
+                <label>Email</label>
+                <input type="email" name="Email" placeholder="Email address..." required />
+
+                <label>Password</label>
+                <input type="password" name="Password" placeholder="Password..." required />
+
+                <label>Confirm Password</label>
+                <input type="password" name="ConfirmPassword" placeholder="Repeat password..." required />
+            </div>
+
+            <div class="RegisterButton">
+                <button type="submit">Sign Up</button>
+            </div>
+
+            <div class="RegisterFooter">
+                <span>Already registered?</span>
+                <a asp-controller="Authentication" asp-action="LoginPage">Sign In</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
