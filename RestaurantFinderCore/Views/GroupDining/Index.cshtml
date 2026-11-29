@@ -1,7 +1,131 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+
 @{
+    ViewData["Title"] = "Group Dining";
 }
 
-<h1>Group Dining</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/GroupDining.css" asp-append-version="true" />
+}
+
+<div class="GroupDiningContainer">
+
+    <section class="CommunityStatus">
+
+        <h1>Group Dining</h1>
+
+        <div class="OnlineStatus">
+            <span class="OnlineIndicator"></span>
+            
+            @* ! change 24 to people chatting on serv later *@
+            <span id="OnlineCount">24 users online</span>
+        </div>
+
+    </section>
+
+    
+    <section class="WelcomeBanner">
+
+        <p>Call your families and friend to dine</p>
+
+        <h2>Better Together.</h2>
+
+        <p>Discover, discuss and decide where to eat together.</p>
+
+        <div class="RoomActions">
+
+            <button type="button" class="CreateRoomButton">
+                <i class="bi bi-plus-lg"></i>
+                Create Room
+            </button>
+
+            <button type="button" class="JoinRoomButton">
+                <i class="bi bi-door-open"></i>
+                Join with Code
+            </button>
+
+        </div>
+
+    </section>
+
+    
+    <section class="RecentDiscussions">
+
+        <div class="SectionHeader">
+            <h2>Recent Restaurant Discussions</h2>
+            <button type="button">View All</button>
+        </div>
+
+        <div class="DiscussionList">
+
+            @* temp cards for layout testing, 3 should be align on the top *@
+            @for (int i = 0; i < 3; i++)
+            {
+                <div class="DiscussionCard">
+
+                    <div class="DiscussionImage">
+                        <i class="bi bi-image"></i>
+                    </div>
+
+                    <div class="DiscussionInfo">
+                        <h3>Restaurant Name</h3>
+                        <p>Philadelphia, PA</p>
+                        <p>
+                            @* ! change 5 people chatting on serv amt later *@
+                            <i class="bi bi-chat-dots"></i>
+                            5 users online
+                        </p>
+                        <span>Active just now</span>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+
+    <section class="PublicRooms">
+
+        <div class="SectionHeader">
+            <h2>Public Dining Rooms</h2>
+        </div>
+
+        <div class="PublicRoomList">
+
+            @* temporary cards for layout testing *@
+            @for (int i = 0; i < 5; i++)
+            {
+                <div class="PublicRoomCard">
+
+                    <div class="RoomIcon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div class="RoomInfo">
+                        <h3>Dining Room Name</h3>
+                        <p>Finding a restaurant for dinner.</p>
+                        <span>5/10 participants</span>
+                    </div>
+
+                    <button type="button" class="EnterRoomButton">
+                        Join
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="LoadMoreContainer">
+            <button type="button" id="LoadMoreButton">
+                Load More
+            </button>
+        </div>
+
+    </section>
+
+</div>
