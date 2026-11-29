@@ -30,6 +30,18 @@ body {
     color: white;
 }
 
+.RegisterSection {
+    background: white;
+
+    border-radius: 25px 0 0 25px;
+    box-shadow: -12px 0 30px rgba(0, 0, 0, 0.2);
+
+    margin-left: -25px;
+    position: relative;
+
+    z-index: 1;
+}
+
 .RegisterSection form {
     display: flex;
     flex-direction: column;
@@ -56,6 +68,66 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.RegisterWelcome {
+    flex: 65;
+}
+
+.RegisterSection {
+    flex: 35;
+}
+
+/* style */
+
+.RegisterSection h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.RegisterFields label {
+    font-size: 14px;
+    color: #666;
+}
+
+.RegisterFields input {
+    padding: 10px 5px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    outline: none;
+}
+
+.RegisterFields input:focus {
+    border-bottom-color: #353535;
+}
+
+.RegisterButton button {
+    background: #353535;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 35px;
+    transition: background-color 0.3s;
+}
+
+.RegisterButton button:hover {
+    background-color: #505050;
+}
+
+.RegisterFooter a {
+    color: #353535;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* random hover effect */
+
+.RegisterWelcome {
+    transition: background-color 0.4s ease;
+}
+
+.RegisterWelcome:hover {
+    background-color: #252525;
 }
 
 /* simple design for column render of welcome ( left ) and field ( right ) into up : down */
