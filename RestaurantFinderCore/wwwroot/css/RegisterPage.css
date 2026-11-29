@@ -1,9 +1,19 @@
-﻿body {
+﻿/* this was added because layout.cshtml have <main role="main" class="pb-3"> ; small padding. ew. */
+
+main:has(.RegisterPage) {
+    padding-bottom: 0 !important;
+}
+
+
+body {
 }
 
 .RegisterPage {
     display: flex;
-    min-height: 80vh;
+    min-height: 85vh;
+
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
 }
 
 .RegisterWelcome, .RegisterSection {
@@ -13,6 +23,11 @@
     flex-direction: column;
     justify-content: center;
     padding: 40px;
+}
+
+.RegisterWelcome {
+    background-color: #353535;
+    color: white;
 }
 
 .RegisterSection form {
