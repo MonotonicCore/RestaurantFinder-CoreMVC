@@ -1,2 +1,51 @@
 ﻿body {
 }
+
+.RegisterPage {
+    display: flex;
+    min-height: 80vh;
+}
+
+.RegisterWelcome, .RegisterSection {
+    display: flex;
+    flex: 1;
+
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.RegisterSection form {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+
+    gap: 25px;
+}
+
+.RegisterFields {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.RegisterButton {
+    
+}
+
+.RegisterFooter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* simple design for column render of welcome ( left ) and field ( right ) into up : down */
+@media (max-width: 760px) {
+    .RegisterPage {
+        flex-direction: column;
+    }
+}
