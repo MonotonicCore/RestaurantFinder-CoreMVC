@@ -1,22 +1,82 @@
-﻿body {
+﻿/* general layout */
+
+.GroupDiningContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 0;
 }
-
-/* general layout */
-
 
 /* community status */
 
+.CommunityStatus {
+    text-align: left;
+}
+
+.OnlineStatus {
+    color: gray;
+
+    font-size: 14px;
+}
 
 /* welcome banner */
 
+.WelcomeBanner {
+    text-align: center;
+    background-color: #333;
+
+    color: white;
+    padding: 60px;
+    border-radius: 20px;
+}
 
 /* recent restaurant discussions */
 
+.RecentDiscussions {
+    text-align: center;
+}
+
+.DiscussionList {
+    display: flex;
+    justify-content: center;
+
+    gap: 30px;
+}
+
+.DiscussionCard {
+    width: 280px;
+    padding: 20px;
+
+    background-color: #eee;
+    border-radius: 15px;
+}
 
 /* public dining rooms */
 
+.PublicRoomList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.PublicRoomCard {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+    padding: 20px;
+
+    background-color: #eee;
+    border-radius: 15px;
+}
+
+.RoomInfo {
+    flex: 1;
+}
 
 /* pagination */
 
-
-/* responsive layout */
+.LoadMoreContainer {
+    text-align: center;
+    margin-top: 20px;
+}
