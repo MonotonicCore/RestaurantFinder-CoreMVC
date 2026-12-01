@@ -8,5 +8,11 @@ namespace RestaurantFinderCore.Controllers
         {
             return View();
         }
+
+        public IActionResult CreateRoomPage()
+        {
+            return View();
+        }
+
     }
 }
