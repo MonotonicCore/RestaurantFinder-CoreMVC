@@ -58,10 +58,15 @@
 
         <div class="RoomActions">
 
-            <button type="button" class="CreateRoomButton">
+            @* <button type="button" class="CreateRoomButton">
                 <i class="bi bi-plus-lg"></i>
                 Create Room
-            </button>
+            </button> *@
+
+            <a class="CreateRoomButton" asp-controller="GroupDining" asp-action="CreateRoomPage">
+                <i class="bi bi-plus-lg"></i>
+                Create Room
+            </a>
 
             <button type="button" class="JoinRoomButton">
                 <i class="bi bi-door-open"></i>

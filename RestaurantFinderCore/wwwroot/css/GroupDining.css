@@ -138,19 +138,30 @@ main.pb-3 {
     font-weight: 300;
 }
 
+
 .RoomActions {
     display: flex;
     justify-content: center;
-    gap: 15px;
+
+    gap: 20px;
     margin-top: 25px;
 }
 
-.RoomActions button {
+.RoomActions button,
+.RoomActions a {
     background-color: white;
     color: #333;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 10px 25px;
+    transition: 0.2s;
+    text-decoration: none;
 }
 
-.RoomActions button:hover {
+.RoomActions button:hover,
+.RoomActions a:hover {
     background-color: #ddd;
 }
 
