@@ -3,3 +3,138 @@
 *@
 @{
 }
+
+@{
+    ViewData["Title"] = "Create Room";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/CreateRoomPage.css" asp-append-version="true" />
+}
+
+<div class="CreateRoomContainer">
+
+    <div class="CreateRoomHeader">
+
+        <h1>Create a Room</h1>
+        <p>Good food. Better company.</p>
+
+    </div>
+
+    <form asp-controller="GroupDining" asp-action="CreateRoomPage" method="post">
+
+        
+
+        <section class="RoomInformation">
+
+            <h2>Room Information</h2>
+
+            <div class="RoomFields">
+
+                <label for="RoomName">Room Name</label>
+                <input type="text" id="RoomName" name="RoomName"
+                       placeholder="Enter room name" required />
+
+                <label for="RoomDescription">Description</label>
+                <textarea id="RoomDescription" name="RoomDescription"
+                          placeholder="What is your room about?"></textarea>
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="DiningPreferences">
+
+            <h2>Dining Preferences</h2>
+
+            <div class="RoomFields">
+
+                <label for="DiningLocation">Dining Location</label>
+                <input type="text" id="DiningLocation" name="DiningLocation"
+                       placeholder="City or preferred location" />
+
+                <div class="FieldRow">
+
+                    <div class="FieldItem">
+
+                        <label for="Cuisine">Cuisine Preference</label>
+                        <select id="Cuisine" name="Cuisine">
+                            <option value="Any">Any Cuisine</option>
+                            <option value="American">American</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+                    <div class="FieldItem">
+
+                        <label for="Budget">Budget Per Person</label>
+                        <select id="Budget" name="Budget">
+                            <option value="Any">Any Budget</option>
+                            <option value="Low">Under $15</option>
+                            <option value="Medium">$15 - $30</option>
+                            <option value="High">$30 - $60</option>
+                            <option value="Premium">Over $60</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="RoomSettings">
+
+            <h2>Room Settings</h2>
+
+            <div class="FieldRow">
+
+                <div class="FieldItem">
+
+                    <label for="MaxParticipants">Maximum Participants</label>
+                    <input type="number" id="MaxParticipants" name="MaxParticipants"
+                           min="2" max="50" value="10" required />
+
+                </div>
+
+                <div class="FieldItem">
+
+                    <label for="Visibility">Room Visibility</label>
+                    <select id="Visibility" name="Visibility">
+                        <option value="Public">Public</option>
+                        <option value="Private">Private</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+
+        <div class="RoomActions">
+
+            <button type="submit">Create Room</button>
+
+            <a asp-controller="GroupDining" asp-action="Index">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
