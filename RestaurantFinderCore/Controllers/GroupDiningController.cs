@@ -14,5 +14,10 @@ namespace RestaurantFinderCore.Controllers
             return View();
         }
 
+        public IActionResult JoinCodePage()
+        {
+            return View();
+        }
+
     }
 }

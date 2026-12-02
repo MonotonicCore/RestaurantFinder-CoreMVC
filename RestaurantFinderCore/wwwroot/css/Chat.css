@@ -13,15 +13,15 @@
     color: white;
 }
 
-    .chat-header h2 {
-        margin: 0 0 5px;
-    }
+.chat-header h2 {
+    margin: 0 0 5px;
+}
 
-    .chat-header a {
-        display: block;
-        color: white;
-        margin-top: 12px;
-    }
+.chat-header a {
+    display: block;
+    color: white;
+    margin-top: 12px;
+}
 
 #connectionStatus {
     font-size: 14px;
@@ -43,13 +43,13 @@
     overflow-wrap: anywhere;
 }
 
-    .chat-message p {
-        margin: 5px 0;
-    }
+.chat-message p {
+    margin: 5px 0;
+}
 
-    .chat-message small {
-        color: #777;
-    }
+.chat-message small {
+    color: #777;
+}
 
 .chat-input {
     display: flex;
@@ -57,23 +57,23 @@
     padding: 16px;
 }
 
-    .chat-input input {
-        flex: 1;
-        min-width: 0;
-        padding: 12px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-    }
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
 
-    .chat-input button {
-        padding: 12px 24px;
-        border: none;
-        border-radius: 8px;
-        background: #171717;
-        color: white;
-        cursor: pointer;
-    }
+.chat-input button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+}
 
-        .chat-input button:disabled {
-            opacity: 0.5;
-        }
+.chat-input button:disabled {
+    opacity: 0.5;
+}

@@ -4,13 +4,13 @@
     padding: 20px;
 }
 
-    .restaurant-profile h1 {
-        margin-bottom: 15px;
-    }
+.restaurant-profile h1 {
+    margin-bottom: 15px;
+}
 
-    .restaurant-profile h3 {
-        margin-top: 25px;
-    }
+.restaurant-profile h3 {
+    margin-top: 25px;
+}
 
 .restaurant-image {
     width: 100%;
@@ -61,13 +61,13 @@
     border-radius: 6px;
 }
 
-    .restaurant-response p {
-        margin: 8px 0;
-    }
+.restaurant-response p {
+    margin: 8px 0;
+}
 
-    .restaurant-response small {
-        color: #777;
-    }
+.restaurant-response small {
+    color: #777;
+}
 
 .review-reply {
     margin-top: 16px;
