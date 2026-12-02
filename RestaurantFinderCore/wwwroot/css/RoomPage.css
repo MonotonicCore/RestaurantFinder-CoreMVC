@@ -1,2 +1,422 @@
 ﻿body {
+    background-color: #ffffff;
+
+    isolation: isolate;
+    overflow-x: clip;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: conic-gradient(
+        from 45deg,
+        #e5e5e5 25%,
+        transparent 0 50%,
+        #e5e5e5 0 75%,
+        transparent 0
+    );
+
+    background-size: 120px 120px;
+
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+
+    animation: MoveChecker 15s linear infinite;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes MoveChecker {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 120px 120px;
+    }
+}
+
+main.pb-3 {
+    padding-bottom: 0 !important;
+}
+
+.DiningRoomContainer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.DiningRoomContainer button {
+    background-color: #333;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+
+.DiningRoomContainer button:hover {
+    background-color: #555;
+}
+
+.RoomHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #333;
+    color: white;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.RoomDetails p {
+    color: #ccc;
+}
+
+.RoomPreferences {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.RoomControls {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.RoomInvitation {
+    text-align: center;
+    padding: 15px 25px;
+
+    background-color: #454545;
+    border-radius: 15px;
+}
+
+.RoomInvitation span {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.RoomInvitation h3 {
+    letter-spacing: 3px;
+    margin: 10px 0;
+}
+
+.RoomControls button {
+    background-color: white;
+    color: #333;
+}
+
+.RoomControls button:hover {
+    background-color: #ddd;
+}
+
+.RoomContent {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+    gap: 25px;
+    height: 700px;
+}
+
+.RoomChat,
+.RoomParticipants,
+.RoomVoting {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    min-width: 0;
+
+    background-color: white;
+    border-radius: 20px;
+
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.RoomSidebar {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+
+    gap: 25px;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ChatHeader,
+.SectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-shrink: 0;
+    gap: 15px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.ChatHeader h2,
+.SectionHeader h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.ChatHeader span,
+.SectionHeader span {
+    color: gray;
+    font-size: 13px;
+}
+
+.ChatMessages,
+.ParticipantList,
+.VotingList {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #bbb transparent;
+}
+
+.ChatMessages {
+    gap: 20px;
+    padding: 20px 10px 20px 0;
+}
+
+.SystemMessage {
+    text-align: center;
+    color: gray;
+    font-size: 13px;
+}
+
+.ChatMessage {
+    align-self: flex-start;
+    flex-shrink: 0;
+
+    max-width: 80%;
+}
+
+.MessageHeader {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.MessageHeader span {
+    color: gray;
+    font-size: 12px;
+}
+
+.MessageContent {
+    background-color: #eeeeee;
+
+    padding: 12px 18px;
+    border-radius: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.OwnMessage {
+    align-self: flex-end;
+}
+
+.OwnMessage .MessageHeader,
+.OwnMessage .MessageReactions,
+.OwnMessage .ReactionMenu {
+    justify-content: flex-end;
+}
+
+.OwnMessage .MessageContent {
+    background-color: #333;
+    color: white;
+}
+
+.MessageReactions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.MessageReactions button,
+.ReactionMenu button {
+    background-color: #eeeeee;
+    color: #555;
+
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+.MessageReactions button:hover,
+.ReactionMenu button:hover {
+    background-color: #333;
+    color: white;
+}
+
+.ReactionMenu {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+    padding: 8px;
+    margin-top: 8px;
+
+    background-color: white;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.ReactionMenu[hidden] {
+    display: none;
+}
+
+.ChatInput {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    gap: 15px;
+    padding-top: 15px;
+
+    border-top: 1px solid #ddd;
+}
+
+.ChatInput input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 5px;
+
+    border: none;
+    background-color: transparent;
+    outline: none;
+}
+
+.ChatInput input:focus::placeholder {
+    opacity: 0;
+}
+
+.ChatInput button {
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+    border-radius: 50%;
+}
+
+.ParticipantList {
+    gap: 12px;
+    padding: 15px 10px 0 0;
+}
+
+.Participant {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.Participant i {
+    font-size: 25px;
+    color: #777;
+}
+
+.HostLabel {
+    margin-left: auto;
+
+    background-color: #eeeeee;
+    color: #555;
+
+    padding: 4px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+.VotingList {
+    gap: 15px;
+    margin: 15px 0;
+    padding-right: 10px;
+}
+
+.VotingCard {
+    flex-shrink: 0;
+
+    background-color: #eeeeee;
+    border-radius: 15px;
+
+    padding: 15px;
+}
+
+.VotingCard h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.VotingCard span {
+    color: gray;
+    font-size: 13px;
+}
+
+.VoteProgress {
+    height: 7px;
+    margin: 12px 0;
+
+    background-color: #ccc;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.VoteBar {
+    height: 100%;
+    background-color: #555;
+
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.VoteActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.VoteActions button {
+    font-size: 13px;
+    padding: 6px 15px;
+}
+
+#SuggestRestaurantButton {
+    width: 100%;
+    flex-shrink: 0;
 }
