@@ -1,6 +1,7 @@
 using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Helpers;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using RestaurantFinderCore.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
 // list the Data object according, this should be easily organized :)
 builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
 builder.Services.AddScoped<UserDB>();
+builder.Services.AddSingleton<ChatService>();
 
 
 // https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-8.0
@@ -41,6 +43,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseWebSockets();
 
 // THIS is my, the one below is from the built in environment
 app.UseAuthentication();

@@ -1,0 +1,51 @@
+﻿@model RestaurantFinderCore.Models.Restaurant
+
+@{
+    ViewData["Title"] = Model.RestaurantName + " Live Chat";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Chat.css"
+          asp-append-version="true" />
+}
+
+<div class="chat-container"
+     id="chatContainer"
+     data-endpoint="@Url.Action("Connect", "Chat", new { id = Model.RestaurantID })">
+
+    <div class="chat-header">
+        <h2>@Model.RestaurantName Live Chat</h2>
+
+        <span id="connectionStatus">Connecting...</span>
+
+        <a asp-controller="Restaurant"
+           asp-action="Details"
+           asp-route-id="@Model.RestaurantID">
+            Back to Restaurant
+        </a>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <form id="chatForm" class="chat-input">
+
+        <input type="text"
+               id="messageInput"
+               placeholder="Type a message..."
+               maxlength="500"
+               autocomplete="off"
+               required />
+
+        <button id="sendButton" type="submit" disabled>
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/Chat.js"
+            asp-append-version="true"></script>
+}
