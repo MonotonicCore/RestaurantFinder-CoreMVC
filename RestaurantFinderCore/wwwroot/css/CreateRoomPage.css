@@ -1,2 +1,119 @@
 ﻿body {
+    background: repeating-linear-gradient( 45deg, #eeeeee 0px 40px, #d5d5d5 40px 80px );
+    background-size: 113px 113px;
+
+    animation: LineFlow 5s linear infinite;
+    overflow-x: clip;
+}
+
+@keyframes LineFlow {
+    to {
+        background-position: -113.137px 113.137px;
+    }
+}
+
+main.pb-3 {
+    padding-bottom: 0 !important;
+}
+
+.CreateRoomContainer {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 40px 50px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.CreateRoomHeader {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.CreateRoomHeader p {
+    color: gray;
+}
+
+.CreateRoomContainer section {
+    margin-bottom: 30px;
+}
+
+.CreateRoomContainer h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.RoomFields,
+.FieldItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.CreateRoomContainer label {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.CreateRoomContainer input,
+.CreateRoomContainer textarea,
+.CreateRoomContainer select {
+    width: 100%;
+    padding: 10px 5px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: transparent;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.CreateRoomContainer input:focus,
+.CreateRoomContainer textarea:focus,
+.CreateRoomContainer select:focus {
+    border-bottom-color: #333;
+}
+
+.CreateRoomContainer textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.FieldRow {
+    display: flex;
+    gap: 30px;
+}
+
+.FieldItem {
+    flex: 1;
+    min-width: 0;
+}
+
+.RoomActions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.RoomActions button {
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 35px;
+    transition: 0.2s;
+}
+
+.RoomActions button:hover {
+    background-color: #555;
+}
+
+.RoomActions a {
+    color: #555;
+    text-decoration: none;
+}
+
+.RoomActions a:hover {
+    color: black;
 }
