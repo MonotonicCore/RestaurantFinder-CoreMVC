@@ -5,3 +5,330 @@
 @section Scripts {
     <script src="~/js/RoomPage.js" asp-append-version="true"></script>
 }
+
+@{
+    ViewData["Title"] = "Dining Room";
+
+    var room = new
+    {
+        RoomID = 1,
+        RoomName = "Friday Night Dining",
+        Description = "Exploring restaurants with friends.",
+        Location = "Philadelphia, PA",
+        Cuisine = "Any Cuisine",
+        Budget = "$15 - $30",
+        Visibility = "Public",
+        RoomCode = "X7K92A",
+        MaxParticipants = 10
+    };
+
+    var participants = new[]
+    {
+        new { UserID = 1, UserName = "Alex", IsHost = true },
+        new { UserID = 2, UserName = "Jamie", IsHost = false },
+        new { UserID = 3, UserName = "You", IsHost = false }
+    };
+
+    var reactions = new[]
+    {
+        new { Type = "Like", Icon = "bi-hand-thumbs-up" },
+        new { Type = "Love", Icon = "bi-heart" },
+        new { Type = "Favorite", Icon = "bi-star" },
+        new { Type = "Fire", Icon = "bi-fire" },
+        new { Type = "Agree", Icon = "bi-check-circle" },
+        new { Type = "Disagree", Icon = "bi-hand-thumbs-down" }
+    };
+
+    var messages = new[]
+    {
+        new
+        {
+            MessageID = 1,
+            UserID = 1,
+            UserName = "Alex",
+            Content = "Anyone interested in Chinese food?",
+            Time = "10:32 PM",
+            Reactions = new[]
+            {
+                new { Type = "Like", Count = 2 },
+                new { Type = "Love", Count = 1 }
+            }
+        },
+        new
+        {
+            MessageID = 2,
+            UserID = 2,
+            UserName = "Jamie",
+            Content = "How about Bai Wei?",
+            Time = "10:33 PM",
+            Reactions = new[]
+            {
+                new { Type = "Agree", Count = 2 }
+            }
+        },
+        new
+        {
+            MessageID = 3,
+            UserID = 3,
+            UserName = "You",
+            Content = "Sounds good to me!",
+            Time = "10:34 PM",
+            Reactions = new[]
+            {
+                new { Type = "Like", Count = 1 }
+            }
+        }
+    };
+
+    var restaurants = new[]
+    {
+        new { RestaurantID = 1, RestaurantName = "Bai Wei", Location = "Philadelphia, PA", Votes = 2 },
+        new { RestaurantID = 2, RestaurantName = "Restaurant B", Location = "Philadelphia, PA", Votes = 1 },
+        new { RestaurantID = 3, RestaurantName = "Restaurant C", Location = "Philadelphia, PA", Votes = 0 }
+    };
+
+    int currentUserID = 3;
+    int totalVotes = 0;
+
+    foreach (var restaurant in restaurants)
+    {
+        totalVotes += restaurant.Votes;
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/RoomPage.css" asp-append-version="true" />
+}
+
+<div class="DiningRoomContainer"
+     data-room-id="@room.RoomID"
+     data-user-id="@currentUserID">
+
+    <section class="RoomHeader">
+
+        <div class="RoomDetails">
+
+            <h1>@room.RoomName</h1>
+            <p>@room.Description</p>
+
+            <div class="RoomPreferences">
+
+                <span><i class="bi bi-geo-alt"></i> @room.Location</span>
+                <span><i class="bi bi-cup-hot"></i> @room.Cuisine</span>
+                <span><i class="bi bi-wallet2"></i> @room.Budget</span>
+                <span><i class="bi bi-globe"></i> @room.Visibility Room</span>
+
+            </div>
+
+        </div>
+
+        <div class="RoomControls">
+
+            <div class="RoomInvitation">
+
+                <span>Room Code</span>
+                <h3 id="RoomCode">@room.RoomCode</h3>
+
+                <button type="button" id="CopyCodeButton">
+                    <i class="bi bi-copy"></i>
+                    Copy Code
+                </button>
+
+            </div>
+
+            <button type="button" id="LeaveRoomButton">
+                Leave Room
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="RoomContent">
+
+        <section class="RoomChat">
+
+            <div class="ChatHeader">
+
+                <h2>Room Chat</h2>
+
+                <span id="ConnectionStatus">Disconnected</span>
+
+            </div>
+
+            <div class="ChatMessages" id="ChatMessages">
+
+                <div class="SystemMessage">
+                    Welcome to @room.RoomName.
+                </div>
+
+                @foreach (var message in messages)
+                {
+                    <div class="ChatMessage @(message.UserID == currentUserID ? "OwnMessage" : "")"
+                         data-message-id="@message.MessageID">
+
+                        <div class="MessageHeader">
+
+                            <strong>@message.UserName</strong>
+                            <span>@message.Time</span>
+
+                        </div>
+
+                        <div class="MessageContent">
+                            @message.Content
+                        </div>
+
+                        <div class="MessageReactions">
+
+                            @foreach (var reaction in message.Reactions)
+                            {
+                                @foreach (var availableReaction in reactions)
+                                {
+                                    if (reaction.Type == availableReaction.Type)
+                                    {
+                                        <button type="button" data-reaction="@reaction.Type" aria-label="@reaction.Type">
+
+                                            <i class="bi @availableReaction.Icon"></i>
+                                            <span>@reaction.Count</span>
+
+                                        </button>
+                                    }
+                                }
+                            }
+
+                            <button type="button" class="AddReactionButton"title="Add Reaction" aria-label="Add Reaction">
+
+                                <i class="bi bi-plus-lg"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="ReactionMenu" hidden>
+
+                            @foreach (var reaction in reactions)
+                            {
+                                <button type="button" data-reaction="@reaction.Type" title="@reaction.Type" aria-label="@reaction.Type">
+
+                                    <i class="bi @reaction.Icon"></i>
+
+                                </button>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <form class="ChatInput" id="ChatForm">
+
+                <input type="text" id="MessageInput" placeholder="Type a message..." aria-label="Message" required />
+
+                <button type="submit" id="SendMessageButton" aria-label="Send Message">
+
+                    <i class="bi bi-send"></i>
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <div class="RoomSidebar">
+
+            <section class="RoomParticipants">
+
+                <div class="SectionHeader">
+
+                    <h2>Participants</h2>
+                    <span id="ParticipantCount">@(participants.Length)/@room.MaxParticipants</span>
+
+                </div>
+
+                <div class="ParticipantList" id="ParticipantList">
+
+                    @foreach (var participant in participants)
+                    {
+                        <div class="Participant" data-user-id="@participant.UserID">
+
+                            <i class="bi bi-person-circle"></i>
+                            <span>@participant.UserName</span>
+
+                            @if (participant.IsHost)
+                            {
+                                <span class="HostLabel">Host</span>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+
+            </section>
+
+            <section class="RoomVoting">
+
+                <div class="SectionHeader">
+
+                    <h2>Restaurant Voting</h2>
+                    <span id="TotalVotes">@totalVotes votes</span>
+
+                </div>
+
+                <div class="VotingList" id="VotingList">
+
+                    @foreach (var restaurant in restaurants)
+                    {
+                        int percentage = totalVotes == 0 ? 0 : restaurant.Votes * 100 / totalVotes;
+
+                        <div class="VotingCard" data-restaurant-id="@restaurant.RestaurantID">
+
+                            <h3>@restaurant.RestaurantName</h3>
+                            <span>@restaurant.Location</span>
+
+                            <div class="VoteProgress">
+
+                                <div class="VoteBar"
+                                     style="width: @(percentage)%;">
+                                </div>
+
+                            </div>
+
+                            <div class="VoteActions">
+
+                                <span>@restaurant.Votes votes</span>
+
+                                <button type="button" class="VoteButton">
+
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                    Vote
+
+                                </button>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                <button type="button" id="SuggestRestaurantButton">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Suggest Restaurant
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/RoomPage.js" asp-append-version="true"></script>
+}
