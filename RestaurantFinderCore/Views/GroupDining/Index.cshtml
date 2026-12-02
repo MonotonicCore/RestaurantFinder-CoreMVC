@@ -68,10 +68,15 @@
                 Create Room
             </a>
 
-            <button type="button" class="JoinRoomButton">
+            @* <button type="button" class="JoinRoomButton">
                 <i class="bi bi-door-open"></i>
                 Join with Code
-            </button>
+            </button> *@
+
+            <a class="JoinRoomButton" asp-controller="GroupDining" asp-action="JoinCodePage">
+                <i class="bi bi-door-open"></i>
+                Join with Code
+            </a>
 
         </div>
 

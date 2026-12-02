@@ -142,6 +142,7 @@ main.pb-3 {
 .RoomActions {
     display: flex;
     justify-content: center;
+    align-items: center;
 
     gap: 20px;
     margin-top: 25px;
@@ -149,6 +150,11 @@ main.pb-3 {
 
 .RoomActions button,
 .RoomActions a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
     background-color: white;
     color: #333;
 
@@ -163,6 +169,7 @@ main.pb-3 {
 .RoomActions button:hover,
 .RoomActions a:hover {
     background-color: #ddd;
+    color: #333;
 }
 
 /* recent restaurant discussions */
