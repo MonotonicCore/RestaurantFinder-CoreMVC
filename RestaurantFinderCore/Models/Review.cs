@@ -23,5 +23,7 @@
         public int NotHelpfulCount { get; set; }
 
         public string RestaurantName { get; set; } = "";
+        public string ResponseText { get; set; } = "";
+        public DateTime? ResponseDate { get; set; }
     }
 }

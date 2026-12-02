@@ -83,5 +83,23 @@ namespace RestaurantFinderCore.Data
 
             return restaurant;
         }
+        //Migrated from Project 2 GetRestaurantByRepresentative()
+        public int? GetRestaurantByRepresentative(int representativeID)
+        {
+            SqlCommand cmd = new SqlCommand("sp_RestaurantGetByRepresentative");
+
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@RepresentativeID", representativeID);
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            if (ds.Tables[0].Rows.Count == 0)
+            {
+                return null;
+            }
+
+            return Convert.ToInt32(ds.Tables[0].Rows[0]["RestaurantID"]);
+        }
     }
 }

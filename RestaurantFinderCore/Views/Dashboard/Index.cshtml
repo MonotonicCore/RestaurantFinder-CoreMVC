@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Dashboard.css"
+          asp-append-version="true" />
+}
+
+<div class="dashboard-container">
+
+    <div class="dashboard-welcome">
+        <h1>Welcome, @User.Identity?.Name</h1>
+        <p>Manage your RestaurantFinder account.</p>
+    </div>
+
+    @if (User.IsInRole("Reviewer"))
+    {
+        <div class="dashboard-card">
+
+            <i class="bi bi-star dashboard-icon"></i>
+
+            <h3>Reviewer Dashboard</h3>
+
+            <p>View, edit and manage your restaurant reviews.</p>
+
+            <a asp-controller="MyReviews"
+               asp-action="Index"
+               class="btn btn-dark">
+                My Reviews
+            </a>
+
+        </div>
+    }
+
+    @if (User.IsInRole("Representative"))
+    {
+        <div class="dashboard-card">
+
+            <i class="bi bi-shop dashboard-icon"></i>
+
+            <h3>Restaurant Representative Dashboard</h3>
+
+            <p>Manage your restaurant and customer reviews.</p>
+
+            @if (ViewData["RestaurantID"] is int restaurantID)
+            {
+                <a asp-controller="Restaurant"
+                   asp-action="Details"
+                   asp-route-id="@restaurantID"
+                   class="btn btn-dark">
+                    My Restaurant
+                </a>
+
+                <a asp-controller="Restaurant"
+                   asp-action="Details"
+                   asp-route-id="@restaurantID"
+                   asp-fragment="reviews"
+                   class="btn btn-outline-dark">
+                    Restaurant Reviews
+                </a>
+            }
+            else
+            {
+                <p>You have no restaurant assigned.</p>
+            }
+
+        </div>
+    }
+
+    <div class="dashboard-bottom">
+
+        <a asp-controller="Home"
+           asp-action="MainPage"
+           class="btn btn-outline-dark">
+            Browse Restaurants
+        </a>
+
+        <form asp-controller="Authentication"
+              asp-action="Logout"
+              method="post">
+
+            <button type="submit" class="btn btn-dark">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
