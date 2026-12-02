@@ -1,0 +1,63 @@
+﻿@model List<RestaurantFinderCore.Models.Review>
+
+@{
+    ViewData["Title"] = "My Reviews";
+}
+
+<div class="container mt-5">
+
+    <h1>My Reviews</h1>
+
+    @if (TempData["ReviewError"] != null)
+    {
+        <p class="text-danger">@TempData["ReviewError"]</p>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <p>You haven't written any reviews yet.</p>
+    }
+
+    @foreach (var review in Model)
+    {
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <h3>@review.RestaurantName</h3>
+
+                <p class="text-muted">
+                    Visited @review.VisitDate.ToString("MMMM dd, yyyy")
+                </p>
+
+                <p>@review.ReviewText</p>
+
+                <p>Overall Rating: @review.OverallRating/5</p>
+
+                <div class="d-flex gap-2">
+
+                    <a asp-action="Edit"
+                       asp-route-id="@review.ReviewID"
+                       class="btn btn-dark">
+                        Edit Review
+                    </a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@review.ReviewID"
+                          method="post"
+                          onsubmit="return confirm('Delete this review?');">
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete Review
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

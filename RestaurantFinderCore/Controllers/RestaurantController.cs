@@ -1,25 +1,50 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Models;
+using System.Net.Http.Json;
 
 namespace RestaurantFinderCore.Controllers
 {
     public class RestaurantController : Controller
     {
         private readonly RestaurantDB restaurantDB;
+        private readonly IHttpClientFactory httpClientFactory;
+        private readonly IConfiguration configuration;
 
-        public RestaurantController(RestaurantDB restaurantDB)
+        public RestaurantController(
+            RestaurantDB restaurantDB,
+            IHttpClientFactory httpClientFactory,
+            IConfiguration configuration)
         {
             this.restaurantDB = restaurantDB;
+            this.httpClientFactory = httpClientFactory;
+            this.configuration = configuration;
         }
 
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            Restaurant restaurant = restaurantDB.GetRestaurantByID(id);
+            Restaurant? restaurant = restaurantDB.GetRestaurantByID(id);
 
             if (restaurant == null)
             {
                 return NotFound();
+            }
+
+            // Migrated review display from Project 2 RestaurantPage.aspx.cs
+            HttpClient client = httpClientFactory.CreateClient();
+
+            try
+            {
+                string url = configuration["ReviewApiBaseUrl"]
+                    + $"api/reviews/{id}";
+
+                restaurant.Reviews = await client
+                    .GetFromJsonAsync<List<Review>>(url)
+                    ?? new List<Review>();
+            }
+            catch (HttpRequestException)
+            {
+                ViewData["ReviewError"] = "Unable to load reviews.";
             }
 
             return View(restaurant);

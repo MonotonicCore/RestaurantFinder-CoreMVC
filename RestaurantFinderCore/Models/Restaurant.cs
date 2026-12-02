@@ -31,5 +31,7 @@
         public string ImageURL { get; set; } = "";
 
         public string Cuisine { get; set; } = "";
+
+        public List<Review> Reviews { get; set; } = new List<Review>();
     }
 }

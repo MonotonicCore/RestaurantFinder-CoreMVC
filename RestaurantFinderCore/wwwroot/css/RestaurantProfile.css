@@ -18,3 +18,38 @@
     object-fit: cover;
     border-radius: 8px;
 }
+.restaurant-reviews {
+    margin-top: 40px;
+}
+
+.review-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .review-header span {
+        color: #777;
+        font-size: 14px;
+    }
+
+.review-stars {
+    color: #e9a400;
+    margin: 10px 0;
+}
+
+.review-ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+    color: #555;
+}

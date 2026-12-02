@@ -52,5 +52,64 @@
             Visit Website
         </a>
     }
+    <section class="restaurant-reviews">
 
+        <h2>Customer Reviews</h2>
+        @if (User.IsInRole("Reviewer"))
+        {
+            <a asp-controller="Review"
+               asp-action="Create"
+               asp-route-id="@Model.RestaurantID"
+               class="btn btn-dark mb-3">
+
+                <i class="bi bi-pencil-square"></i>
+                Write a Review
+
+            </a>
+            <a asp-controller="MyReviews"
+               asp-action="Index"
+               class="btn btn-outline-dark mb-3">
+                My Reviews
+            </a>
+        }
+
+        @if (ViewData["ReviewError"] != null)
+        {
+            <p>@ViewData["ReviewError"]</p>
+        }
+        else if (Model.Reviews.Count == 0)
+        {
+            <p>No reviews yet.</p>
+        }
+        else
+        {
+            @foreach (var review in Model.Reviews)
+            {
+                <div class="review-card">
+
+                    <div class="review-header">
+                        <h4>@review.ReviewerName</h4>
+                        <span>@review.ReviewDate.ToString("MMMM dd, yyyy")</span>
+                    </div>
+
+                    <div class="review-stars">
+                        @for (int i = 0; i < review.OverallRating; i++)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                        }
+                    </div>
+
+                    <p>@review.ReviewText</p>
+
+                    <div class="review-ratings">
+                        <span>Food: @review.FoodRating/5</span>
+                        <span>Service: @review.ServiceRating/5</span>
+                        <span>Price: @review.PriceRating/5</span>
+                    </div>
+
+                </div>
+            }
+        }
+
+    </section>
 </div>

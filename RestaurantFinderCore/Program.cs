@@ -15,6 +15,14 @@ builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
 // list the Data object according, this should be easily organized :)
 builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
 builder.Services.AddScoped<UserDB>();
+builder.Services.AddScoped<ReviewDB>();
+builder.Services.AddHttpClient();
+builder.Services.AddHttpClient("ReviewApi")
+    .ConfigurePrimaryHttpMessageHandler(() =>
+        new HttpClientHandler
+        {
+            UseCookies = false
+        });
 builder.Services.AddSingleton<ChatService>();
 
 
