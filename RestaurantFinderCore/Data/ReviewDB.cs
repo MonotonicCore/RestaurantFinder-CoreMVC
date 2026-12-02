@@ -46,6 +46,11 @@ namespace RestaurantFinderCore.Data
 
                 review.HelpfulCount = Convert.ToInt32(row["HelpfulCount"]);
                 review.NotHelpfulCount = Convert.ToInt32(row["NotHelpfulCount"]);
+                review.ResponseText = row["ResponseText"].ToString() ?? "";
+
+                review.ResponseDate = row["ResponseDate"] == DBNull.Value
+                    ? null
+                    : Convert.ToDateTime(row["ResponseDate"]);
 
                 reviews.Add(review);
             }
@@ -163,6 +168,19 @@ namespace RestaurantFinderCore.Data
 
             cmd.Parameters.AddWithValue("@ReviewID", reviewID);
             cmd.Parameters.AddWithValue("@UserID", userID);
+
+            return db.DoUpdate(cmd);
+        }
+        //Migrated from Project 2 ReviewDB.AddResponse()
+        public int AddResponse(int reviewID, int representativeID, string responseText)
+        {
+            SqlCommand cmd = new SqlCommand("sp_ReviewResponseAdd");
+
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@ReviewID", reviewID);
+            cmd.Parameters.AddWithValue("@RepresentativeID", representativeID);
+            cmd.Parameters.AddWithValue("@ResponseText", responseText);
 
             return db.DoUpdate(cmd);
         }
