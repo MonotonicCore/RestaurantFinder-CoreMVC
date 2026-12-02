@@ -1,0 +1,92 @@
+﻿@model RestaurantFinderCore.Models.EditReviewForm
+
+@{
+    ViewData["Title"] = "Edit Review";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+    <h1>Edit Review</h1>
+
+    <form asp-action="Edit" method="post">
+
+        <input asp-for="ReviewID" type="hidden" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="VisitDate">Date of Visit</label>
+            <input asp-for="VisitDate"
+                   type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="OverallRating">Overall Rating</label>
+            <select asp-for="OverallRating" class="form-select">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <option value="@i">@i Stars</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FoodRating">Food Quality</label>
+            <select asp-for="FoodRating" class="form-select">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <option value="@i">@i Stars</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ServiceRating">Service</label>
+            <select asp-for="ServiceRating" class="form-select">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <option value="@i">@i Stars</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AtmosphereRating">Atmosphere</label>
+            <select asp-for="AtmosphereRating" class="form-select">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <option value="@i">@i Stars</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PriceRating">Price Level</label>
+            <select asp-for="PriceRating" class="form-select">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <option value="@i">@(new string('$', i))</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ReviewText">Your Review</label>
+            <textarea asp-for="ReviewText"
+                      class="form-control"
+                      rows="5"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Save Changes
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

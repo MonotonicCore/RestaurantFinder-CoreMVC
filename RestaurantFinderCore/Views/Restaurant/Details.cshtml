@@ -66,6 +66,11 @@
                 Write a Review
 
             </a>
+            <a asp-controller="MyReviews"
+               asp-action="Index"
+               class="btn btn-outline-dark mb-3">
+                My Reviews
+            </a>
         }
 
         @if (ViewData["ReviewError"] != null)

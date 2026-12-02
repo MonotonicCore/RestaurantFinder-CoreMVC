@@ -2,11 +2,8 @@
 
 namespace RestaurantFinderCore.Models
 {
-    public class ReviewForm
+    public class ReviewInput
     {
-        [Range(1, int.MaxValue)]
-        public int RestaurantID { get; set; }
-
         [Required]
         public DateTime? VisitDate { get; set; }
 
@@ -28,5 +25,17 @@ namespace RestaurantFinderCore.Models
 
         [Range(1, 5)]
         public int PriceRating { get; set; } = 3;
+    }
+
+    public class ReviewForm : ReviewInput
+    {
+        [Range(1, int.MaxValue)]
+        public int RestaurantID { get; set; }
+    }
+
+    public class EditReviewForm : ReviewInput
+    {
+        [Range(1, int.MaxValue)]
+        public int ReviewID { get; set; }
     }
 }

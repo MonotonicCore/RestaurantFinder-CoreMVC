@@ -21,5 +21,7 @@
 
         public int HelpfulCount { get; set; }
         public int NotHelpfulCount { get; set; }
+
+        public string RestaurantName { get; set; } = "";
     }
 }

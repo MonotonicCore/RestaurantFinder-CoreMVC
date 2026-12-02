@@ -67,5 +67,65 @@ namespace RestaurantFinderCore.Controllers
 
             return Ok(new { ReviewID = reviewID });
         }
+        [HttpPut("{reviewID:int}")]
+        [Authorize(Roles = "Reviewer")]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateReview(int reviewID, [FromBody] EditReviewForm model)
+        {
+            if (!int.TryParse(
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+                out int userID))
+            {
+                return Unauthorized();
+            }
+
+            if (reviewDB.GetReview(reviewID, userID) == null)
+                return NotFound();
+
+            if (model.VisitDate > DateTime.Now)
+                return BadRequest("Visit date cannot be in the future.");
+
+            Review review = new Review
+            {
+                ReviewID = reviewID,
+                UserID = userID,
+                VisitDate = model.VisitDate!.Value,
+                ReviewText = model.ReviewText.Trim(),
+                OverallRating = model.OverallRating,
+                FoodRating = model.FoodRating,
+                ServiceRating = model.ServiceRating,
+                AtmosphereRating = model.AtmosphereRating,
+                PriceRating = model.PriceRating
+            };
+
+            int result = reviewDB.UpdateReview(review);
+
+            if (result <= 0)
+                return BadRequest("Unable to update review.");
+
+            return Ok();
+        }
+        [HttpDelete("{reviewID:int}")]
+        [Authorize(Roles = "Reviewer")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteReview(int reviewID)
+        {
+            if (!int.TryParse(
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+                out int userID))
+            {
+                return Unauthorized();
+            }
+
+            if (reviewDB.GetReview(reviewID, userID) == null)
+                return NotFound();
+
+            int result = reviewDB.DeleteReview(reviewID, userID);
+
+            if (result <= 0)
+                return BadRequest("Unable to delete review.");
+
+            return Ok();
+        }
     }
 }
