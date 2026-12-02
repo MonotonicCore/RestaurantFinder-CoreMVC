@@ -2,6 +2,7 @@
 using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Models;
 using System.Net.Http.Json;
+using System.Security.Claims;
 
 namespace RestaurantFinderCore.Controllers
 {
@@ -48,6 +49,17 @@ namespace RestaurantFinderCore.Controllers
             }
 
             return View(restaurant);
+
+            ViewData["CanReply"] = false;
+
+            if (User.IsInRole("Representative") &&
+                int.TryParse(
+                    User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+                    out int representativeID))
+            {
+                ViewData["CanReply"] =
+                    restaurantDB.GetRestaurantByRepresentative(representativeID) == id;
+            }
         }
     }
 }

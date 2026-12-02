@@ -52,9 +52,13 @@
             Visit Website
         </a>
     }
-    <section class="restaurant-reviews">
+    <section class="restaurant-reviews" id="reviews">
 
         <h2>Customer Reviews</h2>
+        @if (TempData["ResponseError"] != null)
+        {
+            <p class="text-danger">@TempData["ResponseError"]</p>
+        }
         @if (User.IsInRole("Reviewer"))
         {
             <a asp-controller="Review"
@@ -106,6 +110,49 @@
                         <span>Service: @review.ServiceRating/5</span>
                         <span>Price: @review.PriceRating/5</span>
                     </div>
+                    @if (!string.IsNullOrWhiteSpace(review.ResponseText))
+                    {
+                        <div class="restaurant-response">
+                            <strong>Response from @Model.RestaurantName</strong>
+                            <p>@review.ResponseText</p>
+                            <small>@review.ResponseDate?.ToString("MMMM dd, yyyy")</small>
+                        </div>
+                    }
+                    else if (ViewData["CanReply"] is true)
+                    {
+                        <details class="review-reply">
+
+                            <summary class="btn btn-outline-dark btn-sm">
+                                <i class="bi bi-reply"></i>
+                                Reply
+                            </summary>
+
+                            <form asp-controller="ReviewResponse"
+                                  asp-action="Reply"
+                                  method="post"
+                                  class="mt-3">
+
+                                <input type="hidden" name="restaurantID"
+                                       value="@Model.RestaurantID" />
+
+                                <input type="hidden" name="reviewID"
+                                       value="@review.ReviewID" />
+
+                                <textarea name="responseText"
+                                          class="form-control mb-2"
+                                          placeholder="Write your response..."
+                                          rows="3"
+                                          maxlength="2000"
+                                          required></textarea>
+
+                                <button type="submit" class="btn btn-dark btn-sm">
+                                    Submit Reply
+                                </button>
+
+                            </form>
+
+                        </details>
+                    }
 
                 </div>
             }
