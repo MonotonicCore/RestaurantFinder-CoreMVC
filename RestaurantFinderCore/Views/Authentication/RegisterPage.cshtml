@@ -54,6 +54,14 @@
                 <label asp-for="Email"></label>
                 <input asp-for="Email" type="email" placeholder="Email address..." required />
                 <span asp-validation-for="Email"></span>
+                <label asp-for="UserType">Account Type</label>
+
+                <select asp-for="UserType" class="form-select">
+                    <option value="Reviewer">Reviewer</option>
+                    <option value="Representative">Restaurant Representative</option>
+                </select>
+
+                <span asp-validation-for="UserType"></span>
 
                 <label asp-for="Password"></label>
                 <input asp-for="Password" type="password" placeholder="Password..." required />

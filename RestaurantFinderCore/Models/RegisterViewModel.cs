@@ -31,7 +31,9 @@ namespace RestaurantFinderCore.Models
         [Required]
         [StringLength(100)]
         public string Answer3 { get; set; } = "";
-
+       
+        [Required]
+        public string UserType { get; set; } = "Reviewer";
         public bool RememberUsername { get; set; }
     }
 }
