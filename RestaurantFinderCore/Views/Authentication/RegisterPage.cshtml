@@ -1,8 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model RestaurantFinderCore.Models.RegisterViewModel
 
 @{
     ViewData["Title"] = "Register";
@@ -12,48 +8,48 @@
     <link rel="stylesheet" href="~/css/RegisterPage.css" asp-append-version="true" />
 }
 
-@model RestaurantFinderCore.Models.RegisterViewModel
-
 <div class="RegisterPage">
 
     <div class="RegisterWelcome">
+
         <h1>Welcome to RestaurantFinder!</h1>
         <p>Discover restaurants, share your experiences, and find your next favorite place.</p>
+
     </div>
 
     <div class="RegisterSection">
 
-        <form asp-controller="Authentication" asp-action="RegisterPage" method="post">
+        <form id="RegisterForm" asp-controller="Authentication" asp-action="RegisterPage" method="post">
 
             <div class="RegisterHeader">
-                <h2>Sign Up</h2>
 
-                @* Error checking for registariton *@
+                <div class="RegisterProgress" id="RegisterProgress" hidden>
+
+                    <span id="RegisterStep">Step 1 of 2</span>
+
+                    <div class="ProgressBar">
+                        <div class="ProgressStep ActiveStep"></div>
+                        <div class="ProgressStep"></div>
+                    </div>
+
+                </div>
+
+                <h2 id="RegisterTitle">Sign Up</h2>
+
                 <div asp-validation-summary="ModelOnly"></div>
+
             </div>
 
-            @* <div class="RegisterFields">
-                <label>Username</label>
-                <input type="text" name="Username" placeholder="Username..." required />
+            <div class="RegisterFields" id="AccountFields">
 
-                <label>Email</label>
-                <input type="email" name="Email" placeholder="Email address..." required />
-
-                <label>Password</label>
-                <input type="password" name="Password" placeholder="Password..." required />
-
-                <label>Confirm Password</label>
-                <input type="password" name="ConfirmPassword" placeholder="Repeat password..." required />
-            </div> *@
-
-            <div class="RegisterFields">
                 <label asp-for="Username"></label>
-                <input asp-for="Username" placeholder="Username..." required />
+                <input asp-for="Username"required />
                 <span asp-validation-for="Username"></span>
 
                 <label asp-for="Email"></label>
-                <input asp-for="Email" type="email" placeholder="Email address..." required />
+                <input asp-for="Email" type="email" required />
                 <span asp-validation-for="Email"></span>
+
                 <label asp-for="UserType">Account Type</label>
 
                 <select asp-for="UserType" class="form-select">
@@ -64,13 +60,27 @@
                 <span asp-validation-for="UserType"></span>
 
                 <label asp-for="Password"></label>
-                <input asp-for="Password" type="password" placeholder="Password..." required />
+                <input asp-for="Password" type="password" required />
                 <span asp-validation-for="Password"></span>
 
                 <label asp-for="ConfirmPassword"></label>
-                <input asp-for="ConfirmPassword" type="password" placeholder="Repeat password..." required />
+                <input asp-for="ConfirmPassword" type="password" required />
                 <span asp-validation-for="ConfirmPassword"></span>
-                <h4>Security Questions</h4>
+
+                <div class="RememberRegister">
+
+                    <label>
+                        <input asp-for="RememberUsername" />
+                        Remember my username
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="RegisterFields" id="SecurityFields">
+
+                <p>Secure your account for future recovery.</p>
 
                 <label asp-for="Answer1">What was your first pet's name?</label>
                 <input asp-for="Answer1" type="password" required />
@@ -84,19 +94,32 @@
                 <input asp-for="Answer3" type="password" required />
                 <span asp-validation-for="Answer3"></span>
 
-                <label>
-                    <input asp-for="RememberUsername" />
-                    Remember my username
-                </label>
             </div>
 
             <div class="RegisterButton">
-                <button type="submit">Sign Up</button>
+
+                <button type="button" id="BackButton" hidden>
+                    <i class="bi bi-arrow-left"></i>
+                    Back
+                </button>
+
+                <button type="button" id="NextButton" hidden>
+                    Next
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+                <button type="submit" id="SignUpButton">
+                    Sign Up
+                </button>
+
             </div>
 
             <div class="RegisterFooter">
+
                 <span>Already registered?</span>
+
                 <a asp-controller="Authentication" asp-action="LoginPage">Sign In</a>
+
             </div>
 
         </form>
@@ -105,3 +128,6 @@
 
 </div>
 
+@section Scripts {
+    <script src="~/js/RegisterPage.js" asp-append-version="true"></script>
+}

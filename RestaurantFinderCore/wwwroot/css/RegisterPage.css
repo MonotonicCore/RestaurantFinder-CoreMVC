@@ -10,7 +10,7 @@ body {
 
 .RegisterPage {
     display: flex;
-    min-height: 85vh;
+    min-height: calc(100vh - 120px);
 
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -61,7 +61,10 @@ body {
 }
 
 .RegisterButton {
-    
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
 }
 
 .RegisterFooter {
@@ -90,7 +93,7 @@ body {
     color: #666;
 }
 
-.RegisterFields input {
+.RegisterFields input:not([type="checkbox"]) {
     padding: 10px 5px;
     border: none;
     border-bottom: 1px solid #ccc;
@@ -99,6 +102,31 @@ body {
 
 .RegisterFields input:focus {
     border-bottom-color: #353535;
+}
+
+.RegisterFields select {
+    padding: 10px 5px;
+
+    border: none;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+
+    color: #353535;
+    background-color: transparent;
+
+    box-shadow: none;
+    outline: none;
+}
+
+.RegisterFields select:focus {
+    border-bottom-color: #353535;
+    box-shadow: none;
+}
+
+.RegisterFields p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
 }
 
 .RegisterButton button {
@@ -114,10 +142,86 @@ body {
     background-color: #505050;
 }
 
+.RegisterButton #BackButton {
+    background-color: #eee;
+    color: #353535;
+}
+
+.RegisterButton #BackButton:hover {
+    background-color: #ddd;
+}
+
+.RegisterButton i {
+    margin: 0 5px;
+}
+
 .RegisterFooter a {
     color: #353535;
     font-weight: 600;
     text-decoration: none;
+}
+
+.RegisterProgress {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.RegisterProgress span {
+    font-size: 13px;
+    color: #999;
+}
+
+.ProgressBar {
+    display: flex;
+    gap: 8px;
+}
+
+.ProgressStep {
+    flex: 1;
+    height: 4px;
+
+    background-color: #ddd;
+    border-radius: 5px;
+
+    transition: background-color 0.3s;
+}
+
+.ProgressStep.ActiveStep {
+    background-color: #353535;
+}
+
+.RememberRegister {
+    margin-top: 10px;
+}
+
+.RememberRegister label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    cursor: pointer;
+}
+
+.RememberRegister input {
+    accent-color: #353535;
+}
+
+.RegisterPage [hidden] {
+    display: none !important;
+}
+
+.RegisterFields .field-validation-valid,
+.RegisterHeader .validation-summary-valid {
+    display: none;
+}
+
+.RegisterFields .field-validation-error,
+.RegisterHeader .validation-summary-errors {
+    color: #b84040;
+    font-size: 13px;
 }
 
 /* random hover effect */
@@ -131,8 +235,20 @@ body {
 }
 
 /* simple design for column render of welcome ( left ) and field ( right ) into up : down */
+
 @media (max-width: 760px) {
     .RegisterPage {
         flex-direction: column;
+    }
+
+    .RegisterSection {
+        margin-left: 0;
+        margin-top: -25px;
+
+        border-radius: 25px 25px 0 0;
+    }
+
+    .RegisterWelcome {
+        padding-bottom: 65px;
     }
 }
