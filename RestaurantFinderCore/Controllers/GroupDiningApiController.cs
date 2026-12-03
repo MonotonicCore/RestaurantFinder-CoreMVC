@@ -348,5 +348,37 @@ namespace RestaurantFinderCore.Controllers
             return StatusCode(201, message);
         }
 
+        [HttpGet("participants")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public ActionResult<List<DiningRoomParticipant>> GetParticipants(int roomID)
+        {
+            int userID = GetCurrentUserID();
+
+            if (userID == 0)
+            {
+                return Unauthorized();
+            }
+
+            if (roomID <= 0)
+            {
+                return BadRequest("Invalid room");
+            }
+
+            try
+            {
+                if (db.GetDiningRoom(roomID, userID) == null)
+                {
+                    return NotFound("Room not found");
+                }
+
+                return Ok(db.GetDiningRoomParticipants(roomID, userID));
+            }
+            catch (SqlException ex)
+            {
+                return GetDatabaseError(ex);
+            }
+        }
+
+
     }
 }

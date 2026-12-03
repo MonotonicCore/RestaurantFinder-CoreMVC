@@ -464,3 +464,32 @@ main.pb-3 {
 #ChatStatus:not(:empty) {
     padding-top: 10px;
 }
+
+.ParticipantIcon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.PresenceIndicator {
+    position: absolute;
+
+    right: -2px;
+    bottom: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.PresenceIndicator.Online {
+    background-color: #4caf50;
+}
+
+.PresenceIndicator.Offline {
+    background-color: #bbb;
+}

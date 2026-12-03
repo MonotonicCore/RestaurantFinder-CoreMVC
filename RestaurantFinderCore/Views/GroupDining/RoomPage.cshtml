@@ -35,7 +35,9 @@
      data-room-id="@room.RoomID"
      data-user-id="@currentUserID"
      data-message-url="@Url.Action("SendMessage", "GroupDiningApi", new { roomID = room.RoomID })"
-     data-token-url="@Url.Action("GetAblyToken", "GroupDiningApi", new { roomID = room.RoomID })">
+     data-token-url="@Url.Action("GetAblyToken", "GroupDiningApi", new { roomID = room.RoomID })"
+     data-participants-url="@Url.Action("GetParticipants", "GroupDiningApi", new { roomID = room.RoomID })"
+     data-max-participants="@room.MaxParticipants">
 
     <section class="RoomHeader">
 

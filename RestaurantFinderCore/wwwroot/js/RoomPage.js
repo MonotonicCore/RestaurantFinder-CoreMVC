@@ -10,6 +10,12 @@ const sendMessageButton = document.getElementById("SendMessageButton");
 const connectionStatus = document.getElementById("ConnectionStatus");
 const chatStatus = document.getElementById("ChatStatus");
 
+const participantList = document.getElementById("ParticipantList");
+const participantCount = document.getElementById("ParticipantCount");
+const maxParticipants = Number(roomContainer.dataset.maxParticipants);
+
+let participantRefreshVersion = 0;
+
 const antiForgeryToken = chatForm.querySelector(
     'input[name="__RequestVerificationToken"]'
 ).value;
@@ -66,6 +72,8 @@ async function InitializeRoom() {
 
         UpdateConnectionStatus();
         ScrollToBottom();
+
+        await InitializePresence();
 
     } catch (error) {
 
@@ -288,5 +296,127 @@ chatMessages.addEventListener("click", function (event) {
     reactionMenu.hidden = !reactionMenu.hidden;
 
 });
+
+async function InitializePresence() {
+
+    try {
+
+        await channel.presence.subscribe(function () {
+
+            RefreshParticipants();
+
+        });
+
+        await channel.presence.enter();
+
+        await RefreshParticipants();
+
+        setInterval(RefreshParticipants, 15000);
+
+    } catch (error) {
+
+        console.error("Unable to initialize presence", error);
+
+    }
+
+}
+
+async function RefreshParticipants() {
+
+    if (realtime.connection.state !== "connected") {
+        return;
+    }
+
+    const version = ++participantRefreshVersion;
+
+    try {
+
+        const response = await fetch(roomContainer.dataset.participantsUrl, {
+            cache: "no-store"
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to retrieve participants");
+        }
+
+        const participants = await response.json();
+        const presenceMembers = await channel.presence.get();
+
+        const onlineUsers = new Set(
+            presenceMembers.map(member => Number(member.clientId))
+        );
+
+        if (version !== participantRefreshVersion) {
+            return;
+        }
+
+        RenderParticipants(participants, onlineUsers);
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+function RenderParticipants(participants, onlineUsers) {
+
+    participantList.replaceChildren();
+
+    for (const participant of participants) {
+
+        const isOnline = onlineUsers.has(participant.userID);
+
+        const element = document.createElement("div");
+
+        element.className = "Participant";
+        element.dataset.userId = participant.userID;
+
+        const iconContainer = document.createElement("div");
+        iconContainer.className = "ParticipantIcon";
+
+        const icon = document.createElement("i");
+        icon.className = "bi bi-person-circle";
+
+        const indicator = document.createElement("span");
+
+        indicator.className = isOnline
+            ? "PresenceIndicator Online"
+            : "PresenceIndicator Offline";
+
+        indicator.title = isOnline ? "Online" : "Offline";
+
+        iconContainer.append(icon, indicator);
+
+        const username = document.createElement("span");
+
+        username.textContent = participant.userID === currentUserID
+            ? "You"
+            : participant.username;
+
+        element.append(iconContainer, username);
+
+        if (participant.isHost) {
+
+            const hostLabel = document.createElement("span");
+            hostLabel.className = "HostLabel";
+
+            const hostIcon = document.createElement("i");
+            hostIcon.className = "bi bi-star-fill";
+
+            hostLabel.append(hostIcon, " Host");
+
+            element.appendChild(hostLabel);
+
+        }
+
+        participantList.appendChild(element);
+
+    }
+
+    participantCount.textContent = `${participants.length}/${maxParticipants}`;
+
+}
 
 InitializeRoom();
