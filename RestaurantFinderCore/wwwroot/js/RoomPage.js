@@ -14,7 +14,19 @@ const participantList = document.getElementById("ParticipantList");
 const participantCount = document.getElementById("ParticipantCount");
 const maxParticipants = Number(roomContainer.dataset.maxParticipants);
 
+const votingList = document.getElementById("VotingList");
+const totalVotesElement = document.getElementById("TotalVotes");
+
+const restaurantDialog = document.getElementById("RestaurantDialog");
+const restaurantSearchForm = document.getElementById("RestaurantSearchForm");
+const restaurantSearchInput = document.getElementById("RestaurantSearchInput");
+const restaurantSearchResults = document.getElementById("RestaurantSearchResults");
+const restaurantSearchStatus = document.getElementById("RestaurantSearchStatus");
+
 let participantRefreshVersion = 0;
+let restaurantRefreshVersion = 0;
+let restaurantSearchVersion = 0;
+let isUpdatingRestaurants = false;
 
 const antiForgeryToken = chatForm.querySelector(
     'input[name="__RequestVerificationToken"]'
@@ -65,6 +77,20 @@ async function InitializeRoom() {
                 : event.data;
 
             AppendMessage(message);
+
+        });
+
+        await channel.subscribe("restaurants-changed", async function () {
+
+            try {
+
+                await RefreshRestaurants();
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
 
         });
 
@@ -418,5 +444,434 @@ function RenderParticipants(participants, onlineUsers) {
     participantCount.textContent = `${participants.length}/${maxParticipants}`;
 
 }
+
+async function SearchRestaurants() {
+
+    const version = ++restaurantSearchVersion;
+
+    restaurantSearchStatus.textContent = "Searching...";
+    restaurantSearchResults.replaceChildren();
+
+    try {
+
+        const url = new URL(roomContainer.dataset.restaurantSearchUrl, window.location.href);
+
+        url.searchParams.set("search", restaurantSearchInput.value.trim());
+
+        const response = await fetch(url, {
+            cache: "no-store"
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to search restaurants");
+        }
+
+        const restaurants = await response.json();
+
+        if (version !== restaurantSearchVersion) {
+            return;
+        }
+
+        restaurantSearchStatus.textContent = restaurants.length === 0
+            ? "No restaurants found"
+            : "";
+
+        for (const restaurant of restaurants) {
+
+            const card = document.createElement("div");
+            card.className = "RestaurantSearchCard";
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("h3");
+            name.textContent = restaurant.restaurantName;
+
+            const location = document.createElement("span");
+            location.textContent = `${restaurant.city}, ${restaurant.state}`;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.dataset.restaurantId = restaurant.restaurantID;
+            button.textContent = "Suggest";
+
+            details.append(name, location);
+            card.append(details, button);
+
+            restaurantSearchResults.appendChild(card);
+
+        }
+
+    } catch (error) {
+
+        if (version === restaurantSearchVersion) {
+            restaurantSearchStatus.textContent = "Unable to search restaurants";
+        }
+
+        console.error(error);
+
+    }
+
+}
+
+document.getElementById("SuggestRestaurantButton").addEventListener("click", function () {
+
+    restaurantDialog.showModal();
+
+    restaurantSearchInput.value = "";
+
+    SearchRestaurants();
+
+});
+
+document.getElementById("CloseRestaurantDialog").addEventListener("click", function () {
+
+    restaurantDialog.close();
+
+});
+
+restaurantSearchForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    SearchRestaurants();
+
+});
+
+async function RefreshRestaurants() {
+
+    const version = ++restaurantRefreshVersion;
+
+    const response = await fetch(roomContainer.dataset.restaurantsUrl, {
+        cache: "no-store"
+    });
+
+    if (!response.ok || response.redirected) {
+        throw new Error("Unable to retrieve restaurants");
+    }
+
+    const restaurants = await response.json();
+
+    if (version !== restaurantRefreshVersion) {
+        return;
+    }
+
+    RenderRestaurants(restaurants);
+
+}
+
+function RenderRestaurants(restaurants) {
+
+    votingList.replaceChildren();
+
+    let totalVotes = 0;
+
+    for (const restaurant of restaurants) {
+
+        totalVotes += restaurant.votes;
+
+    }
+
+    totalVotesElement.textContent = `${totalVotes} ${totalVotes === 1 ? "vote" : "votes"}`;
+
+    if (restaurants.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "EmptyRestaurants";
+        empty.textContent = "No restaurants suggested yet";
+
+        votingList.appendChild(empty);
+
+        return;
+
+    }
+
+    for (const restaurant of restaurants) {
+
+        const percentage = totalVotes === 0 ? 0 : Math.floor(restaurant.votes * 100 / totalVotes);
+
+        const card = document.createElement("div");
+
+        card.className = "VotingCard";
+        card.dataset.restaurantId = restaurant.restaurantID;
+
+        const name = document.createElement("h3");
+        name.textContent = restaurant.restaurantName;
+
+        const location = document.createElement("span");
+        location.textContent = `${restaurant.city}, ${restaurant.state}`;
+
+        const progress = document.createElement("div");
+        progress.className = "VoteProgress";
+
+        const bar = document.createElement("div");
+
+        bar.className = "VoteBar";
+        bar.style.width = `${percentage}%`;
+
+        progress.appendChild(bar);
+
+        const actions = document.createElement("div");
+        actions.className = "VoteActions";
+
+        const count = document.createElement("span");
+        count.textContent = `${restaurant.votes} ${restaurant.votes === 1 ? "vote" : "votes"}`;
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = restaurant.isVoted ? "VoteButton ActiveVote" : "VoteButton";
+
+        button.setAttribute("aria-pressed", restaurant.isVoted ? "true" : "false");
+
+        const icon = document.createElement("i");
+        icon.className = restaurant.isVoted ? "bi bi-check-lg" : "bi bi-hand-thumbs-up";
+
+        button.append(icon, restaurant.isVoted ? " Voted" : " Vote");
+
+        actions.append(count, button);
+
+        card.append(name, location, progress, actions);
+
+        votingList.appendChild(card);
+
+    }
+
+}
+
+async function UpdateRestaurants(url, method, body = null) {
+
+    if (isUpdatingRestaurants) {
+        return false;
+    }
+
+    isUpdatingRestaurants = true;
+    chatStatus.textContent = "";
+
+    try {
+
+        const response = await fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type": "application/json",
+                "RequestVerificationToken": antiForgeryToken
+            },
+
+            body: body === null ? null : JSON.stringify(body)
+
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to update restaurants");
+        }
+
+        try {
+
+            await RefreshRestaurants();
+
+            if (response.headers.get("X-Realtime-Status") === "failed") {
+                chatStatus.textContent = "Update saved but realtime delivery failed";
+            }
+
+        } catch (error) {
+
+            chatStatus.textContent = "Update saved but unable to refresh";
+
+            console.error(error);
+
+        }
+
+        return true;
+
+    } catch (error) {
+
+        chatStatus.textContent = "Unable to update restaurants";
+
+        console.error(error);
+
+        return false;
+
+    } finally {
+
+        isUpdatingRestaurants = false;
+
+    }
+
+}
+
+restaurantSearchResults.addEventListener("click", async function (event) {
+
+    const button = event.target.closest("button[data-restaurant-id]");
+
+    if (!button || isUpdatingRestaurants) {
+        return;
+    }
+
+    const restaurantID = Number(button.dataset.restaurantId);
+
+    button.disabled = true;
+
+    const success = await UpdateRestaurants(
+        roomContainer.dataset.restaurantsUrl,
+        "POST",
+        { restaurantID: restaurantID }
+    );
+
+    button.disabled = false;
+
+    if (success) {
+
+        restaurantDialog.close();
+
+    } else {
+
+        restaurantSearchStatus.textContent = "Unable to suggest restaurant";
+
+    }
+
+});
+
+votingList.addEventListener("click", async function (event) {
+
+    const button = event.target.closest(".VoteButton");
+
+    if (!button || isUpdatingRestaurants) {
+        return;
+    }
+
+    const card = button.closest(".VotingCard");
+    const restaurantID = Number(card.dataset.restaurantId);
+
+    const isVoted = button.classList.contains("ActiveVote");
+
+    const url = new URL(`votes/${restaurantID}`, new URL(roomContainer.dataset.restaurantsUrl, window.location.href));
+
+    button.disabled = true;
+
+    await UpdateRestaurants(url, isVoted ? "DELETE" : "PUT");
+
+    button.disabled = false;
+
+});
+
+async function UpdateRestaurants(url, method, body = null) {
+
+    if (isUpdatingRestaurants) {
+        return false;
+    }
+
+    isUpdatingRestaurants = true;
+    chatStatus.textContent = "";
+
+    try {
+
+        const response = await fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type": "application/json",
+                "RequestVerificationToken": antiForgeryToken
+            },
+
+            body: body === null ? null : JSON.stringify(body)
+
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to update restaurants");
+        }
+
+        try {
+
+            await RefreshRestaurants();
+
+            if (response.headers.get("X-Realtime-Status") === "failed") {
+                chatStatus.textContent = "Update saved but realtime delivery failed";
+            }
+
+        } catch (error) {
+
+            chatStatus.textContent = "Update saved but unable to refresh";
+
+            console.error(error);
+
+        }
+
+        return true;
+
+    } catch (error) {
+
+        chatStatus.textContent = "Unable to update restaurants";
+
+        console.error(error);
+
+        return false;
+
+    } finally {
+
+        isUpdatingRestaurants = false;
+
+    }
+
+}
+
+restaurantSearchResults.addEventListener("click", async function (event) {
+
+    const button = event.target.closest("button[data-restaurant-id]");
+
+    if (!button || isUpdatingRestaurants) {
+        return;
+    }
+
+    const restaurantID = Number(button.dataset.restaurantId);
+
+    button.disabled = true;
+
+    const success = await UpdateRestaurants(
+        roomContainer.dataset.restaurantsUrl,
+        "POST",
+        { restaurantID: restaurantID }
+    );
+
+    button.disabled = false;
+
+    if (success) {
+
+        restaurantDialog.close();
+
+    } else {
+
+        restaurantSearchStatus.textContent = "Unable to suggest restaurant";
+
+    }
+
+});
+
+votingList.addEventListener("click", async function (event) {
+
+    const button = event.target.closest(".VoteButton");
+
+    if (!button || isUpdatingRestaurants) {
+        return;
+    }
+
+    const card = button.closest(".VotingCard");
+    const restaurantID = Number(card.dataset.restaurantId);
+
+    const isVoted = button.classList.contains("ActiveVote");
+
+    const url = new URL(`votes/${restaurantID}`, new URL(roomContainer.dataset.restaurantsUrl, window.location.href));
+
+    button.disabled = true;
+
+    await UpdateRestaurants(url, isVoted ? "DELETE" : "PUT");
+
+    button.disabled = false;
+
+});
 
 InitializeRoom();

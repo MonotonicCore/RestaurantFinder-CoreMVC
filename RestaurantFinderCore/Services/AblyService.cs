@@ -52,5 +52,12 @@ namespace RestaurantFinderCore.Services
             await ably.Channels.Get(channelName).PublishAsync("message-sent", json);
         }
 
+        public async Task PublishRestaurantsChanged(int roomID)
+        {
+            string channelName = GetChannelName(roomID);
+
+            await ably.Channels.Get(channelName).PublishAsync("restaurants-changed", "{}");
+        }
+
     }
 }

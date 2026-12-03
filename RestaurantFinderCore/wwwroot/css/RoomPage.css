@@ -493,3 +493,112 @@ main.pb-3 {
 .PresenceIndicator.Offline {
     background-color: #bbb;
 }
+
+.RestaurantDialog {
+    width: 550px;
+    max-width: 90vw;
+
+    padding: 30px;
+    border: none;
+    border-radius: 20px;
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+    margin: auto;
+}
+
+.RestaurantDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.RestaurantDialogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.RestaurantDialogHeader h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+#CloseRestaurantDialog {
+    background-color: transparent;
+    color: #333;
+
+    padding: 10px;
+}
+
+#RestaurantSearchForm {
+    display: flex;
+    gap: 10px;
+
+    background-color: #eee;
+    border-radius: 30px;
+
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+#RestaurantSearchInput {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background-color: transparent;
+
+    padding: 10px 15px;
+}
+
+#RestaurantSearchInput:focus::placeholder {
+    opacity: 0;
+}
+
+#RestaurantSearchResults {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    max-height: 350px;
+
+    overflow-y: auto;
+}
+
+.RestaurantSearchCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    padding: 15px;
+
+    background-color: #eee;
+    border-radius: 15px;
+}
+
+.RestaurantSearchCard h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.RestaurantSearchCard span {
+    color: gray;
+    font-size: 13px;
+}
+
+.RestaurantSearchCard button {
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+#RestaurantSearchStatus {
+    color: gray;
+    font-size: 13px;
+    text-align: center;
+}
+
+#RestaurantSearchStatus:not(:empty) {
+    margin-top: 15px;
+}
