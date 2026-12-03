@@ -6,6 +6,8 @@ using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Models;
 using System.Security.Claims;
 using System.Security.Cryptography;
+using System.Text.Json;
+
 
 namespace RestaurantFinderCore.Controllers
 {
@@ -30,7 +32,31 @@ namespace RestaurantFinderCore.Controllers
         [HttpGet]
         public IActionResult CreateRoomPage()
         {
-            return CreateRoomForm();
+            int userID = GetCurrentUserID();
+
+            if (userID == 0)
+            {
+                return Unauthorized();
+            }
+
+            DiningPreferences preferences = new DiningPreferences();
+
+            try
+            {
+                preferences = db.GetDiningPreferences(userID);
+            }
+            catch (SqlException)
+            {
+                TempData["ErrorMessage"] = "Unable to retrieve saved preferences";
+            }
+            catch (JsonException)
+            {
+                TempData["ErrorMessage"] = "Unable to restore saved preferences";
+            }
+
+            ViewBag.DiningPreferences = preferences;
+
+            return CreateRoomForm(preferences.CuisineID);
         }
 
         [HttpGet]
@@ -41,14 +67,7 @@ namespace RestaurantFinderCore.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult CreateRoomPage(
-            string? roomName,
-            string? roomDescription,
-            string? diningLocation,
-            int? cuisineID,
-            string? budget,
-            int maxParticipants,
-            string? visibility)
+        public IActionResult CreateRoomPage(string? roomName, string? roomDescription, string? diningLocation, int? cuisineID, string? budget, int maxParticipants, string? visibility)
         {
             int userID = GetCurrentUserID();
 
@@ -89,6 +108,19 @@ namespace RestaurantFinderCore.Controllers
                 IsPublic = visibility == "Public"
             };
 
+            DiningPreferences preferences = new DiningPreferences
+            {
+                DiningLocation = room.DiningLocation,
+                CuisineID = room.CuisineID,
+
+                Budget = room.Budget,
+                MaxParticipants = room.MaxParticipants,
+
+                IsPublic = room.IsPublic
+            };
+
+            ViewBag.DiningPreferences = preferences;
+
             for (int i = 0; i < 5; i++)
             {
                 room.RoomCode = GenerateRoomCode();
@@ -96,6 +128,15 @@ namespace RestaurantFinderCore.Controllers
                 try
                 {
                     int roomID = db.CreateDiningRoom(room);
+
+                    try
+                    {
+                        db.SaveDiningPreferences(userID, preferences);
+                    }
+                    catch (SqlException)
+                    {
+                        TempData["ErrorMessage"] = "Room created but unable to save preferences";
+                    }
 
                     return RedirectToAction("RoomPage", new { roomID });
                 }
@@ -212,8 +253,7 @@ namespace RestaurantFinderCore.Controllers
                 Restaurants = db.GetDiningRoomRestaurants(roomID, userID)
             };
 
-            List<DiningRoomReaction> reactions =
-                db.GetDiningRoomReactions(roomID, userID);
+            List<DiningRoomReaction> reactions = db.GetDiningRoomReactions(roomID, userID);
 
             foreach (var message in model.Messages)
             {

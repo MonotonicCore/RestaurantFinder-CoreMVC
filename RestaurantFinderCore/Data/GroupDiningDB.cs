@@ -2,6 +2,7 @@
 using RestaurantFinderCore.Helpers;
 using RestaurantFinderCore.Models;
 using System.Data;
+using System.Text.Json;
 
 namespace RestaurantFinderCore.Data
 {
@@ -411,6 +412,38 @@ namespace RestaurantFinderCore.Data
             DataSet ds = db.GetDataSet(cmd);
 
             return Convert.ToInt32(ds.Tables[0].Rows[0]["RoomCount"]);
+        }
+
+        public void SaveDiningPreferences(int userID, DiningPreferences preferences)
+        {
+            string json = JsonSerializer.Serialize(preferences);
+
+            SqlCommand cmd = new SqlCommand("SaveDiningPreferences");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@UserID", userID);
+            cmd.Parameters.AddWithValue("@PreferencesJSON", json);
+
+            db.GetDataSet(cmd);
+        }
+
+        public DiningPreferences GetDiningPreferences(int userID)
+        {
+            SqlCommand cmd = new SqlCommand("GetDiningPreferences");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@UserID", userID);
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            if (ds.Tables[0].Rows.Count == 0)
+            {
+                return new DiningPreferences();
+            }
+
+            string json = ds.Tables[0].Rows[0]["PreferencesJSON"].ToString() ?? "";
+
+            return JsonSerializer.Deserialize<DiningPreferences>(json) ?? new DiningPreferences();
         }
 
     }

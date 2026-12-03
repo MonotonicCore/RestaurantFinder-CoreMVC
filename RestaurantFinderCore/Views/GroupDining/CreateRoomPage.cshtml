@@ -1,11 +1,8 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
-
-@{
+﻿@{
     ViewData["Title"] = "Create Room";
+
+    var preferences = ViewBag.DiningPreferences as RestaurantFinderCore.Models.DiningPreferences
+        ?? new RestaurantFinderCore.Models.DiningPreferences();
 }
 
 @section Styles {
@@ -21,9 +18,7 @@
 
     </div>
 
-    @* <form asp-controller="GroupDining" asp-action="RoomPage" method="get"> *@
     <form asp-controller="GroupDining" asp-action="CreateRoomPage" method="post">
-        
 
         <section class="RoomInformation">
 
@@ -43,8 +38,6 @@
 
         </section>
 
-        
-
         <section class="DiningPreferences">
 
             <h2>Dining Preferences</h2>
@@ -53,23 +46,16 @@
 
                 <label for="DiningLocation">Dining Location</label>
                 <input type="text" id="DiningLocation" name="DiningLocation"
-                       placeholder="City or preferred location" />
+                       placeholder="City or preferred location"
+                       value="@preferences.DiningLocation" required />
 
                 <div class="FieldRow">
 
                     <div class="FieldItem">
 
                         <label for="Cuisine">Cuisine Preference</label>
-                        <select id="Cuisine" name="Cuisine">
-                            <option value="Any">Any Cuisine</option>
-                            <option value="American">American</option>
-                            <option value="Chinese">Chinese</option>
-                            <option value="Japanese">Japanese</option>
-                            <option value="Korean">Korean</option>
-                            <option value="Italian">Italian</option>
-                            <option value="Mexican">Mexican</option>
-                            <option value="Indian">Indian</option>
-                            <option value="Other">Other</option>
+                        <select id="Cuisine" name="CuisineID" asp-items="ViewBag.Cuisines">
+                            <option value="">Any Cuisine</option>
                         </select>
 
                     </div>
@@ -78,11 +64,11 @@
 
                         <label for="Budget">Budget Per Person</label>
                         <select id="Budget" name="Budget">
-                            <option value="Any">Any Budget</option>
-                            <option value="Low">Under $15</option>
-                            <option value="Medium">$15 - $30</option>
-                            <option value="High">$30 - $60</option>
-                            <option value="Premium">Over $60</option>
+                            <option value="Any" selected="@(preferences.Budget == "Any")">Any Budget</option>
+                            <option value="Low" selected="@(preferences.Budget == "Low")">Under $15</option>
+                            <option value="Medium" selected="@(preferences.Budget == "Medium")">$15 - $30</option>
+                            <option value="High" selected="@(preferences.Budget == "High")">$30 - $60</option>
+                            <option value="Premium" selected="@(preferences.Budget == "Premium")">Over $60</option>
                         </select>
 
                     </div>
@@ -92,8 +78,6 @@
             </div>
 
         </section>
-
-        
 
         <section class="RoomSettings">
 
@@ -105,7 +89,7 @@
 
                     <label for="MaxParticipants">Maximum Participants</label>
                     <input type="number" id="MaxParticipants" name="MaxParticipants"
-                           min="2" max="50" value="10" required />
+                           min="2" max="50" value="@preferences.MaxParticipants" required />
 
                 </div>
 
@@ -113,8 +97,8 @@
 
                     <label for="Visibility">Room Visibility</label>
                     <select id="Visibility" name="Visibility">
-                        <option value="Public">Public</option>
-                        <option value="Private">Private</option>
+                        <option value="Public" selected="@preferences.IsPublic">Public</option>
+                        <option value="Private" selected="@(!preferences.IsPublic)">Private</option>
                     </select>
 
                 </div>
@@ -122,8 +106,6 @@
             </div>
 
         </section>
-
-        
 
         <div class="RoomActions">
 
