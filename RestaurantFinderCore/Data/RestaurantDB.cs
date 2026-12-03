@@ -37,9 +37,15 @@ namespace RestaurantFinderCore.Data
                 card.Restaurant.RestaurantName = row["RestaurantName"].ToString() ?? "";
                 card.Restaurant.City = row["City"].ToString() ?? "";
                 card.Restaurant.State = row["State"].ToString() ?? "";
+                card.Restaurant.Address = row["Address"].ToString() ?? "";
+                card.Restaurant.ZipCode = row["ZipCode"].ToString() ?? "";
                 card.Restaurant.Description = row["Description"].ToString() ?? "";
                 card.Restaurant.Hours = row["Hours"].ToString() ?? "";
+                card.Restaurant.Phone = row["Phone"].ToString() ?? "";
                 card.Restaurant.ImageURL = row["ImageURL"].ToString() ?? "";
+
+                card.CuisineNames = row["CuisineNames"].ToString() ?? "";
+                card.ReviewCount = Convert.ToInt32(row["ReviewCount"]);
 
                 card.OverallRating = row["OverallRating"] == DBNull.Value ? null : Convert.ToDecimal(row["OverallRating"]);
                 card.FoodRating = row["FoodRating"] == DBNull.Value ? null : Convert.ToDecimal(row["FoodRating"]);

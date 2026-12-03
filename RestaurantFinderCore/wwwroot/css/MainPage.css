@@ -27,10 +27,6 @@
     color: white;
 }
 
-.RestaurantBanner {
-    position: relative;
-}
-
 .DashboardCircle {
     position: absolute;
     left: 40px;
@@ -101,36 +97,67 @@
 
 
 .RestaurantList {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: center;
+    column-count: 3;
+    column-width: 340px;
+    column-gap: 55px;
 
-    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 40px 0;
 }
 
-/* 
-   margin negative pulls img
-   margin bottom leaves space below image ( for clip path to do side way crop )
-    
-   clip-path: polygon() defines the visible shape of the image.
-   0 0       = top left corner
-   100% 0    = top ight corner
-   100% 85%  = tight edge, 85% down
-   0 100%    = bottom left corner
-   last two points create the diagonal bottom edge.
-   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon
+.RestaurantList > p {
+    column-span: all;
+}
+
+
+/* Restaurant card and image */
+
+.RestaurantCard {
+    width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: top;
+
+    break-inside: avoid;
+
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    background-color: white;
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.RestaurantCard:hover {
+    transform: translateY(-8px);
+
+    background-color: #353535;
+    color: white;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.RestaurantImageWrap {
+    position: relative;
+}
+
+/*
+   clip-path: shape() defines the visible shape of the image.
+   curves along the bottom edge create the wave effect.
 */
 
 .restaurantImage {
-    width: calc(100% + 36px);
-    height: 170px;
-    margin: -18px;
-    margin-bottom: 15px;
-    object-fit: cover;
-    /*clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);*/
+    width: 100%;
+    height: 200px;
 
-    /*clip-path: polygon(0 0, 100% 0, 100% 92%, 90% 95%, 80% 97%, 70% 95%, 60% 92%, 50% 89%, 40% 92%, 30% 95%, 20% 97%, 10% 95%, 0 92%);*/
+    display: block;
+    object-fit: cover;
 
     clip-path: shape(
         from 0 0,
@@ -146,100 +173,387 @@
     border-radius: 16px 16px 0 0;
 }
 
-.RestaurantCard {
-    padding: 18px;
-    width: 300px;
-    height: auto;
-    margin: 30px;
-
+.RestaurantCardBody {
     display: flex;
     flex-direction: column;
 
-    transition: transform 0.3s, background-color 0.3s;
+    gap: 15px;
+    padding: 5px 18px 18px;
 
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    background-color: white;
-    border-radius: 16px;
+    text-align: left;
+}
+
+.RestaurantCard:not(:has(img.restaurantImage)) .RestaurantCardBody {
+    padding-top: 35px;
 }
 
 
+/* Restaurant name, location and cuisine */
 
-.RestaurantCard h2 + .RestaurantInfo {
-    margin-top: 20px;
+.RestaurantName {
+    margin: 0;
+
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+
+    overflow-wrap: anywhere;
 }
 
-.RestaurantCard:hover {
-    transform: translateY(-8px);
+.RestaurantLocationLine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    font-size: 13px;
+    color: #666666;
+}
+
+.RestaurantCuisineTags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.CuisineTag {
+    padding: 5px 12px;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 20px;
+    font-size: 12px;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* Overall restaurant rating */
+
+.RestaurantOverallPanel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    padding: 18px;
 
     background-color: #353535;
     color: white;
+
+    border-radius: 12px;
+
+    transition: background-color 0.3s;
 }
 
-.RestaurantInfo {
+.OverallLeft {
     display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    min-width: 0;
+}
+
+.OverallLabel {
+    color: #cccccc;
+    font-size: 13px;
+}
+
+.OverallValue {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.OverallValue span {
+    font-size: 15px;
+    font-weight: 400;
+
+    color: #cccccc;
+}
+
+.OverallStars {
+    display: flex;
+    gap: 4px;
+
+    color: white;
+    font-size: 13px;
+}
+
+.OverallRight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    min-width: 65px;
+
+    text-align: center;
+}
+
+.OverallRight i {
+    font-size: 20px;
+}
+
+.OverallRight strong {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.OverallRight span {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+
+/* Individual restaurant ratings */
+
+.RestaurantMetricGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.MetricCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 14px 10px;
+
+    background-color: #eeeeee;
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.MetricCard i {
+    font-size: 18px;
+    color: #555555;
+}
+
+.MetricCard strong {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.MetricCard span {
+    color: #666666;
+    font-size: 12px;
+}
+
+.MetricBar {
+    width: 100%;
+    height: 4px;
+
+    background-color: #d5d5d5;
+    border-radius: 5px;
+
+    overflow: hidden;
+}
+
+.MetricBar::before {
+    content: "";
+
+    display: block;
+    width: var(--rating-width, 0%);
+    height: 100%;
+
+    background-color: #606060;
+    border-radius: 5px;
+
+    transition: width 0.3s;
+}
+
+
+/* Restaurant description */
+
+.RestaurantDetailSection {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.RestaurantDetailSection h3 {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.RestaurantDetailSection p {
+    margin: 0;
+
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Address, business hours and contact */
+
+.RestaurantInfoList {
+    display: flex;
+    flex-direction: column;
+
     gap: 15px;
-    text-align: left;
-    margin-bottom: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid #dddddd;
 }
 
-.RestaurantRating,
-.RestaurantDesc {
+.InfoRow {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.InfoRow > i {
+    font-size: 16px;
+    color: #555555;
+
+    width: 18px;
+    flex-shrink: 0;
+}
+
+.InfoRow > div {
     flex: 1;
+    min-width: 0;
 }
 
-.RestaurantInfo p {
-    margin-bottom: 10px;
+.InfoRow h4 {
+    margin: 0 0 5px;
+
+    font-size: 14px;
+    font-weight: 600;
 }
+
+.InfoRow p {
+    margin: 0;
+
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.InfoRow a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.InfoRow a:hover {
+    text-decoration: underline;
+}
+
+
+/* View restaurant button */
 
 .ViewRestaurantButton {
     margin-top: auto;
-    align-self: center;
 
-    padding: 10px 20px;
+    padding: 15px 10px 5px;
 
-    background-color: #353535;
-    color: white;
-    
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
+    gap: 8px;
+
+    color: #353535;
+    border-top: 1px solid #dddddd;
+
+    text-align: center;
     text-decoration: none;
+    font-size: 14px;
+
     transition: 0.3s;
 }
 
-.ViewRestaurantButton {
-    background-color: white;
-    color: #353535;
-    text-align: center;
+.ViewRestaurantButton i {
+    font-size: 13px;
 
-    border: none;
-    border-radius: 8px;
-    position: relative;
-}
-
-.ViewRestaurantButton::before {
-    content: "";
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    width: 240px;
-    border-top: 1px solid #808080;
-    transform: translateX(-50%);
-
-}
-
-.RestaurantCard:hover .ViewRestaurantButton::before {
-    display: none;
+    transition: transform 0.3s;
 }
 
 .ViewRestaurantButton:hover {
-    background-color: #808080;
-    color: white;
-    border-top-color: transparent;
+    color: #808080;
 }
 
-/*dot adjustment https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient */
+.ViewRestaurantButton:hover i {
+    transform: rotate(90deg);
+}
+
+
+/* Restaurant card hover adjustments */
+
+.RestaurantCard:hover .RestaurantLocationLine,
+.RestaurantCard:hover .RestaurantDetailSection p,
+.RestaurantCard:hover .InfoRow p,
+.RestaurantCard:hover .InfoRow > i {
+    color: #cccccc;
+}
+
+.RestaurantCard:hover .CuisineTag {
+    background-color: #505050;
+    color: white;
+}
+
+.RestaurantCard:hover .RestaurantOverallPanel {
+    background-color: #505050;
+}
+
+.RestaurantCard:hover .MetricCard {
+    background-color: #454545;
+    color: white;
+}
+
+.RestaurantCard:hover .MetricCard i,
+.RestaurantCard:hover .MetricCard span {
+    color: #cccccc;
+}
+
+.RestaurantCard:hover .MetricBar {
+    background-color: #606060;
+}
+
+.RestaurantCard:hover .MetricBar::before {
+    background-color: #dddddd;
+}
+
+.RestaurantCard:hover .RestaurantInfoList,
+.RestaurantCard:hover .ViewRestaurantButton {
+    border-color: #606060;
+}
+
+.RestaurantCard:hover .ViewRestaurantButton {
+    color: white;
+}
+
+.RestaurantCard:hover .ViewRestaurantButton:hover {
+    color: #bbbbbb;
+}
+
+
+/* dot adjustment https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient */
+
 body {
-    /*background: #eeeeee radial-gradient(circle, #aaaaaa 6px, transparent 6.5px);*/
     background: #eeeeee url("/Images/dot.svg") repeat;
     background-size: 120px 120px;
     animation: dotFlow 6s linear infinite;
@@ -248,5 +562,44 @@ body {
 @keyframes dotFlow {
     to {
         background-position: 120px 120px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
+    .RestaurantCard,
+    .RestaurantCard * {
+        transition: none;
+    }
+
+    .RestaurantCard:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .RestaurantList {
+        column-count: 2;
+        column-gap: 25px;
+    }
+
+    .RestaurantCard {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 680px) {
+    .RestaurantList {
+        column-count: 1;
+        column-width: auto;
+
+        padding: 15px 0;
+    }
+
+    .RestaurantCard {
+        margin-bottom: 20px;
     }
 }

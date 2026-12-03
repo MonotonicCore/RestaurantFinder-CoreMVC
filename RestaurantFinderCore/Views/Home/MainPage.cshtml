@@ -7,8 +7,6 @@
 <!-- MVC & RAZOR (combine for dyn display ) https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-8.0 -->
 <!-- adonet https://learn.microsoft.com/en-us/sql/connect/ado-net/quickstart-asp-net-core-sql-client?view=sql-server-ver17 -->
 <!-- NuGet pack to Microsoft.Data.SqlClient -->
-
-
 <!-- model List<RestaurantFinderCore.Models.Restaurant> -->
 @model List<RestaurantFinderCore.Models.RestaurantCardViewModel>
 
@@ -19,7 +17,7 @@
 
 <div class="text-center">
 
-    
+
 
     <div class="RestaurantBanner">
 
@@ -70,41 +68,183 @@
         {
             var restaurant = card.Restaurant;
 
+            var cuisines = (card.CuisineNames ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            decimal overallRating = Math.Clamp(card.OverallRating ?? 0, 0, 5);
+            decimal starRating = Math.Round(overallRating * 2, MidpointRounding.AwayFromZero) / 2;
+
+            int foodPercentage = (int)(Math.Clamp(card.FoodRating ?? 0, 0, 5) * 20);
+            int servicePercentage = (int)(Math.Clamp(card.ServiceRating ?? 0, 0, 5) * 20);
+            int pricePercentage = (int)(Math.Clamp(card.PriceRating ?? 0, 0, 5) * 20);
+
             <div class="RestaurantCard">
 
-                @if (!string.IsNullOrEmpty(restaurant.ImageURL))
+                @if (!string.IsNullOrWhiteSpace(restaurant.ImageURL))
                 {
-                    <img src="@Url.Content(restaurant.ImageURL)"
-                         class="restaurantImage"
-                         alt="@restaurant.RestaurantName" />
+                    <div class="RestaurantImageWrap">
+
+                        <img src="@Url.Content(restaurant.ImageURL)"
+                             class="restaurantImage"
+                             alt="@restaurant.RestaurantName"
+                             loading="lazy" />
+
+                    </div>
                 }
 
-                <h2>
-                    @restaurant.RestaurantName
-                </h2>
+                <div class="RestaurantCardBody">
 
-                <div class="RestaurantInfo">
+                    <h2 class="RestaurantName">
+                        @restaurant.RestaurantName
+                    </h2>
 
-                    <div class="RestaurantRating">
-                        <p>Overall: @(card.OverallRating == null ? "No ratings" : string.Format("{0:0.0}", card.OverallRating))</p>
-                        <p>Food: @(card.FoodRating == null ? "No ratings" : string.Format("{0:0.0}", card.FoodRating))</p>
-                        <p>Service: @(card.ServiceRating == null ? "No ratings" : string.Format("{0:0.0}", card.ServiceRating))</p>
-                        <p>Price: @(card.PriceRating == null ? "No ratings" : string.Format("{0:0.0}", card.PriceRating))</p>
+                    <div class="RestaurantLocationLine">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>@restaurant.City, @restaurant.State</span>
                     </div>
 
-                    <div class="RestaurantDesc">
-                        <p>@restaurant.City, @restaurant.State</p>
-                        <p>@restaurant.Description</p>
-                        <p>@restaurant.Hours</p>
+                    @* temp until cuisine names are fully connected from db *@
+                    @if (cuisines.Length > 0)
+                    {
+                        <div class="RestaurantCuisineTags">
+                            @foreach (var cuisine in cuisines)
+                            {
+                                <span class="CuisineTag">@cuisine</span>
+                            }
+                        </div>
+                    }
+
+                    <div class="RestaurantOverallPanel">
+
+                        <div class="OverallLeft">
+                            <span class="OverallLabel">Overall Rating</span>
+
+                            <div class="OverallValue">
+                                @(card.OverallRating == null ? "No ratings" : string.Format("{0:0.0}", card.OverallRating))
+                                @if (card.OverallRating != null)
+                                {
+                                    <span>/ 5.0</span>
+                                }
+                            </div>
+
+                            <div class="OverallStars" aria-hidden="true">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (starRating >= i)
+                                    {
+                                        <i class="bi bi-star-fill"></i>
+                                    }
+                                    else if (starRating >= i - 0.5m)
+                                    {
+                                        <i class="bi bi-star-half"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star"></i>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="OverallRight">
+                            <i class="bi bi-chat"></i>
+                            <strong>@card.ReviewCount</strong>
+                            <span>@(card.ReviewCount == 1 ? "Review" : "Reviews")</span>
+                        </div>
+
                     </div>
+
+                    <div class="RestaurantMetricGrid">
+
+                        <div class="MetricCard">
+                            <i class="bi bi-fork-knife"></i>
+                            <strong>@(card.FoodRating == null ? "N/A" : string.Format("{0:0.0}", card.FoodRating))</strong>
+                            <div class="MetricBar" style="--rating-width: @(foodPercentage)%;"></div>
+                            <span>Food</span>
+                        </div>
+
+                        <div class="MetricCard">
+                            <i class="bi bi-bell"></i>
+                            <strong>@(card.ServiceRating == null ? "N/A" : string.Format("{0:0.0}", card.ServiceRating))</strong>
+                            <div class="MetricBar" style="--rating-width: @(servicePercentage)%;"></div>
+                            <span>Service</span>
+                        </div>
+
+                        <div class="MetricCard">
+                            <i class="bi bi-wallet2"></i>
+                            <strong>@(card.PriceRating == null ? "N/A" : string.Format("{0:0.0}", card.PriceRating))</strong>
+                            <div class="MetricBar" style="--rating-width: @(pricePercentage)%;"></div>
+                            <span>Price</span>
+                        </div>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(restaurant.Description))
+                    {
+                        <div class="RestaurantDetailSection">
+                            <h3>About</h3>
+                            <p>@restaurant.Description</p>
+                        </div>
+                    }
+
+                    <div class="RestaurantInfoList">
+
+                        <div class="InfoRow">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+
+                                @if (!string.IsNullOrWhiteSpace(restaurant.Address))
+                                {
+                                    <p>@restaurant.Address</p>
+                                }
+
+                                <p>@restaurant.City, @restaurant.State @restaurant.ZipCode</p>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(restaurant.Hours))
+                        {
+                            <div class="InfoRow">
+                                <i class="bi bi-clock"></i>
+                                <div>
+                                    <h4>Business Hours</h4>
+
+                                    @foreach (var hours in restaurant.Hours.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                                    {
+                                        <p>@hours</p>
+                                    }
+
+                                </div>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(restaurant.Phone))
+                        {
+                            <div class="InfoRow">
+                                <i class="bi bi-telephone"></i>
+                                <div>
+                                    <h4>Contact</h4>
+                                    <p>
+                                        <a href="tel:@restaurant.Phone">
+                                            @restaurant.Phone
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+
+                    <a class="ViewRestaurantButton"
+                       asp-controller="Restaurant"
+                       asp-action="Details"
+                       asp-route-id="@restaurant.RestaurantID">
+                        <i class="bi bi-diamond"></i>
+                        View Restaurant
+                        <i class="bi bi-diamond"></i>
+                    </a>
 
                 </div>
-
-                <a class="ViewRestaurantButton" asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID">
-                    <i class="bi bi-diamond BSdiamond" aria-hidden="true"></i>
-                    View Restaurant
-                    <i class="bi bi-diamond BSdiamond" aria-hidden="true"></i>
-                </a>
 
             </div>
         }

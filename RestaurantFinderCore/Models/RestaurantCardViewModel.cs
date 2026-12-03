@@ -8,5 +8,7 @@
         public decimal? FoodRating { get; set; }
         public decimal? ServiceRating { get; set; }
         public decimal? PriceRating { get; set; }
+        public string CuisineNames { get; set; } = "";
+        public int ReviewCount { get; set; }
     }
 }
