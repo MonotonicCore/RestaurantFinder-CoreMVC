@@ -831,6 +831,70 @@ async function UpdateRestaurants(url, method, body = null) {
         return false;
     }
 
+    isUpdatingRestaurants = true;
+    chatStatus.textContent = "";
+
+    try {
+
+        const response = await fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type": "application/json",
+                "RequestVerificationToken": antiForgeryToken
+            },
+
+            body: body === null ? null : JSON.stringify(body)
+
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to update restaurants");
+        }
+
+        try {
+
+            await RefreshRestaurants();
+
+            if (response.headers.get("X-Realtime-Status") === "failed") {
+                chatStatus.textContent = "Update saved but realtime delivery failed";
+            }
+
+        } catch (error) {
+
+            chatStatus.textContent = "Update saved but unable to refresh";
+
+            console.error(error);
+
+        }
+
+        return true;
+
+    } catch (error) {
+
+        chatStatus.textContent = "Unable to update restaurants";
+
+        console.error(error);
+
+        return false;
+
+    } finally {
+
+        isUpdatingRestaurants = false;
+
+    }
+
+}
+
+restaurantSearchResults.addEventListener("click", async function (event) {
+
+    const button = event.target.closest("button[data-restaurant-id]");
+
+    if (!button || isUpdatingRestaurants) {
+        return;
+    }
+
     const restaurantID = Number(button.dataset.restaurantId);
 
     button.disabled = true;
