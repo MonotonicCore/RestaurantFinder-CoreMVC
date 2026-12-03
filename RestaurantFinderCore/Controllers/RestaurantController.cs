@@ -32,7 +32,10 @@ namespace RestaurantFinderCore.Controllers
             }
 
             // Migrated review display from Project 2 RestaurantPage.aspx.cs
-            HttpClient client = httpClientFactory.CreateClient();
+            HttpClient client = httpClientFactory.CreateClient("ReviewApi");
+
+            client.DefaultRequestHeaders.TryAddWithoutValidation(
+                "Cookie", Request.Headers["Cookie"].ToString());
 
             try
             {

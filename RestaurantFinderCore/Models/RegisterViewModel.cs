@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-
 namespace RestaurantFinderCore.Models
 {
     public class RegisterViewModel
@@ -20,6 +19,19 @@ namespace RestaurantFinderCore.Models
         [Required]
         [Compare(nameof(Password))]
         public string ConfirmPassword { get; set; } = "";
-    }
 
+        [Required]
+        [StringLength(100)]
+        public string Answer1 { get; set; } = "";
+
+        [Required]
+        [StringLength(100)]
+        public string Answer2 { get; set; } = "";
+
+        [Required]
+        [StringLength(100)]
+        public string Answer3 { get; set; } = "";
+
+        public bool RememberUsername { get; set; }
+    }
 }

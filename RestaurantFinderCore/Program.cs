@@ -2,12 +2,19 @@ using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Helpers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using RestaurantFinderCore.Services;
+using Microsoft.AspNetCore.Authorization;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
 // before build, this code connect to db, dont touch this.
 // your DB code will have cosntructor dependency injection ( it just means this.db = db , and it will work.)
 builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
@@ -21,10 +28,13 @@ builder.Services.AddHttpClient("ReviewApi")
     .ConfigurePrimaryHttpMessageHandler(() =>
         new HttpClientHandler
         {
-            UseCookies = false
+            UseCookies = false,
+            AllowAutoRedirect = false
         });
 builder.Services.AddSingleton<ChatService>();
-
+builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<AccountSecurityDB>();
+builder.Services.AddScoped<VerificationService>();
 
 // https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-8.0
 // Configures cookie authentication to remember logged in users,
