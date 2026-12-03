@@ -403,5 +403,15 @@ namespace RestaurantFinderCore.Data
             return restaurants;
         }
 
+        public int GetPublicDiningRoomCount()
+        {
+            SqlCommand cmd = new SqlCommand("GetPublicDiningRoomCount");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            return Convert.ToInt32(ds.Tables[0].Rows[0]["RoomCount"]);
+        }
+
     }
 }
