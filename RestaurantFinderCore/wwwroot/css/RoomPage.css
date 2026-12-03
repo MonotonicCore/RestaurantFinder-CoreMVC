@@ -453,3 +453,14 @@ main.pb-3 {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+#ChatStatus {
+    color: gray;
+    font-size: 12px;
+
+    text-align: center;
+}
+
+#ChatStatus:not(:empty) {
+    padding-top: 10px;
+}

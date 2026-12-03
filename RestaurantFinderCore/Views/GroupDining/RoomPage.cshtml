@@ -33,7 +33,9 @@
 
 <div class="DiningRoomContainer"
      data-room-id="@room.RoomID"
-     data-user-id="@currentUserID">
+     data-user-id="@currentUserID"
+     data-message-url="@Url.Action("SendMessage", "GroupDiningApi", new { roomID = room.RoomID })"
+     data-token-url="@Url.Action("GetAblyToken", "GroupDiningApi", new { roomID = room.RoomID })">
 
     <section class="RoomHeader">
 
@@ -341,6 +343,9 @@
 
 </div>
 
+<div id="ChatStatus" role="status"></div>
+
 @section Scripts {
+    <script src="https://cdn.ably.com/lib/ably.min-3.js"></script>
     <script src="~/js/RoomPage.js" asp-append-version="true"></script>
 }
