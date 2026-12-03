@@ -1,74 +1,814 @@
-﻿.restaurant-profile {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 20px;
+﻿body {
+    background-color: #eeeeee;
 }
 
-.restaurant-profile h1 {
-    margin-bottom: 15px;
+.restaurant-profile {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+
+    gap: 30px;
 }
 
-.restaurant-profile h3 {
-    margin-top: 25px;
+.restaurant-banner {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+    padding: 50px;
+
+    background-color: #353535;
+    color: white;
+
+    border-radius: 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.restaurant-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+.restaurant-banner::before,
+.restaurant-banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 30px;
+
+    background-color: #454545;
+
+    transform: rotate(45deg);
+
+    pointer-events: none;
+}
+
+.restaurant-banner::before {
+    right: -40px;
+    top: -130px;
+}
+
+.restaurant-banner::after {
+    right: 100px;
+    bottom: -200px;
+
+    background-color: #505050;
+}
+
+.restaurant-banner-label {
+    color: #bbbbbb;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.restaurant-banner h1 {
+    margin: 0;
+
+    font-size: 42px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.restaurant-location {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #cccccc;
+    font-size: 15px;
+}
+
+.restaurant-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.restaurant-primary-button,
+.restaurant-secondary-button,
+.review-primary-button,
+.review-secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.restaurant-primary-button {
+    background-color: white;
+    color: #353535;
+}
+
+.restaurant-primary-button:hover {
+    background-color: #dddddd;
+    color: #353535;
+
+    transform: translateY(-2px);
+}
+
+.restaurant-secondary-button {
+    background-color: #505050;
+    color: white;
+}
+
+.restaurant-secondary-button:hover {
+    background-color: #666666;
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+.restaurant-image-container {
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .restaurant-image {
+    display: block;
+
     width: 100%;
-    max-height: 400px;
+    height: 350px;
+
     object-fit: cover;
-    border-radius: 8px;
+
+    transition: transform 0.5s;
 }
+
+.restaurant-image-container:hover .restaurant-image {
+    transform: scale(1.025);
+}
+
+.restaurant-information {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 30px;
+}
+
+.restaurant-about,
+.restaurant-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+    padding: 30px;
+
+    background-color: white;
+
+    border-radius: 18px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.restaurant-about h3,
+.restaurant-details h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: #353535;
+
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.restaurant-about p {
+    margin: 0;
+
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+.restaurant-detail-row {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+.restaurant-detail-row > i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 50%;
+
+    font-size: 17px;
+}
+
+.restaurant-detail-row > div {
+    min-width: 0;
+}
+
+.restaurant-detail-row h4 {
+    margin: 0 0 5px;
+
+    color: #353535;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.restaurant-detail-row p,
+.restaurant-detail-row a {
+    margin: 0;
+
+    color: #666666;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.restaurant-detail-row a {
+    text-decoration: none;
+}
+
+.restaurant-detail-row a:hover {
+    color: #353535;
+
+    text-decoration: underline;
+}
+
 .restaurant-reviews {
-    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    margin-top: 20px;
+    padding-top: 30px;
+
+    border-top: 1px solid #cccccc;
+
+    scroll-margin-top: 30px;
+}
+
+.restaurant-reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.restaurant-reviews-header h2 {
+    margin: 0 0 8px;
+
+    color: #353535;
+
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.restaurant-reviews-header p {
+    margin: 0;
+
+    color: #666666;
+
+    font-size: 14px;
+}
+
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.review-primary-button {
+    background-color: #353535;
+    color: white;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-primary-button:hover {
+    background-color: #505050;
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+.review-secondary-button {
+    background-color: white;
+    color: #353535;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.review-secondary-button:hover {
+    background-color: #dddddd;
+    color: #353535;
+
+    transform: translateY(-2px);
 }
 
 .review-card {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+    padding: 30px;
+
+    background-color: white;
+    color: #353535;
+
+    border-radius: 18px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: box-shadow 0.3s;
+}
+
+.review-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
 .review-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
 }
 
-    .review-header span {
-        color: #777;
-        font-size: 14px;
-    }
+.review-user {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+.review-user-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 50%;
+
+    font-size: 24px;
+}
+
+.review-user h4 {
+    margin: 0 0 5px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.review-user span {
+    color: #777777;
+
+    font-size: 13px;
+}
+
+.review-overall {
+    display: flex;
+    align-items: baseline;
+
+    gap: 5px;
+    padding: 10px 20px;
+
+    background-color: #353535;
+    color: white;
+
+    border-radius: 12px;
+}
+
+.review-overall strong {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.review-overall span {
+    font-size: 14px;
+    color: #cccccc;
+}
 
 .review-stars {
-    color: #e9a400;
-    margin: 10px 0;
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: #353535;
+
+    font-size: 16px;
+}
+
+.review-content {
+    margin: 0;
+
+    color: #555555;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .review-ratings {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 15px;
-    font-size: 14px;
-    color: #555;
 }
+
+.review-rating-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    padding: 18px;
+
+    background-color: #f0f0f0;
+
+    border-radius: 12px;
+}
+
+.review-rating-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #666666;
+
+    font-size: 13px;
+}
+
+.review-rating-label i {
+    color: #353535;
+
+    font-size: 17px;
+}
+
+.review-rating-item strong {
+    color: #353535;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.review-rating-bar {
+    height: 5px;
+
+    background-color: #d5d5d5;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.review-rating-bar::before {
+    content: "";
+
+    display: block;
+
+    width: var(--rating-width, 0%);
+    height: 100%;
+
+    background-color: #353535;
+
+    border-radius: 10px;
+}
+
 .restaurant-response {
-    margin-top: 20px;
-    padding: 16px;
-    border-left: 4px solid #333;
-    background: #f5f5f5;
-    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    padding: 20px;
+
+    margin-top: 5px;
+
+    background-color: #eeeeee;
+
+    border-radius: 12px;
+    border-left: 4px solid #353535;
+}
+
+.restaurant-response-header {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #353535;
+
+    font-size: 14px;
+}
+
+.restaurant-response-header i {
+    font-size: 18px;
+}
+
+.restaurant-response-header strong {
+    overflow-wrap: anywhere;
 }
 
 .restaurant-response p {
-    margin: 8px 0;
+    margin: 0;
+
+    color: #555555;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .restaurant-response small {
-    color: #777;
+    color: #777777;
+
+    font-size: 12px;
 }
 
 .review-reply {
-    margin-top: 16px;
+    margin-top: 5px;
+}
+
+.review-reply summary {
+    width: fit-content;
+
+    list-style: none;
+
+    background-color: #eeeeee;
+}
+
+.review-reply summary::-webkit-details-marker {
+    display: none;
+}
+
+.review-reply[open] summary {
+    background-color: #353535;
+    color: white;
+}
+
+.review-reply form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.review-reply textarea {
+    width: 100%;
+    min-height: 100px;
+
+    padding: 18px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: #f0f0f0;
+    color: #353535;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    resize: vertical;
+    outline: none;
+
+    transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+.review-reply textarea:focus {
+    background-color: #eeeeee;
+
+    box-shadow: 0 0 0 2px #cccccc;
+}
+
+.review-reply textarea::placeholder {
+    color: #777777;
+}
+
+.restaurant-profile a:focus-visible,
+.restaurant-profile button:focus-visible,
+.review-reply summary:focus-visible {
+    outline: 2px solid #808080;
+    outline-offset: 4px;
+}
+
+.review-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    padding: 60px 25px;
+
+    background-color: white;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.review-empty i {
+    color: #555555;
+
+    font-size: 40px;
+}
+
+.review-empty h3 {
+    margin: 0;
+
+    color: #353535;
+
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.review-empty p {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 14px;
+}
+
+.review-error {
+    padding: 20px;
+    margin: 0;
+
+    background-color: white;
+    color: #353535;
+
+    border-radius: 12px;
+    border-left: 4px solid #353535;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 760px) {
+    .restaurant-profile {
+        margin: 30px auto;
+        padding: 0 10px;
+
+        gap: 20px;
+    }
+
+    .restaurant-banner {
+        padding: 30px;
+    }
+
+    .restaurant-banner h1 {
+        font-size: 32px;
+    }
+
+    .restaurant-image {
+        height: 250px;
+    }
+
+    .restaurant-information {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .restaurant-about,
+    .restaurant-details,
+    .review-card {
+        padding: 25px;
+    }
+
+    .restaurant-reviews-header h2 {
+        font-size: 26px;
+    }
+
+    .review-ratings {
+        gap: 10px;
+    }
+
+    .review-rating-item {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .restaurant-banner {
+        padding: 25px;
+    }
+
+    .restaurant-banner h1 {
+        font-size: 28px;
+    }
+
+    .restaurant-image {
+        height: 200px;
+    }
+
+    .restaurant-actions,
+    .review-actions {
+        width: 100%;
+    }
+
+    .restaurant-actions a,
+    .review-actions a {
+        flex: 1;
+    }
+
+    .review-ratings {
+        grid-template-columns: 1fr;
+    }
+
+    .review-overall {
+        padding: 8px 12px;
+    }
+
+    .review-card {
+        padding: 20px;
+    }
+
+    .review-user-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .review-user h4 {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .restaurant-profile * {
+        transition: none;
+    }
+
+    .restaurant-profile a:hover,
+    .restaurant-profile button:hover,
+    .restaurant-image-container:hover .restaurant-image {
+        transform: none;
+    }
 }

@@ -5,9 +5,7 @@
 }
 
 @section Styles {
-    <link rel="stylesheet"
-          href="~/css/Chat.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Chat.css" asp-append-version="true" />
 }
 
 <div class="chat-container"
@@ -15,30 +13,59 @@
      data-endpoint="@Url.Action("Connect", "Chat", new { id = Model.RestaurantID })">
 
     <div class="chat-header">
-        <h2>@Model.RestaurantName Live Chat</h2>
 
-        <span id="connectionStatus">Connecting...</span>
+        <div class="chat-identity">
+
+            <div class="chat-header-icon">
+                <i class="bi bi-chat-dots"></i>
+            </div>
+
+            <div class="chat-header-info">
+
+                <span class="chat-header-label">Restaurant Live Chat</span>
+
+                <h2>@Model.RestaurantName</h2>
+
+                <div class="chat-connection">
+                    <i class="bi bi-broadcast"></i>
+                    <span id="connectionStatus" role="status">Connecting...</span>
+                </div>
+
+            </div>
+
+        </div>
 
         <a asp-controller="Restaurant"
            asp-action="Details"
            asp-route-id="@Model.RestaurantID">
+
+            <i class="bi bi-arrow-left"></i>
             Back to Restaurant
+
         </a>
+
     </div>
 
-    <div id="chatMessages" class="chat-messages"></div>
+    <div id="chatMessages"
+         class="chat-messages"
+         role="log"
+         aria-label="Chat messages"></div>
 
     <form id="chatForm" class="chat-input">
 
         <input type="text"
                id="messageInput"
                placeholder="Type a message..."
+               aria-label="Message"
                maxlength="500"
                autocomplete="off"
                required />
 
         <button id="sendButton" type="submit" disabled>
+
             Send
+            <i class="bi bi-send"></i>
+
         </button>
 
     </form>
@@ -46,6 +73,5 @@
 </div>
 
 @section Scripts {
-    <script src="~/js/Chat.js"
-            asp-append-version="true"></script>
+    <script src="~/js/Chat.js" asp-append-version="true"></script>
 }

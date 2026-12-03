@@ -1,0 +1,255 @@
+﻿body {
+    background-color: #eeeeee;
+}
+
+.MyReviewsContainer {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 1000px;
+    margin: 60px auto;
+
+    gap: 25px;
+}
+
+.MyReviewsContainer > h1 {
+    padding: 40px;
+    margin-bottom: 10px;
+
+    background-color: #353535;
+    color: white;
+
+    font-size: 36px;
+    font-weight: 600;
+
+    border-radius: 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.MyReviewsContainer > h1::before,
+.MyReviewsContainer > h1::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    background-color: #454545;
+    border-radius: 25px;
+
+    transform: rotate(45deg);
+}
+
+.MyReviewsContainer > h1::before {
+    right: -30px;
+    top: -100px;
+}
+
+.MyReviewsContainer > h1::after {
+    right: 80px;
+    bottom: -150px;
+
+    background-color: #505050;
+}
+
+.MyReviewsContainer .card {
+    background-color: white;
+    color: #353535;
+
+    border: none;
+    border-radius: 18px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.MyReviewsContainer .card:hover {
+    transform: translateY(-5px);
+
+    background-color: #353535;
+    color: white;
+}
+
+.MyReviewsContainer .card-body {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+    padding: 30px;
+}
+
+.MyReviewsContainer .card-body h3 {
+    font-size: 25px;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.MyReviewsContainer .card-body p {
+    margin: 0;
+
+    color: #555555;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.MyReviewsContainer .card-body .text-muted {
+    font-size: 13px;
+    color: #888888 !important;
+}
+
+.MyReviewsContainer .card:hover p,
+.MyReviewsContainer .card:hover .text-muted {
+    color: #cccccc !important;
+}
+
+.MyReviewsContainer .card-body > p:nth-last-of-type(1) {
+    align-self: flex-start;
+
+    padding: 8px 15px;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.MyReviewsContainer .card:hover .card-body > p:nth-last-of-type(1) {
+    background-color: #505050;
+    color: white !important;
+}
+
+.MyReviewsContainer .card-body > .d-flex {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px !important;
+
+    padding-top: 20px;
+    margin-top: 5px;
+
+    border-top: 1px solid #dddddd;
+}
+
+.MyReviewsContainer .card:hover .card-body > .d-flex {
+    border-top-color: #606060;
+}
+
+.MyReviewsContainer .btn {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.MyReviewsContainer .btn-dark {
+    background-color: white;
+    color: #353535;
+}
+
+.MyReviewsContainer .btn-dark:hover {
+    background-color: #dddddd;
+    color: #353535;
+}
+
+.MyReviewsContainer .btn-danger {
+    background-color: #212529;
+    color: white;
+}
+
+.MyReviewsContainer .btn-danger:hover {
+    background-color: #505050;
+    color: white;
+}
+
+.MyReviewsContainer .card:hover .btn-dark {
+    background-color: white;
+    color: #353535;
+}
+
+.MyReviewsContainer .card:hover .btn-dark:hover {
+    background-color: #dddddd;
+}
+
+.MyReviewsContainer .card:hover .btn-danger {
+    background-color: #212529;
+    color: white;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.MyReviewsContainer .card:hover .btn-danger:hover {
+    background-color: #606060;
+}
+
+.MyReviewsContainer .btn:hover {
+    transform: translateY(-2px);
+}
+
+.MyReviewsContainer .btn:focus-visible {
+    outline: 2px solid #808080;
+    outline-offset: 4px;
+}
+
+.MyReviewsContainer > p {
+    padding: 25px;
+
+    background-color: white;
+    color: #666666;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.MyReviewsContainer > .text-danger {
+    color: #353535 !important;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .MyReviewsContainer {
+        margin: 30px auto;
+
+        gap: 20px;
+    }
+
+    .MyReviewsContainer > h1 {
+        padding: 30px;
+        font-size: 28px;
+    }
+
+    .MyReviewsContainer .card-body {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .MyReviewsContainer * {
+        transition: none;
+    }
+
+    .MyReviewsContainer .card:hover,
+    .MyReviewsContainer .btn:hover {
+        transform: none;
+    }
+}

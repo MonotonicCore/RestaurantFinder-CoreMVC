@@ -4,88 +4,155 @@
     ViewData["Title"] = "Edit Review";
 }
 
-<div class="container mt-5" style="max-width: 700px;">
+@section Styles {
+    <link rel="stylesheet" href="~/css/EditReview.css" asp-append-version="true" />
+}
 
-    <h1>Edit Review</h1>
+<div class="EditReviewContainer">
 
-    <form asp-action="Edit" method="post">
+    <div class="EditReviewHeader">
+
+        <h1>Edit Review</h1>
+        <p>Update your dining experience.</p>
+
+    </div>
+
+    <form class="EditReviewForm" asp-action="Edit" method="post">
 
         <input asp-for="ReviewID" type="hidden" />
 
-        <div asp-validation-summary="All"
-             class="text-danger"></div>
+        <div asp-validation-summary="All" class="ReviewValidation"></div>
 
-        <div class="mb-3">
-            <label asp-for="VisitDate">Date of Visit</label>
-            <input asp-for="VisitDate"
-                   type="date"
-                   class="form-control" />
-        </div>
+        <section class="VisitInformation">
 
-        <div class="mb-3">
-            <label asp-for="OverallRating">Overall Rating</label>
-            <select asp-for="OverallRating" class="form-select">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <option value="@i">@i Stars</option>
-                }
-            </select>
-        </div>
+            <h2>Visit Information</h2>
 
-        <div class="mb-3">
-            <label asp-for="FoodRating">Food Quality</label>
-            <select asp-for="FoodRating" class="form-select">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <option value="@i">@i Stars</option>
-                }
-            </select>
-        </div>
+            <div class="ReviewField">
 
-        <div class="mb-3">
-            <label asp-for="ServiceRating">Service</label>
-            <select asp-for="ServiceRating" class="form-select">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <option value="@i">@i Stars</option>
-                }
-            </select>
-        </div>
+                <label asp-for="VisitDate">
+                    <i class="bi bi-calendar-event"></i>
+                    Date of Visit
+                </label>
 
-        <div class="mb-3">
-            <label asp-for="AtmosphereRating">Atmosphere</label>
-            <select asp-for="AtmosphereRating" class="form-select">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <option value="@i">@i Stars</option>
-                }
-            </select>
-        </div>
+                <input asp-for="VisitDate" type="date" />
 
-        <div class="mb-3">
-            <label asp-for="PriceRating">Price Level</label>
-            <select asp-for="PriceRating" class="form-select">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <option value="@i">@(new string('$', i))</option>
-                }
-            </select>
-        </div>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="ReviewText">Your Review</label>
+        </section>
+
+        <section class="ReviewRatings">
+
+            <h2>Your Ratings</h2>
+
+            <div class="OverallRatingField">
+
+                <label asp-for="OverallRating">
+                    <i class="bi bi-star"></i>
+                    Overall Rating
+                </label>
+
+                <select asp-for="OverallRating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <option value="@i">@i Stars</option>
+                    }
+                </select>
+
+            </div>
+
+            <div class="RatingFields">
+
+                <div class="ReviewField">
+
+                    <label asp-for="FoodRating">
+                        <i class="bi bi-fork-knife"></i>
+                        Food Quality
+                    </label>
+
+                    <select asp-for="FoodRating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <option value="@i">@i Stars</option>
+                        }
+                    </select>
+
+                </div>
+
+                <div class="ReviewField">
+
+                    <label asp-for="ServiceRating">
+                        <i class="bi bi-bell"></i>
+                        Service
+                    </label>
+
+                    <select asp-for="ServiceRating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <option value="@i">@i Stars</option>
+                        }
+                    </select>
+
+                </div>
+
+                <div class="ReviewField">
+
+                    <label asp-for="AtmosphereRating">
+                        <i class="bi bi-lamp"></i>
+                        Atmosphere
+                    </label>
+
+                    <select asp-for="AtmosphereRating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <option value="@i">@i Stars</option>
+                        }
+                    </select>
+
+                </div>
+
+                <div class="ReviewField">
+
+                    <label asp-for="PriceRating">
+                        <i class="bi bi-wallet2"></i>
+                        Price Level
+                    </label>
+
+                    <select asp-for="PriceRating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <option value="@i">@(new string('$', i))</option>
+                        }
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="ReviewContent">
+
+            <h2>Your Review</h2>
+
             <textarea asp-for="ReviewText"
-                      class="form-control"
-                      rows="5"></textarea>
+                      rows="5"
+                      aria-label="Your Review"
+                      placeholder="Share your dining experience..."></textarea>
+
+        </section>
+
+        <div class="ReviewActions">
+
+            <a asp-action="Index">
+                Cancel
+            </a>
+
+            <button type="submit">
+                <i class="bi bi-check-lg"></i>
+                Save Changes
+            </button>
+
         </div>
-
-        <button type="submit" class="btn btn-dark">
-            Save Changes
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
 
     </form>
 

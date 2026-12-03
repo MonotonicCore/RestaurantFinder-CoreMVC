@@ -553,7 +553,7 @@
 
 /* dot adjustment https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient */
 
-body {
+/*body {
     background: #eeeeee url("/Images/dot.svg") repeat;
     background-size: 120px 120px;
     animation: dotFlow 6s linear infinite;
@@ -563,11 +563,58 @@ body {
     to {
         background-position: 120px 120px;
     }
+}*/
+
+body {
+    background-color: #eeeeee;
+
+    background-image:
+        url("/Images/diamond.svg"),
+        url("/Images/diamond.svg");
+
+/*    background-size: 220px 220px;
+    background-position: 0 0, 110px 110px;*/
+
+    background-size: 480px 480px;
+    background-position: 0 0, 240px 240px;
+
+    animation: DiamondFlow 45s linear infinite;
+}
+
+#RestaurantResults {
+    /* transition: opacity 0.25s; */
+    transition: opacity 0.8s ease-in-out;
+}
+
+#RestaurantResults.RestaurantLoading {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+#RestaurantSearchStatus:not(:empty) {
+    margin: 20px auto;
+    text-align: center;
+    color: #353535;
+}
+
+@keyframes DiamondFlow {
+    from {
+        background-position: 0 0, 240px 240px;
+    }
+
+    to {
+        /*        background-position: 220px 220px, 330px 330px;*/
+        background-position: 480px 480px, 720px 720px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     body {
         animation: none;
+    }
+
+    #RestaurantResults {
+        transition: none;
     }
 
     .RestaurantCard,

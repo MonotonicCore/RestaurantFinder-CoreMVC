@@ -35,6 +35,11 @@ namespace RestaurantFinderCore.Controllers
 
             List<RestaurantCardViewModel> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
 
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                return PartialView("_RestaurantList", restaurants);
+            }
+
             return View(restaurants);
         }
 

@@ -47,9 +47,32 @@ button.accept-policy {
 }
 
 .footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+    position: relative;
+
+    width: 100%;
+    padding: 20px 0;
+    margin-top: auto;
+
+    flex-shrink: 0;
+
+    background-color: white;
+    color: #666666;
+
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+
+    font-size: 14px;
+    line-height: normal;
+
+    z-index: 10;
+}
+
+.footer a {
+    color: #353535;
+    text-decoration: none;
+
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #888888;
 }

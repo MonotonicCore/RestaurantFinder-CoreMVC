@@ -1,22 +1,37 @@
 ﻿/* animated background */
 
 body {
-    background: #eeeeee url("/Images/dot.svg") repeat;
-    background-size: 120px 120px;
+    background-color: #eeeeee;
 
-    animation: LightFlow 6s linear infinite;
+    background-image:
+        url("/Images/diamond.svg"),
+        url("/Images/diamond.svg");
+
+    background-size: 480px 480px;
+    background-position: 0 0, 240px 240px;
+
+    animation: LightFlow 45s linear infinite;
+
     overflow-x: clip;
 }
 
 @keyframes LightFlow {
+    from {
+        background-position: 0 0, 240px 240px;
+    }
+
     to {
-        background-position: 120px 120px;
+        background-position: 480px 480px, 720px 720px;
     }
 }
 
 @keyframes DarkFlow {
+    from {
+        background-position: 0 0;
+    }
+
     to {
-        background-position: -120px 120px;
+        background-position: -240px 240px;
     }
 }
 
@@ -25,23 +40,40 @@ body {
 .GroupDiningContainer {
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    padding: 30px 0 0;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    gap: 45px;
+    padding: 40px 0 50px;
 }
 
 .GroupDiningContainer button {
-    background-color: #333;
+    background-color: #353535;
     color: white;
 
     border: none;
     border-radius: 30px;
 
-    padding: 10px 25px;
-    transition: 0.2s;
+    padding: 12px 28px;
+
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
 }
 
 .GroupDiningContainer button:hover {
-    background-color: #555;
+    background-color: #555555;
+
+    transform: translateY(-2px);
+}
+
+.GroupDiningContainer button:disabled {
+    transform: none;
+}
+
+.GroupDiningContainer button:focus-visible,
+.GroupDiningContainer a:focus-visible {
+    outline: 2px solid #999999;
+    outline-offset: 4px;
 }
 
 main.pb-3 {
@@ -51,101 +83,196 @@ main.pb-3 {
 /* community status */
 
 .CommunityStatus {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 
     align-items: stretch;
+
     gap: 30px;
-
-    position: relative;
-    z-index: 0;
-
-    padding: 0 60px;
-    margin-bottom: -70px;
 }
 
 .CommunityTitle {
-    padding: 25px 30px 55px;
-    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
-    border-radius: 15px;
+    gap: 12px;
+    padding: 30px;
+
+    background-color: white;
+    color: #353535;
+
+    border-radius: 20px;
+
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
+.CommunityTitle h1,
+.CommunityTitle h2 {
+    margin: 0;
+
+    font-size: 30px;
+    font-weight: 500;
+}
+
 .CommunityTitle p {
-    color: #555;
+    margin: 0;
+
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .OnlineStatus {
     display: flex;
     align-items: center;
-    gap: 8px;
 
-    color: gray;
-    font-size: 14px;
+    gap: 10px;
+
+    color: #666666;
+    font-size: 13px;
 }
 
 .OnlineIndicator {
     width: 8px;
     height: 8px;
 
-    background-color: #42a66b;
+    flex-shrink: 0;
+
+    background-color: #353535;
     border-radius: 50%;
+
+    box-shadow: 0 0 0 4px #eeeeee;
 }
 
 .CommunityStats {
     display: flex;
+    justify-content: center;
     align-items: center;
-    padding: 20px 20px 50px;
+
+    padding: 30px 20px;
 
     background-color: white;
-    border-radius: 15px;
+    color: #353535;
+
+    border-radius: 20px;
+
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .StatItem {
+    flex: 1;
+    min-width: 0;
+
     text-align: center;
-    padding: 0 30px;
+
+    padding: 10px 20px;
 }
 
 .StatItem:not(:last-child) {
-    border-right: 1px solid #ddd;
+    border-right: 1px solid #dddddd;
+}
+
+.StatItem h2,
+.StatItem h3,
+.StatItem strong {
+    margin: 0 0 8px;
+
+    font-size: 32px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
 }
 
 .StatItem span {
-    color: gray;
-    font-size: 14px;
+    color: #777777;
+    font-size: 13px;
 }
 
 /* welcome banner */
 
 .WelcomeBanner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    padding: 80px 40px;
+
     text-align: center;
-    background-color: #333;
+
+    background-color: #353535;
     color: white;
 
-    padding: 70px;
-    border-radius: 20px;
+    border-radius: 25px;
 
     position: relative;
-    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.WelcomeBanner::before,
+.WelcomeBanner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 35px;
+
+    background-color: #454545;
+
+    transform: rotate(45deg);
+
+    z-index: -1;
+    pointer-events: none;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.WelcomeBanner::before {
+    top: -190px;
+    left: -100px;
+}
+
+.WelcomeBanner::after {
+    right: -100px;
+    bottom: -190px;
+
+    background-color: #404040;
 }
 
 .WelcomeBanner h2 {
-    font-size: 42px;
+    margin: 0;
+
+    font-size: 46px;
     font-weight: 300;
+
+    letter-spacing: -1px;
 }
 
+.WelcomeBanner p {
+    max-width: 600px;
+    margin: 0;
+
+    color: #cccccc;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
 
 .RoomActions {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 
     gap: 20px;
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .RoomActions button,
@@ -154,61 +281,148 @@ main.pb-3 {
     justify-content: center;
     align-items: center;
 
-    gap: 8px;
+    gap: 10px;
+    padding: 14px 30px;
+
     background-color: white;
-    color: #333;
+    color: #353535;
 
     border: none;
     border-radius: 30px;
 
-    padding: 10px 25px;
-    transition: 0.2s;
+    font-size: 14px;
     text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.RoomActions > :last-child:not(:first-child) {
+    background-color: #505050;
+    color: white;
 }
 
 .RoomActions button:hover,
 .RoomActions a:hover {
-    background-color: #ddd;
-    color: #333;
+    background-color: #dddddd;
+    color: #353535;
+
+    transform: translateY(-3px);
 }
 
 /* recent restaurant discussions */
 
 .RecentDiscussions {
+    padding: 20px 0;
+
     text-align: center;
+    color: #353535;
+}
+
+.RecentDiscussions h2 {
+    margin: 0 0 20px;
+
+    font-size: 30px;
+    font-weight: 500;
 }
 
 .DiscussionList {
     display: flex;
-
     justify-content: center;
-    gap: 30px;
-    margin-top: 25px;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    gap: 35px;
+    margin-top: 40px;
 }
 
 .DiscussionCard {
-    flex: 1;
-    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    flex: 1 1 250px;
+    min-width: 0;
+    max-width: 360px;
+
+    gap: 20px;
+    padding: 35px 25px;
 
     background-color: white;
-    border-radius: 15px;
+    color: #353535;
+
+    border-radius: 20px;
 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.DiscussionCard:hover {
+    background-color: #353535;
+    color: white;
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .DiscussionImage {
-    font-size: 40px;
-    color: gray;
-    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 80px;
+    height: 80px;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.DiscussionCard:hover .DiscussionImage {
+    background-color: #505050;
+    color: white;
+}
+
+.DiscussionInfo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
 }
 
 .DiscussionInfo h3 {
+    margin: 0;
+
     font-size: 22px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
 }
 
 .DiscussionInfo span {
-    color: gray;
+    color: #777777;
     font-size: 13px;
+
+    transition: color 0.3s;
+}
+
+.DiscussionCard:hover .DiscussionInfo span {
+    color: #cccccc;
+}
+
+.DiscussionCard a {
+    color: inherit;
+    text-decoration: none;
 }
 
 /* public dining rooms */
@@ -216,73 +430,162 @@ main.pb-3 {
 .PublicRooms {
     position: relative;
     isolation: isolate;
-    padding: 40px 0;
+    overflow: hidden;
+
+    padding: 45px;
+
+    background-color: #303030;
     color: white;
+
+    border-radius: 25px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 .PublicRooms::before {
     content: "";
+
     position: absolute;
-    inset: 0 calc(50% - 50vw);
+    inset: 0;
+
     z-index: -1;
+    pointer-events: none;
 
-    background-image: conic-gradient( #353535 25%, #252525 0 50%, #353535 0 75%, #252525 0 );
-    background-size: 120px 120px;
-    border-top: 5px solid white;
+    background-image: conic-gradient(
+        from 45deg,
+        #353535 25%,
+        #303030 25% 50%,
+        #353535 50% 75%,
+        #303030 75%
+    );
 
-    box-shadow: inset 0 8px 15px -8px black;
-    animation: DarkFlow 6s linear infinite;
+    background-size: 240px 240px;
+
+    animation: DarkFlow 35s linear infinite;
+}
+
+.PublicRooms h2 {
+    margin: 0 0 15px;
+
+    font-size: 30px;
+    font-weight: 400;
 }
 
 .PublicRoomList {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
+
+    gap: 20px;
+    margin-top: 30px;
 }
 
 .PublicRoomCard {
     display: flex;
     align-items: center;
+
     gap: 25px;
     padding: 25px;
+
     background-color: #454545;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.PublicRoomCard:hover {
+    background-color: #505050;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 .RoomIcon {
-    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    background-color: #555555;
     color: white;
+
+    border-radius: 15px;
+
+    font-size: 28px;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.PublicRoomCard:hover .RoomIcon {
+    background-color: white;
+    color: #353535;
 }
 
 .RoomInfo {
+    display: flex;
+    flex-direction: column;
+
     flex: 1;
+    min-width: 0;
+
+    gap: 8px;
 }
 
 .RoomInfo h3 {
+    margin: 0;
+
     font-size: 22px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
 }
 
 .RoomInfo span {
-    color: #bbb;
-    font-size: 14px;
+    color: #cccccc;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
 }
 
 .PublicRooms button {
     background-color: white;
-    color: #333;
+    color: #353535;
+
+    min-width: 90px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
 .PublicRooms button:hover {
-    background-color: #ddd;
+    background-color: #dddddd;
+    color: #353535;
 }
 
 /* pagination */
 
 .LoadMoreContainer {
     text-align: center;
-    margin-top: 25px;
+    margin-top: 35px;
+}
+
+.PublicRooms .LoadMoreButton {
+    background-color: #505050;
+    color: white;
+
+    padding: 12px 35px;
+}
+
+.PublicRooms .LoadMoreButton:hover {
+    background-color: white;
+    color: #353535;
 }
 
 
@@ -294,19 +597,204 @@ main.pb-3 {
 }
 
 .EmptyRooms {
-    color: gray;
+    color: #cccccc;
     text-align: center;
-    padding: 40px 0;
+
+    padding: 50px 20px;
+
+    background-color: #454545;
+
+    border-radius: 15px;
 }
 
 .LoadMoreButton:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+
+    transform: none;
 }
 
 .FormError,
 #LoadRoomStatus {
-    color: #b33;
+    color: #555555;
     font-size: 14px;
     text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.PublicRooms .FormError,
+.PublicRooms #LoadRoomStatus {
+    color: #dddddd;
+}
+
+@media (max-width: 1000px) {
+    .GroupDiningContainer {
+        gap: 35px;
+    }
+
+    .CommunityStatus {
+        gap: 20px;
+    }
+
+    .CommunityTitle,
+    .CommunityStats {
+        padding: 25px;
+    }
+
+    .StatItem {
+        padding: 10px 15px;
+    }
+
+    .DiscussionList {
+        gap: 40px;
+    }
+
+    .DiscussionCard {
+        flex-basis: 200px;
+    }
+
+    .PublicRooms {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 760px) {
+    .GroupDiningContainer {
+        gap: 30px;
+        padding: 25px 0 35px;
+    }
+
+    .CommunityStatus {
+        grid-template-columns: 1fr;
+    }
+
+    .WelcomeBanner {
+        padding: 60px 25px;
+    }
+
+    .WelcomeBanner h2 {
+        font-size: 36px;
+    }
+
+    .RecentDiscussions h2,
+    .PublicRooms h2 {
+        font-size: 26px;
+    }
+
+    .DiscussionCard {
+        flex-basis: 180px;
+        padding: 30px 20px;
+    }
+
+    .PublicRooms {
+        padding: 25px;
+    }
+
+    .PublicRoomCard {
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .RoomIcon {
+        width: 50px;
+        height: 50px;
+
+        font-size: 22px;
+    }
+
+    .RoomInfo h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .CommunityTitle h1,
+    .CommunityTitle h2 {
+        font-size: 26px;
+    }
+
+    .CommunityStats {
+        padding: 20px 10px;
+
+        flex-wrap: wrap;
+    }
+
+    .StatItem {
+        padding: 10px;
+    }
+
+    .StatItem h2,
+    .StatItem h3,
+    .StatItem strong {
+        font-size: 25px;
+    }
+
+    .WelcomeBanner h2 {
+        font-size: 30px;
+    }
+
+    .RoomActions {
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .RoomActions a,
+    .RoomActions button {
+        width: 100%;
+    }
+
+    .DiscussionList {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .DiscussionCard {
+        flex: auto;
+        max-width: none;
+    }
+
+    .PublicRooms {
+        padding: 20px;
+    }
+
+    .PublicRoomCard {
+        flex-wrap: wrap;
+
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .RoomInfo {
+        flex-basis: calc(100% - 65px);
+    }
+
+    .PublicRoomCard form {
+        width: 100%;
+    }
+
+    .PublicRoomCard button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .PublicRooms::before {
+        animation: none;
+    }
+
+    .GroupDiningContainer * {
+        transition: none;
+    }
+
+    .GroupDiningContainer button:hover,
+    .RoomActions a:hover,
+    .DiscussionCard:hover,
+    .PublicRoomCard:hover {
+        transform: none;
+    }
 }
