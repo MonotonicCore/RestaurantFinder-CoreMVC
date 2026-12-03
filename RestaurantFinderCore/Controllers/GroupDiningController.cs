@@ -22,6 +22,8 @@ namespace RestaurantFinderCore.Controllers
         [HttpGet]
         public IActionResult Index()
         {
+            ViewBag.PublicRoomCount = db.GetPublicDiningRoomCount();
+
             return View(db.GetPublicDiningRooms());
         }
 
@@ -319,6 +321,7 @@ namespace RestaurantFinderCore.Controllers
 
             return PartialView("_PublicRoomCards", rooms);
         }
+
 
     }
 }

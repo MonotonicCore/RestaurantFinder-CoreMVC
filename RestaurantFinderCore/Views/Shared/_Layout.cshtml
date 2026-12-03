@@ -98,6 +98,14 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Community presence scripts -->
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="https://cdn.ably.com/lib/ably.min-3.js"></script>
+        <script src="~/js/CommunityPresence.js" data-token-url="@Url.Action("GetToken", "CommunityApi")" asp-append-version="true"></script>
+    }
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

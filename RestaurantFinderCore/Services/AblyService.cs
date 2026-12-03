@@ -67,5 +67,21 @@ namespace RestaurantFinderCore.Services
             await ably.Channels.Get(channelName).PublishAsync("reaction-changed", json);
         }
 
+        public async Task<string> CreateCommunityTokenRequest(int userID)
+        {
+            Dictionary<string, string[]> permissions = new()
+            {
+                { "groupdining:community", new[] { "subscribe", "presence" } }
+            };
+
+            Capability capability = new Capability(JsonSerializer.Serialize(permissions));
+
+            return await ably.Auth.CreateTokenRequestAsync(new TokenParams
+            {
+                ClientId = userID.ToString(),
+                Capability = capability
+            });
+        }
+
     }
 }
