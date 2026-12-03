@@ -9,5 +9,7 @@ namespace RestaurantFinderCore.Models
 
         [Required]
         public string Password { get; set; } = "";
+
+        public bool RememberUsername { get; set; }
     }
 }

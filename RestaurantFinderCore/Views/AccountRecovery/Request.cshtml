@@ -1,0 +1,61 @@
+﻿@model RestaurantFinderCore.Models.RecoveryViewModel
+
+@{
+    string mode = ViewData["Mode"]?.ToString() ?? "";
+    string title = "";
+
+    if (mode == "ForgotPassword")
+    {
+        title = "Forgot Password";
+    }
+    else if (mode == "ForgotUsername")
+    {
+        title = "Forgot Username";
+    }
+    else
+    {
+        title = "Resend Verification";
+    }
+
+    ViewData["Title"] = title;
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <h2>@title</h2>
+
+    <p>Enter your account information to receive a recovery email.</p>
+
+    <form asp-action="@mode" method="post">
+
+        @if (mode == "ForgotUsername")
+        {
+            <label>Email Address</label>
+
+            <input asp-for="Email"
+                   type="email"
+                   class="form-control mb-3"
+                   required />
+        }
+        else
+        {
+            <label>Username</label>
+
+            <input asp-for="Username"
+                   class="form-control mb-3"
+                   required />
+        }
+
+        <button type="submit" class="btn btn-dark">
+            Send Email
+        </button>
+
+        <a asp-controller="Authentication"
+           asp-action="LoginPage"
+           class="btn btn-secondary">
+            Back to Login
+        </a>
+
+    </form>
+
+</div>
