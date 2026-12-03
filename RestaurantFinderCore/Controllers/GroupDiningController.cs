@@ -22,9 +22,12 @@ namespace RestaurantFinderCore.Controllers
         }
 
         [HttpGet]
+        [HttpGet]
         public IActionResult Index()
         {
             ViewBag.PublicRoomCount = db.GetPublicDiningRoomCount();
+            ViewBag.ActiveDiscussionCount = db.GetActiveDiningDiscussionCount();
+            ViewBag.RecentDiscussions = db.GetRecentDiningDiscussions();
 
             return View(db.GetPublicDiningRooms());
         }

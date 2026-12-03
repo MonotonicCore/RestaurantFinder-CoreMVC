@@ -446,5 +446,42 @@ namespace RestaurantFinderCore.Data
             return JsonSerializer.Deserialize<DiningPreferences>(json) ?? new DiningPreferences();
         }
 
+        public int GetActiveDiningDiscussionCount()
+        {
+            SqlCommand cmd = new SqlCommand("GetActiveDiningDiscussionCount");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            return Convert.ToInt32(ds.Tables[0].Rows[0]["DiscussionCount"]);
+        }
+
+        public List<RecentDiningDiscussion> GetRecentDiningDiscussions()
+        {
+            SqlCommand cmd = new SqlCommand("GetRecentDiningDiscussions");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            List<RecentDiningDiscussion> discussions = new List<RecentDiningDiscussion>();
+
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                RecentDiningDiscussion discussion = new RecentDiningDiscussion
+                {
+                    RoomID = Convert.ToInt32(row["RoomID"]),
+                    RoomName = row["RoomName"].ToString() ?? "",
+                    DiningLocation = row["DiningLocation"].ToString() ?? "",
+
+                    MessageCount = Convert.ToInt32(row["MessageCount"]),
+                    LastMessageAt = Convert.ToDateTime(row["LastMessageAt"])
+                };
+
+                discussions.Add(discussion);
+            }
+
+            return discussions;
+        }
+
     }
 }

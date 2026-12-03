@@ -1,11 +1,10 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-
-@model List<RestaurantFinderCore.Models.DiningRoom>
+﻿@model List<RestaurantFinderCore.Models.DiningRoom>
 
 @{
     ViewData["Title"] = "Group Dining";
+
+    var recentDiscussions = ViewBag.RecentDiscussions as List<RestaurantFinderCore.Models.RecentDiningDiscussion>
+    ?? new List<RestaurantFinderCore.Models.RecentDiningDiscussion>();
 }
 
 @section Styles {
@@ -13,7 +12,7 @@
 }
 
 <div class="GroupDiningContainer">
-    
+
     <section class="CommunityStatus">
 
         <div class="CommunityTitle">
@@ -28,28 +27,20 @@
 
         </div>
 
-        <a asp-controller="GroupDining"
-           asp-action="RoomPage"
-           class="btn btn-dark">
-            Test Join Room
-        </a>
-
         <div class="CommunityStats">
 
             <div class="StatItem">
-                @* <h2 id="OnlineCount">24</h2> *@
                 <h2 id="OnlineUserCount">—</h2>
                 <span>Users Online</span>
             </div>
 
             <div class="StatItem">
-                @* <h2 id="RoomCount">12</h2> *@
                 <h2 id="RoomCount">@ViewBag.PublicRoomCount</h2>
                 <span>Public Rooms</span>
             </div>
 
             <div class="StatItem">
-                <h2 id="DiscussionCount">8</h2>
+                <h2 id="DiscussionCount">@ViewBag.ActiveDiscussionCount</h2>
                 <span>Active Discussions</span>
             </div>
 
@@ -57,31 +48,18 @@
 
     </section>
 
-    
     <section class="WelcomeBanner">
 
         <p>Call your families and friend to dine</p>
-
         <h2>Better Together.</h2>
-
         <p>Discover, discuss and decide where to eat together.</p>
 
         <div class="RoomActions">
-
-            @* <button type="button" class="CreateRoomButton">
-                <i class="bi bi-plus-lg"></i>
-                Create Room
-            </button> *@
 
             <a class="CreateRoomButton" asp-controller="GroupDining" asp-action="CreateRoomPage">
                 <i class="bi bi-plus-lg"></i>
                 Create Room
             </a>
-
-            @* <button type="button" class="JoinRoomButton">
-                <i class="bi bi-door-open"></i>
-                Join with Code
-            </button> *@
 
             <a class="JoinRoomButton" asp-controller="GroupDining" asp-action="JoinCodePage">
                 <i class="bi bi-door-open"></i>
@@ -92,34 +70,55 @@
 
     </section>
 
-    
     <section class="RecentDiscussions">
 
         <div class="SectionHeader">
-            <h2>Recent Restaurant Discussions</h2>
-            <button type="button">View All</button>
+            <h2>Recent Dining Discussions</h2>
+            <button type="button" onclick="document.getElementById('PublicRooms').scrollIntoView({ behavior: 'smooth' })">
+                View All Rooms
+            </button>
         </div>
 
         <div class="DiscussionList">
 
-            @* temp cards for layout testing, 3 should be align on the top *@
-            @for (int i = 0; i < 3; i++)
+            @if (recentDiscussions.Count == 0)
+            {
+                <div class="EmptyRooms">
+                    No recent discussions available
+                </div>
+            }
+
+            @foreach (var discussion in recentDiscussions)
             {
                 <div class="DiscussionCard">
 
                     <div class="DiscussionImage">
-                        <i class="bi bi-image"></i>
+                        <i class="bi bi-chat-dots"></i>
                     </div>
 
                     <div class="DiscussionInfo">
-                        <h3>Restaurant Name</h3>
-                        <p>Philadelphia, PA</p>
+                        <h3>@discussion.RoomName</h3>
+                        <p>@discussion.DiningLocation</p>
+
                         <p>
-                            @* ! change 5 people chatting on serv amt later *@
                             <i class="bi bi-chat-dots"></i>
-                            5 users online
+                            @discussion.MessageCount messages
                         </p>
-                        <span>Active just now</span>
+
+                        <span>
+                            Last active @discussion.LastMessageAt.ToString("MMM d, HH:mm") UTC
+                        </span>
+
+                        <form asp-controller="GroupDining" asp-action="JoinPublicRoom" method="post">
+
+                            <input type="hidden" name="roomID" value="@discussion.RoomID" />
+
+                            <button type="submit" class="btn btn-dark">
+                                Join Discussion
+                            </button>
+
+                        </form>
+
                     </div>
 
                 </div>
@@ -129,8 +128,7 @@
 
     </section>
 
-
-    <section class="PublicRooms">
+    <section class="PublicRooms" id="PublicRooms">
 
         <div class="SectionHeader">
             <h2>Public Rooms</h2>
@@ -160,13 +158,8 @@
         {
             <div class="LoadMoreContainer">
 
-                <button type="button"
-                        class="LoadMoreButton"
-                        id="LoadMoreButton"
-                        data-url="@Url.Action("LoadPublicRooms", "GroupDining")">
-
+                <button type="button" class="LoadMoreButton" id="LoadMoreButton" data-url="@Url.Action("LoadPublicRooms", "GroupDining")">
                     Load More
-
                 </button>
 
             </div>
