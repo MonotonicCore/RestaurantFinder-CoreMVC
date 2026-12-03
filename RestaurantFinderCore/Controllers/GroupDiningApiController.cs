@@ -184,9 +184,40 @@ namespace RestaurantFinderCore.Controllers
             }
         }
 
+        //[HttpPost("restaurants")]
+        //public ActionResult<List<DiningRoomRestaurant>> SuggestRestaurant(
+        //    int roomID, [FromBody] SuggestDiningRoomRestaurantRequest request)
+        //{
+        //    int userID = GetCurrentUserID();
+
+        //    if (userID == 0)
+        //    {
+        //        return Unauthorized();
+        //    }
+
+        //    if (roomID <= 0 || request.RestaurantID <= 0)
+        //    {
+        //        return BadRequest("Invalid restaurant");
+        //    }
+
+        //    try
+        //    {
+        //        db.SuggestDiningRoomRestaurant(
+        //            roomID,
+        //            request.RestaurantID,
+        //            userID
+        //        );
+
+        //        return Ok(db.GetDiningRoomRestaurants(roomID, userID));
+        //    }
+        //    catch (SqlException ex)
+        //    {
+        //        return GetDatabaseError(ex);
+        //    }
+        //}
+
         [HttpPost("restaurants")]
-        public ActionResult<List<DiningRoomRestaurant>> SuggestRestaurant(
-            int roomID, [FromBody] SuggestDiningRoomRestaurantRequest request)
+        public async Task<ActionResult<List<DiningRoomRestaurant>>> SuggestRestaurant(int roomID, [FromBody] SuggestDiningRoomRestaurantRequest request, [FromServices] AblyService ablyService)
         {
             int userID = GetCurrentUserID();
 
@@ -202,33 +233,81 @@ namespace RestaurantFinderCore.Controllers
 
             try
             {
-                db.SuggestDiningRoomRestaurant(
-                    roomID,
-                    request.RestaurantID,
-                    userID
-                );
-
-                return Ok(db.GetDiningRoomRestaurants(roomID, userID));
+                db.SuggestDiningRoomRestaurant(roomID, request.RestaurantID, userID);
             }
             catch (SqlException ex)
             {
                 return GetDatabaseError(ex);
             }
+
+            try
+            {
+                await ablyService.PublishRestaurantsChanged(roomID);
+            }
+            catch (Exception)
+            {
+                Response.Headers["X-Realtime-Status"] = "failed";
+            }
+
+            return Ok(db.GetDiningRoomRestaurants(roomID, userID));
         }
 
+        //[HttpPut("votes/{restaurantID:int}")]
+        //public ActionResult<List<DiningRoomRestaurant>> SetVote(int roomID, int restaurantID)
+        //{
+        //    return UpdateVote(roomID, restaurantID, true);
+        //}
+
+        //[HttpDelete("votes/{restaurantID:int}")]
+        //public ActionResult<List<DiningRoomRestaurant>> RemoveVote(int roomID, int restaurantID)
+        //{
+        //    return UpdateVote(roomID, restaurantID, false);
+        //}
+
+        //private ActionResult<List<DiningRoomRestaurant>> UpdateVote(int roomID, int restaurantID, bool isVoted)
+        //{
+        //    int userID = GetCurrentUserID();
+
+        //    if (userID == 0)
+        //    {
+        //        return Unauthorized();
+        //    }
+
+        //    if (roomID <= 0 || restaurantID <= 0)
+        //    {
+        //        return BadRequest("Invalid request");
+        //    }
+
+        //    try
+        //    {
+        //        db.SetDiningRoomVote(
+        //            roomID,
+        //            restaurantID,
+        //            userID,
+        //            isVoted
+        //        );
+
+        //        return Ok(db.GetDiningRoomRestaurants(roomID, userID));
+        //    }
+        //    catch (SqlException ex)
+        //    {
+        //        return GetDatabaseError(ex);
+        //    }
+        //}
+
         [HttpPut("votes/{restaurantID:int}")]
-        public ActionResult<List<DiningRoomRestaurant>> SetVote(int roomID, int restaurantID)
+        public async Task<ActionResult<List<DiningRoomRestaurant>>> SetVote(int roomID, int restaurantID, [FromServices] AblyService ablyService)
         {
-            return UpdateVote(roomID, restaurantID, true);
+            return await UpdateVote(roomID, restaurantID, true, ablyService);
         }
 
         [HttpDelete("votes/{restaurantID:int}")]
-        public ActionResult<List<DiningRoomRestaurant>> RemoveVote(int roomID, int restaurantID)
+        public async Task<ActionResult<List<DiningRoomRestaurant>>> RemoveVote(int roomID, int restaurantID, [FromServices] AblyService ablyService)
         {
-            return UpdateVote(roomID, restaurantID, false);
+            return await UpdateVote(roomID, restaurantID, false, ablyService);
         }
 
-        private ActionResult<List<DiningRoomRestaurant>> UpdateVote(int roomID, int restaurantID, bool isVoted)
+        private async Task<ActionResult<List<DiningRoomRestaurant>>> UpdateVote(int roomID, int restaurantID, bool isVoted, AblyService ablyService)
         {
             int userID = GetCurrentUserID();
 
@@ -244,19 +323,23 @@ namespace RestaurantFinderCore.Controllers
 
             try
             {
-                db.SetDiningRoomVote(
-                    roomID,
-                    restaurantID,
-                    userID,
-                    isVoted
-                );
-
-                return Ok(db.GetDiningRoomRestaurants(roomID, userID));
+                db.SetDiningRoomVote(roomID, restaurantID, userID, isVoted);
             }
             catch (SqlException ex)
             {
                 return GetDatabaseError(ex);
             }
+
+            try
+            {
+                await ablyService.PublishRestaurantsChanged(roomID);
+            }
+            catch (Exception)
+            {
+                Response.Headers["X-Realtime-Status"] = "failed";
+            }
+
+            return Ok(db.GetDiningRoomRestaurants(roomID, userID));
         }
 
         [HttpGet("token")]
@@ -381,6 +464,35 @@ namespace RestaurantFinderCore.Controllers
             }
         }
 
+        [HttpGet("restaurant-search")]
+        public ActionResult<List<DiningRoomRestaurantOption>> SearchRestaurants(int roomID, string? search = null)
+        {
+            int userID = GetCurrentUserID();
+
+            if (userID == 0)
+            {
+                return Unauthorized();
+            }
+
+            if (roomID <= 0 || search?.Length > 100)
+            {
+                return BadRequest("Invalid request");
+            }
+
+            try
+            {
+                if (db.GetDiningRoom(roomID, userID) == null)
+                {
+                    return NotFound("Room not found");
+                }
+
+                return Ok(db.SearchDiningRoomRestaurants(search?.Trim() ?? ""));
+            }
+            catch (SqlException ex)
+            {
+                return GetDatabaseError(ex);
+            }
+        }
 
     }
 }

@@ -38,6 +38,10 @@
      data-token-url="@Url.Action("GetAblyToken", "GroupDiningApi", new { roomID = room.RoomID })"
      data-participants-url="@Url.Action("GetParticipants", "GroupDiningApi", new { roomID = room.RoomID })"
      data-max-participants="@room.MaxParticipants"
+     data-reactions-url="@Url.Action("GetReactions", "GroupDiningApi", new { roomID = room.RoomID })"
+     data-restaurants-url="@Url.Action("GetRestaurants", "GroupDiningApi", new { roomID = room.RoomID })"
+     data-restaurant-search-url="@Url.Action("SearchRestaurants", "GroupDiningApi", new { roomID = room.RoomID })">
+     data-max-participants="@room.MaxParticipants"
      data-reactions-url="@Url.Action("GetReactions", "GroupDiningApi", new { roomID = room.RoomID })">
 
     <section class="RoomHeader">
@@ -343,6 +347,41 @@
         </div>
 
     </div>
+
+    <dialog id="RestaurantDialog" class="RestaurantDialog">
+
+        <div class="RestaurantDialogHeader">
+
+            <h2>Suggest Restaurant</h2>
+
+            <button type="button" id="CloseRestaurantDialog" aria-label="Close">
+
+                <i class="bi bi-x-lg"></i>
+
+            </button>
+
+        </div>
+
+        <form id="RestaurantSearchForm">
+
+            <input type="text" id="RestaurantSearchInput"
+                   placeholder="Search restaurants..."
+                   aria-label="Search restaurants"
+                   maxlength="100" />
+
+            <button type="submit" aria-label="Search">
+
+                <i class="bi bi-search"></i>
+
+            </button>
+
+        </form>
+
+        <div id="RestaurantSearchResults"></div>
+
+        <div id="RestaurantSearchStatus" role="status"></div>
+
+    </dialog>
 
 </div>
 

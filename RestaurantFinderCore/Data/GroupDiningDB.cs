@@ -375,5 +375,33 @@ namespace RestaurantFinderCore.Data
             return cuisines;
         }
 
+        public List<DiningRoomRestaurantOption> SearchDiningRoomRestaurants(string search)
+        {
+            SqlCommand cmd = new SqlCommand("SearchDiningRoomRestaurants");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@Search", search);
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            List<DiningRoomRestaurantOption> restaurants = new();
+
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                DiningRoomRestaurantOption restaurant = new DiningRoomRestaurantOption
+                {
+                    RestaurantID = Convert.ToInt32(row["RestaurantID"]),
+                    RestaurantName = row["RestaurantName"].ToString() ?? "",
+
+                    City = row["City"].ToString() ?? "",
+                    State = row["State"].ToString() ?? ""
+                };
+
+                restaurants.Add(restaurant);
+            }
+
+            return restaurants;
+        }
+
     }
 }
