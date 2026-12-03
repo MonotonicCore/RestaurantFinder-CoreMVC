@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using RestaurantFinderCore.Helpers;
@@ -52,7 +51,7 @@ namespace RestaurantFinderCore.Data
 
             return restaurants;
         }
-    public Restaurant? GetRestaurantByID(int id)
+        public Restaurant? GetRestaurantByID(int id)
         {
             SqlCommand cmd = new SqlCommand("sp_GetRestaurantByID");
             cmd.CommandType = CommandType.StoredProcedure;
@@ -101,5 +100,22 @@ namespace RestaurantFinderCore.Data
 
             return Convert.ToInt32(ds.Tables[0].Rows[0]["RestaurantID"]);
         }
+        public List<string> GetCuisines()
+        {
+            SqlCommand cmd = new SqlCommand("GetDiningRoomCuisines");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            List<string> cuisines = new List<string>();
+
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                cuisines.Add(row["CuisineName"].ToString() ?? "");
+            }
+
+            return cuisines;
+        }
+
     }
 }

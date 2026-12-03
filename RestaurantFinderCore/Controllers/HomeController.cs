@@ -3,6 +3,7 @@ using RestaurantFinderCore.Models;
 using System.Diagnostics;
 
 using RestaurantFinderCore.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace RestaurantFinderCore.Controllers
 {
@@ -20,19 +21,18 @@ namespace RestaurantFinderCore.Controllers
 
         public IActionResult MainPage(string city = "", string state = "", string cuisines = "")
         {
-            //List<Restaurant> restaurants = new List<Restaurant>();
+            city = city?.Trim() ?? "";
+            state = state?.Trim() ?? "";
+            cuisines = cuisines?.Trim() ?? "";
 
+            ViewBag.City = city;
+            ViewBag.State = state;
 
-            //// temp for testing data.
-            //restaurants.Add(new Restaurant
-            //{
-            //    RestaurantID = 31,
-            //    RestaurantName = "Test Restaurant",
-            //    City = "Philadelphia",
-            //    State = "PA"
-            //});
+            ViewBag.Cuisines = new SelectList(
+                restaurantDB.GetCuisines(),
+                cuisines
+            );
 
-            //List<Restaurant> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
             List<RestaurantCardViewModel> restaurants = restaurantDB.SearchRestaurants(city, state, cuisines);
 
             return View(restaurants);
@@ -48,5 +48,6 @@ namespace RestaurantFinderCore.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+
     }
 }

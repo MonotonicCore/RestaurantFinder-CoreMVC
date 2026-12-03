@@ -39,20 +39,33 @@
             <h2>Find Your Next Restaurant</h2>
 
             <form asp-controller="Home" asp-action="MainPage" method="get">
-                <input type="text" name="city" placeholder="City" />
-                <input type="text" name="state" placeholder="State" />
 
-                <select name="CuisineID" asp-items="@ViewBag.Cuisines">
+                <input type="text" name="city" placeholder="City" value="@ViewBag.City" maxlength="100" />
+                <input type="text" name="state" placeholder="State" value="@ViewBag.State" maxlength="50" />
+
+                <select name="cuisines" asp-items="ViewBag.Cuisines">
                     <option value="">Any Cuisine</option>
                 </select>
 
                 <button type="submit">Search</button>
+
+                <button type="button" onclick="window.location.href='@Url.Action("MainPage", "Home")'">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Clear
+                </button>
+
             </form>
         </div>
     </div>
 
 
     <div class="RestaurantList">
+
+        @if (Model.Count == 0)
+        {
+            <p>No restaurants match your search</p>
+        }
+
         @foreach (var card in Model)
         {
             var restaurant = card.Restaurant;
