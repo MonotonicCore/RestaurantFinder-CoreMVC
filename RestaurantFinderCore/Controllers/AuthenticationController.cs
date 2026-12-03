@@ -54,11 +54,18 @@ namespace RestaurantFinderCore.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            if (model.UserType != "Reviewer" &&
+                model.UserType != "Representative")
+            {
+                ModelState.AddModelError("UserType", "Invalid account type.");
+                return View(model);
+            }
+
             User user = new User
             {
                 Username = model.Username.Trim(),
                 Email = model.Email.Trim(),
-                UserType = "Reviewer"
+                UserType = model.UserType
             };
 
             PasswordHasher<User> passwordHasher = new();
