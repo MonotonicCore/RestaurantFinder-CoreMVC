@@ -1,6 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model RestaurantFinderCore.Models.LoginViewModel
 
 @{
     ViewData["Title"] = "Login";
@@ -10,89 +8,111 @@
     <link rel="stylesheet" href="~/css/LoginPage.css" asp-append-version="true" />
 }
 
-@model RestaurantFinderCore.Models.LoginViewModel
-
 <div class="LoginPage">
 
     <div class="LoginSection">
 
-        <form asp-controller="Authentication" asp-action="LoginPage" method="post">
+        <div class="LoginPanel">
 
-            <div class="LoginHeader">
-                <h1>Welcome Back</h1>
-                <p>Sign in to RestaurantFinder</p>
-                <div asp-validation-summary="ModelOnly"></div>
-                @if (TempData["VerificationMessage"] != null)
-                {
-                    <p>@TempData["VerificationMessage"]</p>
-                }
-            </div>
+            <form class="LoginForm" asp-controller="Authentication" asp-action="LoginPage" method="post">
 
-            @* <div class="LoginFields">
-                <input type="text" name="Username" placeholder="Username..." required />
-                <input type="password" name="Password" placeholder="Password..." required />
-            </div> *@
+                <div class="LoginHeader">
 
-            <div class="LoginFields">
-                <input asp-for="Username" placeholder="Username..." required />
-                <span asp-validation-for="Username"></span>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to RestaurantFinder</p>
 
-                <input asp-for="Password" type="password" placeholder="Password..." required />
-                <span asp-validation-for="Password"></span>
-            </div>
-            <div class="RememberLogin">
-                <label>
-                    <input asp-for="RememberUsername" />
-                    Remember my username
-                </label>
-            </div>
-            <div class="LoginButton">
-                <button type="submit">Login</button>
-            </div>
+                    <div asp-validation-summary="ModelOnly"></div>
 
-            <div class="LoginFooter">
+                    @if (TempData["VerificationMessage"] != null)
+                    {
+                        <p>@TempData["VerificationMessage"]</p>
+                    }
 
-                <div>
+                </div>
+
+                <div class="LoginFields">
+
+                    <input asp-for="Username" placeholder="Username..." required />
+                    <span asp-validation-for="Username"></span>
+
+                    <input asp-for="Password" type="password" placeholder="Password..." required />
+                    <span asp-validation-for="Password"></span>
+
+                </div>
+
+                <div class="RememberLogin">
+
+                    <label>
+                        <input asp-for="RememberUsername" />
+                        Remember my username
+                    </label>
+
+                </div>
+
+                <div class="LoginButton">
+                    <button type="submit">Login</button>
+                </div>
+
+                <div class="LoginFooter">
+
                     Don't have an account?
+
                     <a asp-controller="Authentication"
                        asp-action="RegisterPage">
                         Register
                     </a>
+
                 </div>
 
-                <div class="mt-2">
-                    <a asp-controller="AccountRecovery"
-                       asp-action="ForgotPassword">
-                        Forgot Password?
-                    </a>
-                </div>
+            </form>
 
-                <div>
-                    <a asp-controller="AccountRecovery"
-                       asp-action="ForgotUsername">
-                        Forgot Username?
-                    </a>
-                </div>
+            <div class="LoginUtilities">
 
-                <div>
-                    <a asp-controller="AccountRecovery"
-                       asp-action="ResendVerification">
-                        Resend Verification Email
-                    </a>
-                </div>
+                <a asp-controller="AccountRecovery"
+                   asp-action="ForgotPassword"
+                   title="Forgot Password"
+                   aria-label="Forgot Password">
+
+                    <i class="bi bi-key"></i>
+
+                </a>
+
+                <a asp-controller="AccountRecovery"
+                   asp-action="ForgotUsername"
+                   title="Forgot Username"
+                   aria-label="Forgot Username">
+
+                    <i class="bi bi-person"></i>
+
+                </a>
+
+                <a asp-controller="AccountRecovery"
+                   asp-action="ResendVerification"
+                   title="Resend Verification Email"
+                   aria-label="Resend Verification Email">
+
+                    <i class="bi bi-envelope"></i>
+
+                </a>
+
+                <form asp-controller="Authentication"
+                      asp-action="ClearSavedLogin"
+                      method="post">
+
+                    <button type="submit"
+                            title="Clear Saved Login"
+                            aria-label="Clear Saved Login">
+
+                        <i class="bi bi-trash"></i>
+
+                    </button>
+
+                </form>
 
             </div>
 
-        </form>
-        <form asp-controller="Authentication"
-              asp-action="ClearSavedLogin"
-              method="post">
+        </div>
 
-            <button type="submit" class="btn btn-outline-secondary mt-3">
-                Clear Saved Login
-            </button>
-
-        </form>
     </div>
 
     <div class="LoginWaves">

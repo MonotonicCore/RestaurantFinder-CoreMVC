@@ -63,7 +63,7 @@ body {
     width: 100%;
 }
 
-.LoginSection form {
+.LoginForm {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -136,10 +136,167 @@ body {
 
 .LoginFooter {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
 .LoginFooter a {
     color: white;
     font-weight: 600;
+}
+
+.LoginPanel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 25px;
+    width: 100%;
+    max-width: 360px;
+
+    padding: 20px 0;
+
+    position: relative;
+}
+
+.RememberLogin {
+    display: flex;
+    align-items: center;
+
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.RememberLogin label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    cursor: pointer;
+}
+
+.RememberLogin input {
+    accent-color: #707070;
+}
+
+.LoginUtilities {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+
+    justify-items: center;
+    align-items: center;
+
+    position: absolute;
+    right: calc(100% + 130px);
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.LoginUtilities > a:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.LoginUtilities > a:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.LoginUtilities > a:nth-child(3) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.LoginUtilities form {
+    grid-column: 2;
+    grid-row: 3;
+
+    margin: 0;
+}
+
+.LoginUtilities a,
+.LoginUtilities button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+
+    background-color: #505050;
+    color: white;
+
+    font-size: 24px;
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    transform: rotate(45deg);
+
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.LoginUtilities i {
+    transform: rotate(-45deg);
+}
+
+.LoginUtilities a:hover,
+.LoginUtilities button:hover {
+    background-color: #707070;
+    color: white;
+
+    transform: rotate(45deg) scale(1.1);
+}
+
+.LoginUtilities a:focus-visible,
+.LoginUtilities button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+.LoginFields .field-validation-valid,
+.LoginHeader .validation-summary-valid {
+    display: none;
+}
+
+.LoginFields .field-validation-error,
+.LoginHeader .validation-summary-errors {
+    color: #ffaaaa;
+    font-size: 13px;
+}
+
+@media (max-width: 960px) {
+
+    .LoginSection {
+        padding: 30px 20px 130px;
+    }
+
+    .LoginUtilities {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: 25px;
+        width: 100%;
+
+        position: static;
+        transform: none;
+    }
+
+    .LoginUtilities a,
+    .LoginUtilities button {
+        width: 45px;
+        height: 45px;
+
+        font-size: 20px;
+    }
+
 }
