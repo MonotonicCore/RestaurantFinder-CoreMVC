@@ -117,7 +117,7 @@ namespace RestaurantFinderCore.Controllers
         }
 
         [HttpPut("reactions")]
-        public ActionResult<DiningRoomReaction> SetReaction(int roomID, [FromBody] SetDiningRoomReactionRequest request)
+        public async Task<ActionResult<DiningRoomReaction>> SetReaction(int roomID, [FromBody] SetDiningRoomReactionRequest request, [FromServices] AblyService ablyService)
         {
             int userID = GetCurrentUserID();
 
@@ -126,30 +126,32 @@ namespace RestaurantFinderCore.Controllers
                 return Unauthorized();
             }
 
-            if (roomID <= 0 ||
-                request.MessageID <= 0 ||
-                string.IsNullOrWhiteSpace(request.ReactionType) ||
-                !request.IsReacted.HasValue)
+            if (roomID <= 0 || request.MessageID <= 0 || !request.IsReacted.HasValue || request.ReactionType is not ("Like" or "Love" or "Favorite" or "Fire" or "Agree" or "Disagree"))
             {
                 return BadRequest("Invalid reaction");
             }
 
+            DiningRoomReaction reaction;
+
             try
             {
-                DiningRoomReaction reaction = db.SetDiningRoomReaction(
-                    roomID,
-                    request.MessageID,
-                    userID,
-                    request.ReactionType,
-                    request.IsReacted.Value
-                );
-
-                return Ok(reaction);
+                reaction = db.SetDiningRoomReaction(roomID, request.MessageID, userID, request.ReactionType, request.IsReacted.Value);
             }
             catch (SqlException ex)
             {
                 return GetDatabaseError(ex);
             }
+
+            try
+            {
+                await ablyService.PublishReactionChanged(roomID, request.MessageID);
+            }
+            catch (Exception)
+            {
+                Response.Headers["X-Realtime-Status"] = "failed";
+            }
+
+            return Ok(reaction);
         }
 
         [HttpGet("restaurants")]

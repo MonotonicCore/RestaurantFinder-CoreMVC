@@ -14,6 +14,9 @@ const participantList = document.getElementById("ParticipantList");
 const participantCount = document.getElementById("ParticipantCount");
 const maxParticipants = Number(roomContainer.dataset.maxParticipants);
 
+const reactionRequests = new Set();
+const reactionRefreshVersions = new Map();
+
 let participantRefreshVersion = 0;
 
 const antiForgeryToken = chatForm.querySelector(
@@ -282,18 +285,102 @@ document.getElementById("CopyCodeButton").addEventListener(
     }
 );
 
-chatMessages.addEventListener("click", function (event) {
+chatMessages.addEventListener("click", async function (event) {
 
-    const button = event.target.closest(".AddReactionButton");
+    const button = event.target.closest("button");
 
     if (!button) {
         return;
     }
 
     const message = button.closest(".ChatMessage");
+
+    if (!message) {
+        return;
+    }
+
     const reactionMenu = message.querySelector(".ReactionMenu");
 
-    reactionMenu.hidden = !reactionMenu.hidden;
+    if (button.classList.contains("AddReactionButton")) {
+
+        reactionMenu.hidden = !reactionMenu.hidden;
+
+        return;
+
+    }
+
+    const reactionType = button.dataset.reaction;
+
+    if (!reactionType) {
+        return;
+    }
+
+    const messageID = Number(message.dataset.messageId);
+
+    if (reactionRequests.has(messageID)) {
+        return;
+    }
+
+    const existingReaction = message.querySelector(`.MessageReactions button[data-reaction="${reactionType}"]`);
+
+    const isReacted = existingReaction?.classList.contains("ActiveReaction") ?? false;
+
+    reactionRequests.add(messageID);
+
+    chatStatus.textContent = "";
+
+    try {
+
+        const response = await fetch(roomContainer.dataset.reactionsUrl, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json",
+                "RequestVerificationToken": antiForgeryToken
+            },
+
+            body: JSON.stringify({
+                messageID: messageID,
+                reactionType: reactionType,
+                isReacted: !isReacted
+            })
+
+        });
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to update reaction");
+        }
+
+        reactionMenu.hidden = true;
+
+        try {
+
+            await RefreshMessageReactions(messageID);
+
+            if (response.headers.get("X-Realtime-Status") === "failed") {
+                chatStatus.textContent = "Reaction saved but realtime delivery failed";
+            }
+
+        } catch (error) {
+
+            chatStatus.textContent = "Reaction saved but unable to refresh";
+
+            console.error(error);
+
+        }
+
+    } catch (error) {
+
+        chatStatus.textContent = "Unable to update reaction";
+
+        console.error(error);
+
+    } finally {
+
+        reactionRequests.delete(messageID);
+
+    }
 
 });
 
@@ -416,6 +503,88 @@ function RenderParticipants(participants, onlineUsers) {
     }
 
     participantCount.textContent = `${participants.length}/${maxParticipants}`;
+
+}
+
+async function RefreshMessageReactions(messageID) {
+
+    const message = chatMessages.querySelector(`[data-message-id="${messageID}"]`);
+
+    if (!message) {
+        return;
+    }
+
+    const version = (reactionRefreshVersions.get(messageID) ?? 0) + 1;
+
+    reactionRefreshVersions.set(messageID, version);
+
+    const url = new URL(roomContainer.dataset.reactionsUrl, window.location.href);
+
+    url.searchParams.set("beforeMessageID", messageID + 1);
+
+    const response = await fetch(url, {
+        cache: "no-store"
+    });
+
+    if (!response.ok || response.redirected) {
+        throw new Error("Unable to retrieve reactions");
+    }
+
+    const reactions = await response.json();
+
+    if (reactionRefreshVersions.get(messageID) !== version) {
+        return;
+    }
+
+    const messageReactions = reactions.filter(reaction => reaction.messageID === messageID);
+
+    RenderMessageReactions(message, messageReactions);
+
+}
+
+function RenderMessageReactions(message, reactions) {
+
+    const reactionContainer = message.querySelector(".MessageReactions");
+    const addReactionButton = reactionContainer.querySelector(".AddReactionButton");
+
+    reactionContainer.querySelectorAll("button[data-reaction]").forEach(function (button) {
+
+        button.remove();
+
+    });
+
+    for (const reaction of reactions) {
+
+        if (reaction.reactionCount <= 0 || !reactionIcons[reaction.reactionType]) {
+            continue;
+        }
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.dataset.reaction = reaction.reactionType;
+        button.title = reaction.reactionType;
+
+        button.setAttribute("aria-label", reaction.reactionType);
+        button.setAttribute("aria-pressed", reaction.isReacted ? "true" : "false");
+
+        if (reaction.isReacted) {
+
+            button.classList.add("ActiveReaction");
+
+        }
+
+        const icon = document.createElement("i");
+        icon.className = `bi ${reactionIcons[reaction.reactionType]}`;
+
+        const count = document.createElement("span");
+        count.textContent = reaction.reactionCount;
+
+        button.append(icon, " ", count);
+
+        reactionContainer.insertBefore(button, addReactionButton);
+
+    }
 
 }
 
