@@ -117,3 +117,11 @@ main.pb-3 {
 .RoomActions a:hover {
     color: black;
 }
+
+.FormError {
+    color: #b33;
+    font-size: 14px;
+
+    text-align: center;
+    margin: 10px 0;
+}

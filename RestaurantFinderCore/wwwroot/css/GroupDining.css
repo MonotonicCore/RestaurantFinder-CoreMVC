@@ -284,3 +284,29 @@ main.pb-3 {
     text-align: center;
     margin-top: 25px;
 }
+
+
+/* ... */
+
+.PublicRoomCard form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.EmptyRooms {
+    color: gray;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.LoadMoreButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.FormError,
+#LoadRoomStatus {
+    color: #b33;
+    font-size: 14px;
+    text-align: center;
+}

@@ -1,30 +1,15 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-
+﻿@model RestaurantFinderCore.Models.RoomViewModel
 
 @{
-    ViewData["Title"] = "Dining Room";
+    ViewData["Title"] = Model.Room.RoomName;
 
-    var room = new
-    {
-        RoomID = 1,
-        RoomName = "Friday Night Dining",
-        Description = "Exploring restaurants with friends.",
-        Location = "Philadelphia, PA",
-        Cuisine = "Any Cuisine",
-        Budget = "$15 - $30",
-        Visibility = "Public",
-        RoomCode = "X7K92A",
-        MaxParticipants = 10
-    };
+    var room = Model.Room;
+    var participants = Model.Participants;
+    var messages = Model.Messages;
+    var restaurants = Model.Restaurants;
 
-    var participants = new[]
-    {
-        new { UserID = 1, UserName = "Alex", IsHost = true },
-        new { UserID = 2, UserName = "Jamie", IsHost = false },
-        new { UserID = 3, UserName = "You", IsHost = false }
-    };
+    int currentUserID = Model.CurrentUserID;
+    int totalVotes = 0;
 
     var reactions = new[]
     {
@@ -35,57 +20,6 @@
         new { Type = "Agree", Icon = "bi-check-circle" },
         new { Type = "Disagree", Icon = "bi-hand-thumbs-down" }
     };
-
-    var messages = new[]
-    {
-        new
-        {
-            MessageID = 1,
-            UserID = 1,
-            UserName = "Alex",
-            Content = "Anyone interested in Chinese food?",
-            Time = "10:32 PM",
-            Reactions = new[]
-            {
-                new { Type = "Like", Count = 2 },
-                new { Type = "Love", Count = 1 }
-            }
-        },
-        new
-        {
-            MessageID = 2,
-            UserID = 2,
-            UserName = "Jamie",
-            Content = "How about Bai Wei?",
-            Time = "10:33 PM",
-            Reactions = new[]
-            {
-                new { Type = "Agree", Count = 2 }
-            }
-        },
-        new
-        {
-            MessageID = 3,
-            UserID = 3,
-            UserName = "You",
-            Content = "Sounds good to me!",
-            Time = "10:34 PM",
-            Reactions = new[]
-            {
-                new { Type = "Like", Count = 1 }
-            }
-        }
-    };
-
-    var restaurants = new[]
-    {
-        new { RestaurantID = 1, RestaurantName = "Bai Wei", Location = "Philadelphia, PA", Votes = 2 },
-        new { RestaurantID = 2, RestaurantName = "Restaurant B", Location = "Philadelphia, PA", Votes = 1 },
-        new { RestaurantID = 3, RestaurantName = "Restaurant C", Location = "Philadelphia, PA", Votes = 0 }
-    };
-
-    int currentUserID = 3;
-    int totalVotes = 0;
 
     foreach (var restaurant in restaurants)
     {
@@ -106,14 +40,29 @@
         <div class="RoomDetails">
 
             <h1>@room.RoomName</h1>
-            <p>@room.Description</p>
+            <p>@room.RoomDescription</p>
 
             <div class="RoomPreferences">
 
-                <span><i class="bi bi-geo-alt"></i> @room.Location</span>
-                <span><i class="bi bi-cup-hot"></i> @room.Cuisine</span>
-                <span><i class="bi bi-wallet2"></i> @room.Budget</span>
-                <span><i class="bi bi-globe"></i> @room.Visibility Room</span>
+                <span>
+                    <i class="bi bi-geo-alt"></i>
+                    @room.DiningLocation
+                </span>
+
+                <span>
+                    <i class="bi bi-cup-hot"></i>
+                    @room.CuisineName
+                </span>
+
+                <span>
+                    <i class="bi bi-wallet2"></i>
+                    @room.Budget
+                </span>
+
+                <span>
+                    <i class="bi @(room.IsPublic ? "bi-globe" : "bi-lock")"></i>
+                    @(room.IsPublic ? "Public Room" : "Private Room")
+                </span>
 
             </div>
 
@@ -133,13 +82,28 @@
 
             </div>
 
-            <button type="button" id="LeaveRoomButton">
-                Leave Room
-            </button>
+            <form asp-controller="GroupDining"
+                  asp-action="LeaveRoom"
+                  method="post">
+
+                <input type="hidden" name="RoomID" value="@room.RoomID" />
+
+                <button type="submit" id="LeaveRoomButton">
+                    Leave Room
+                </button>
+
+            </form>
 
         </div>
 
     </section>
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="FormError">
+            @errorMessage
+        </div>
+    }
 
     <div class="RoomContent">
 
@@ -156,7 +120,7 @@
             <div class="ChatMessages" id="ChatMessages">
 
                 <div class="SystemMessage">
-                    Welcome to @room.RoomName.
+                    Welcome to @room.RoomName
                 </div>
 
                 @foreach (var message in messages)
@@ -166,8 +130,13 @@
 
                         <div class="MessageHeader">
 
-                            <strong>@message.UserName</strong>
-                            <span>@message.Time</span>
+                            <strong>
+                                @(message.UserID == currentUserID ? "You" : message.Username)
+                            </strong>
+
+                            <span data-sent-at="@DateTime.SpecifyKind(message.SentAt, DateTimeKind.Utc).ToString("O")">
+                                @message.SentAt.ToString("HH:mm") UTC
+                            </span>
 
                         </div>
 
@@ -179,21 +148,28 @@
 
                             @foreach (var reaction in message.Reactions)
                             {
-                                @foreach (var availableReaction in reactions)
+                                foreach (var availableReaction in reactions)
                                 {
-                                    if (reaction.Type == availableReaction.Type)
+                                    if (reaction.ReactionType == availableReaction.Type)
                                     {
-                                        <button type="button" data-reaction="@reaction.Type" aria-label="@reaction.Type">
+                                        <button type="button"
+                                                class="@(reaction.IsReacted ? "ActiveReaction" : "")"
+                                                data-reaction="@reaction.ReactionType"
+                                                aria-label="@reaction.ReactionType"
+                                                aria-pressed="@(reaction.IsReacted ? "true" : "false")">
 
                                             <i class="bi @availableReaction.Icon"></i>
-                                            <span>@reaction.Count</span>
+                                            <span>@reaction.ReactionCount</span>
 
                                         </button>
                                     }
                                 }
                             }
 
-                            <button type="button" class="AddReactionButton"title="Add Reaction" aria-label="Add Reaction">
+                            <button type="button"
+                                    class="AddReactionButton"
+                                    title="Add Reaction"
+                                    aria-label="Add Reaction">
 
                                 <i class="bi bi-plus-lg"></i>
 
@@ -205,7 +181,10 @@
 
                             @foreach (var reaction in reactions)
                             {
-                                <button type="button" data-reaction="@reaction.Type" title="@reaction.Type" aria-label="@reaction.Type">
+                                <button type="button"
+                                        data-reaction="@reaction.Type"
+                                        title="@reaction.Type"
+                                        aria-label="@reaction.Type">
 
                                     <i class="bi @reaction.Icon"></i>
 
@@ -221,9 +200,18 @@
 
             <form class="ChatInput" id="ChatForm">
 
-                <input type="text" id="MessageInput" placeholder="Type a message..." aria-label="Message" required />
+                @Html.AntiForgeryToken()
 
-                <button type="submit" id="SendMessageButton" aria-label="Send Message">
+                <input type="text" id="MessageInput"
+                       placeholder="Type a message..."
+                       aria-label="Message"
+                       maxlength="1000"
+                       required />
+
+                <button type="submit"
+                        id="SendMessageButton"
+                        aria-label="Send Message"
+                        disabled>
 
                     <i class="bi bi-send"></i>
 
@@ -240,7 +228,10 @@
                 <div class="SectionHeader">
 
                     <h2>Participants</h2>
-                    <span id="ParticipantCount">@(participants.Length)/@room.MaxParticipants</span>
+
+                    <span id="ParticipantCount">
+                        @(participants.Count)/@room.MaxParticipants
+                    </span>
 
                 </div>
 
@@ -248,14 +239,21 @@
 
                     @foreach (var participant in participants)
                     {
-                        <div class="Participant" data-user-id="@participant.UserID">
+                        <div class="Participant"
+                             data-user-id="@participant.UserID">
 
                             <i class="bi bi-person-circle"></i>
-                            <span>@participant.UserName</span>
+
+                            <span>
+                                @(participant.UserID == currentUserID ? "You" : participant.Username)
+                            </span>
 
                             @if (participant.IsHost)
                             {
-                                <span class="HostLabel">Host</span>
+                                <span class="HostLabel">
+                                    <i class="bi bi-star-fill"></i>
+                                    Host
+                                </span>
                             }
 
                         </div>
@@ -270,20 +268,32 @@
                 <div class="SectionHeader">
 
                     <h2>Restaurant Voting</h2>
-                    <span id="TotalVotes">@totalVotes votes</span>
+
+                    <span id="TotalVotes">
+                        @totalVotes votes
+                    </span>
 
                 </div>
 
                 <div class="VotingList" id="VotingList">
 
+                    @if (restaurants.Count == 0)
+                    {
+                        <div class="EmptyRestaurants">
+                            No restaurants suggested yet
+                        </div>
+                    }
+
                     @foreach (var restaurant in restaurants)
                     {
-                        int percentage = totalVotes == 0 ? 0 : restaurant.Votes * 100 / totalVotes;
+                        int percentage = totalVotes == 0 ? 0 :
+                            restaurant.Votes * 100 / totalVotes;
 
-                        <div class="VotingCard" data-restaurant-id="@restaurant.RestaurantID">
+                        <div class="VotingCard"
+                             data-restaurant-id="@restaurant.RestaurantID">
 
                             <h3>@restaurant.RestaurantName</h3>
-                            <span>@restaurant.Location</span>
+                            <span>@restaurant.City, @restaurant.State</span>
 
                             <div class="VoteProgress">
 
@@ -295,12 +305,17 @@
 
                             <div class="VoteActions">
 
-                                <span>@restaurant.Votes votes</span>
+                                <span>
+                                    @restaurant.Votes @(restaurant.Votes == 1 ? "vote" : "votes")
+                                </span>
 
-                                <button type="button" class="VoteButton">
+                                <button type="button"
+                                        class="VoteButton @(restaurant.IsVoted ? "ActiveVote" : "")"
+                                        aria-pressed="@(restaurant.IsVoted ? "true" : "false")">
 
-                                    <i class="bi bi-hand-thumbs-up"></i>
-                                    Vote
+                                    <i class="bi @(restaurant.IsVoted ? "bi-check-lg" : "bi-hand-thumbs-up")"></i>
+
+                                    @(restaurant.IsVoted ? "Voted" : "Vote")
 
                                 </button>
 

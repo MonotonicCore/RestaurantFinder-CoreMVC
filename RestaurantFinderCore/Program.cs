@@ -2,6 +2,7 @@ using RestaurantFinderCore.Data;
 using RestaurantFinderCore.Helpers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using RestaurantFinderCore.Services;
+using RestaurantFinderCore.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,7 @@ builder.Services.AddScoped<RestaurantFinderCore.Helpers.DBConnect>();
 builder.Services.AddScoped<RestaurantFinderCore.Data.RestaurantDB>();
 builder.Services.AddScoped<UserDB>();
 builder.Services.AddScoped<ReviewDB>();
+builder.Services.AddScoped<GroupDiningDB>();
 builder.Services.AddHttpClient();
 builder.Services.AddHttpClient("ReviewApi")
     .ConfigurePrimaryHttpMessageHandler(() =>

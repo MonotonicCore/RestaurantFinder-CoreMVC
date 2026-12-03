@@ -42,11 +42,8 @@
                 <input type="text" name="city" placeholder="City" />
                 <input type="text" name="state" placeholder="State" />
 
-                <select name="cuisines">
-                    <option value="">All Cuisines</option>
-                    <option value="Chinese">Chinese</option>
-                    <option value="Italian">Italian</option>
-                    <option value="Japanese">Japanese</option>
+                <select name="CuisineID" asp-items="@ViewBag.Cuisines">
+                    <option value="">Any Cuisine</option>
                 </select>
 
                 <button type="submit">Search</button>

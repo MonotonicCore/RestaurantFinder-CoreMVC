@@ -21,8 +21,8 @@
 
     </div>
 
-    <form asp-controller="GroupDining" asp-action="RoomPage" method="get">
-
+    @* <form asp-controller="GroupDining" asp-action="RoomPage" method="get"> *@
+    <form asp-controller="GroupDining" asp-action="CreateRoomPage" method="post">
         
 
         <section class="RoomInformation">
@@ -126,6 +126,13 @@
         
 
         <div class="RoomActions">
+
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="FormError">
+                    @errorMessage
+                </div>
+            }
 
             <button type="submit">Create Room</button>
 

@@ -420,3 +420,36 @@ main.pb-3 {
     width: 100%;
     flex-shrink: 0;
 }
+
+.DiningRoomContainer .ActiveReaction {
+    background-color: #333;
+    color: white;
+}
+
+.DiningRoomContainer .ActiveVote {
+    background-color: #777;
+    color: white;
+}
+
+.EmptyRestaurants {
+    color: gray;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.FormError {
+    color: #b33;
+    font-size: 14px;
+    text-align: center;
+}
+
+.HostLabel i {
+    font-size: 12px;
+    color: inherit;
+}
+
+.ChatInput button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

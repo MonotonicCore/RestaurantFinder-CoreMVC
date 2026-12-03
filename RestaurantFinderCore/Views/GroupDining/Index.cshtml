@@ -2,6 +2,8 @@
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 
+@model List<RestaurantFinderCore.Models.DiningRoom>
+
 @{
     ViewData["Title"] = "Group Dining";
 }
@@ -129,41 +131,51 @@
     <section class="PublicRooms">
 
         <div class="SectionHeader">
-            <h2>Public Dining Rooms</h2>
+            <h2>Public Rooms</h2>
         </div>
 
-        <div class="PublicRoomList">
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="FormError">
+                @errorMessage
+            </div>
+        }
 
-            @* temporary cards for layout testing *@
-            @for (int i = 0; i < 5; i++)
+        <div class="PublicRoomList" id="PublicRoomList">
+
+            @if (Model.Count == 0)
             {
-                <div class="PublicRoomCard">
-
-                    <div class="RoomIcon">
-                        <i class="bi bi-people"></i>
-                    </div>
-
-                    <div class="RoomInfo">
-                        <h3>Dining Room Name</h3>
-                        <p>Finding a restaurant for dinner.</p>
-                        <span>5/10 participants</span>
-                    </div>
-
-                    <button type="button" class="EnterRoomButton">
-                        Join
-                    </button>
-
+                <div class="EmptyRooms">
+                    No public rooms available
                 </div>
             }
 
+            <partial name="_PublicRoomCards" model="Model" />
+
         </div>
 
-        <div class="LoadMoreContainer">
-            <button type="button" id="LoadMoreButton">
-                Load More
-            </button>
-        </div>
+        @if (Model.Count == 50)
+        {
+            <div class="LoadMoreContainer">
+
+                <button type="button"
+                        class="LoadMoreButton"
+                        id="LoadMoreButton"
+                        data-url="@Url.Action("LoadPublicRooms", "GroupDining")">
+
+                    Load More
+
+                </button>
+
+            </div>
+        }
+
+        <div id="LoadRoomStatus" role="status"></div>
 
     </section>
 
 </div>
+
+@section Scripts {
+    <script src="~/js/GroupDiningIndex.js" asp-append-version="true"></script>
+}
