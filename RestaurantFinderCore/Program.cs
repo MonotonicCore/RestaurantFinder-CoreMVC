@@ -3,7 +3,6 @@ using RestaurantFinderCore.Helpers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using RestaurantFinderCore.Services;
 using Microsoft.AspNetCore.Authorization;
-using RestaurantFinderCore.Data;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +36,7 @@ builder.Services.AddSingleton<ChatService>();
 builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<AccountSecurityDB>();
 builder.Services.AddScoped<VerificationService>();
+builder.Services.AddSingleton<AblyService>();
 
 // https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-8.0
 // Configures cookie authentication to remember logged in users,
