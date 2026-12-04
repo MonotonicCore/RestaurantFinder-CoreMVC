@@ -1,7 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@model RestaurantFinderCore.Models.Restaurant
+﻿@model RestaurantFinderCore.Models.Restaurant
 
 @{
     ViewData["Title"] = Model.RestaurantName;
@@ -11,377 +8,327 @@
     <link rel="stylesheet" href="~/css/RestaurantProfile.css" asp-append-version="true" />
 }
 
-<div class="restaurant-profile">
+<div class="restaurant-page">
+    <section class="restaurant-hero @(string.IsNullOrEmpty(Model.ImageURL) ? "restaurant-hero-no-image" : "")">
+        <div class="restaurant-hero-content">
+            <span class="hero-label">Restaurant Profile</span>
 
-    <div class="restaurant-banner">
+            <h1>@Model.RestaurantName</h1>
 
-        <span class="restaurant-banner-label">Restaurant Profile</span>
-
-        <h1>@Model.RestaurantName</h1>
-
-        <div class="restaurant-location">
-            <i class="bi bi-geo-alt"></i>
-            <span>@Model.City, @Model.State</span>
-        </div>
-
-        <div class="restaurant-actions">
-
-            <a asp-controller="Chat"
-               asp-action="Index"
-               asp-route-id="@Model.RestaurantID"
-               class="restaurant-primary-button">
-
-                <i class="bi bi-chat-dots"></i>
-                Join Live Chat
-
-            </a>
-
-            @if (!string.IsNullOrWhiteSpace(Model.WebsiteURL))
-            {
-                <a href="@Model.WebsiteURL"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="restaurant-secondary-button">
-
-                    <i class="bi bi-globe"></i>
-                    Visit Website
-                    <i class="bi bi-arrow-up-right"></i>
-
-                </a>
-            }
-
-        </div>
-
-    </div>
-
-    @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
-    {
-        <div class="restaurant-image-container">
-
-            <img src="@Url.Content(Model.ImageURL)"
-                 alt="@Model.RestaurantName"
-                 class="restaurant-image" />
-
-        </div>
-    }
-
-    <div class="restaurant-information">
-
-        <section class="restaurant-about">
-
-            <h3>
-                <i class="bi bi-info-circle"></i>
-                About
-            </h3>
-
-            @if (string.IsNullOrWhiteSpace(Model.Description))
-            {
-                <p>No description available</p>
-            }
-            else
-            {
-                <p>@Model.Description</p>
-            }
-
-        </section>
-
-        <section class="restaurant-details">
-
-            <h3>Restaurant Information</h3>
-
-            <div class="restaurant-detail-row">
-
+            <div class="hero-location">
                 <i class="bi bi-geo-alt"></i>
-
-                <div>
-
-                    <h4>Address</h4>
-
-                    @if (!string.IsNullOrWhiteSpace(Model.Address))
-                    {
-                        <p>@Model.Address</p>
-                    }
-
-                    <p>@Model.City, @Model.State @Model.ZipCode</p>
-
-                </div>
-
+                <span>@Model.City, @Model.State</span>
             </div>
 
-            @if (!string.IsNullOrWhiteSpace(Model.Phone))
-            {
-                <div class="restaurant-detail-row">
+            <div class="hero-actions">
+                <a asp-controller="Chat"
+                   asp-action="Index"
+                   asp-route-id="@Model.RestaurantID"
+                   class="hero-button hero-button-primary">
+                    <i class="bi bi-chat-dots"></i>
+                    Join Live Chat
+                </a>
 
-                    <i class="bi bi-telephone"></i>
-
-                    <div>
-
-                        <h4>Contact</h4>
-
-                        <a href="tel:@Model.Phone">
-                            @Model.Phone
-                        </a>
-
-                    </div>
-
-                </div>
-            }
-
-            @if (!string.IsNullOrWhiteSpace(Model.Hours))
-            {
-                <div class="restaurant-detail-row">
-
-                    <i class="bi bi-clock"></i>
-
-                    <div>
-
-                        <h4>Business Hours</h4>
-
-                        @foreach (var hours in Model.Hours.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                        {
-                            <p>@hours</p>
-                        }
-
-                    </div>
-
-                </div>
-            }
-
-        </section>
-
-    </div>
-
-    <section class="restaurant-reviews" id="reviews">
-
-        <div class="restaurant-reviews-header">
-
-            <div>
-
-                <h2>Customer Reviews</h2>
-
-                @if (ViewData["ReviewError"] == null)
+                @if (!string.IsNullOrEmpty(Model.WebsiteURL))
                 {
-                    <p>@Model.Reviews.Count @(Model.Reviews.Count == 1 ? "Review" : "Reviews")</p>
+                    <a href="@Model.WebsiteURL"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="hero-button hero-button-secondary">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        Visit Website
+                    </a>
                 }
+            </div>
+        </div>
 
+        @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
+        {
+            <div class="restaurant-hero-image">
+                <img src="@Url.Content(Model.ImageURL)"
+                     alt="@Model.RestaurantName"
+                     class="hero-image"
+                     onerror="this.closest('.restaurant-hero').classList.add('restaurant-hero-no-image'); this.parentElement.remove();" />
+            </div>
+        }
+    </section>
+
+    <section class="restaurant-details-card">
+        <div class="restaurant-details-grid">
+            <div class="details-block about-block">
+                <div class="details-title">
+                    <i class="bi bi-info-circle"></i>
+                    <h2>About</h2>
+                </div>
+
+                <p class="about-text">
+                    @Model.Description
+                </p>
+            </div>
+
+            <div class="details-block info-block">
+                <div class="details-title">
+                    <i class="bi bi-shop"></i>
+                    <h2>Restaurant Information</h2>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Address</span>
+                            <p>@Model.Address, @Model.City, @Model.State @Model.ZipCode</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Phone</span>
+                            <p>@Model.Phone</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Business Hours</span>
+                            <p>@Model.Hours</p>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.WebsiteURL))
+                    {
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-globe"></i>
+                            </div>
+                            <div class="info-content">
+                                <span class="info-label">Website</span>
+                                <p>
+                                    <a href="@Model.WebsiteURL" target="_blank" rel="noopener noreferrer">
+                                        @Model.WebsiteURL
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="restaurant-reviews-section" id="reviews">
+        <div class="reviews-header">
+            <div class="reviews-heading">
+                <h2>Customer Reviews</h2>
+                <p>@Model.Reviews.Count @(Model.Reviews.Count == 1 ? "Review" : "Reviews")</p>
             </div>
 
             @if (User.IsInRole("Reviewer"))
             {
-                <div class="review-actions">
-
+                <div class="reviews-actions">
                     <a asp-controller="Review"
                        asp-action="Create"
                        asp-route-id="@Model.RestaurantID"
-                       class="review-primary-button">
-
+                       class="reviews-action-button reviews-action-primary">
                         <i class="bi bi-pencil-square"></i>
                         Write a Review
-
                     </a>
 
                     <a asp-controller="MyReviews"
                        asp-action="Index"
-                       class="review-secondary-button">
-
-                        <i class="bi bi-person"></i>
+                       class="reviews-action-button reviews-action-secondary">
+                        <i class="bi bi-person-lines-fill"></i>
                         My Reviews
-
                     </a>
-
                 </div>
             }
-
         </div>
 
         @if (TempData["ResponseError"] != null)
         {
-            <p class="review-error">@TempData["ResponseError"]</p>
+            <div class="message-box error-message">
+                @TempData["ResponseError"]
+            </div>
         }
 
         @if (ViewData["ReviewError"] != null)
         {
-            <p class="review-error">@ViewData["ReviewError"]</p>
+            <div class="message-box error-message">
+                @ViewData["ReviewError"]
+            </div>
         }
         else if (Model.Reviews.Count == 0)
         {
-            <div class="review-empty">
-
+            <div class="empty-reviews">
                 <i class="bi bi-chat-square-text"></i>
-
-                <h3>No reviews yet</h3>
-
-                <p>Be the first to share your dining experience</p>
-
+                <p>No reviews yet.</p>
             </div>
         }
         else
         {
-            @foreach (var review in Model.Reviews)
-            {
-                int foodPercentage = (int)(Math.Clamp(Convert.ToDouble(review.FoodRating), 0, 5) * 20);
-                int servicePercentage = (int)(Math.Clamp(Convert.ToDouble(review.ServiceRating), 0, 5) * 20);
-                int pricePercentage = (int)(Math.Clamp(Convert.ToDouble(review.PriceRating), 0, 5) * 20);
+            <div class="reviews-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-block">
+                                <div class="reviewer-avatar">
+                                    <i class="bi bi-person"></i>
+                                </div>
 
-                <div class="review-card">
+                                <div class="reviewer-meta">
+                                    <h3>@review.ReviewerName</h3>
+                                    <span>Reviewed @review.ReviewDate.ToString("MMM dd, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
 
-                    <div class="review-header">
-
-                        <div class="review-user">
-
-                            <div class="review-user-icon">
-                                <i class="bi bi-person"></i>
+                                    @if (review.VisitDate is DateTime visitDate && visitDate != default)
+                                    {
+                                        <span class="review-visit-date">
+                                            <i class="bi bi-calendar-event"></i>
+                                            Visited @visitDate.ToString("MMM dd, yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                                        </span>
+                                    }
+                                </div>
                             </div>
 
-                            <div>
+                            <div class="overall-score-card">
+                                <div class="overall-score-number" aria-label="Overall rating">
+                                    <span class="overall-score-value">@review.OverallRating</span>
+                                    <span class="overall-score-divider">/</span>
+                                    <span class="overall-score-max">5</span>
+                                </div>
 
-                                <h4>@review.ReviewerName</h4>
+                                <div class="review-stars" aria-hidden="true">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= review.OverallRating)
+                                        {
+                                            <i class="bi bi-star-fill"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star"></i>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
 
-                                <span>@review.ReviewDate.ToString("MMMM dd, yyyy")</span>
-
+                        <div class="review-card-body">
+                            <div class="review-main">
+                                <p class="review-text">@review.ReviewText</p>
                             </div>
 
-                        </div>
+                            <div class="review-side">
+                                <div class="metric-card">
+                                    <div class="metric-header">
+                                        <span>
+                                            <i class="bi bi-fork-knife"></i>
+                                            Food
+                                        </span>
+                                        <strong>@review.FoodRating/5</strong>
+                                    </div>
 
-                        <div class="review-overall">
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width:@(review.FoodRating * 20)%"></div>
+                                    </div>
+                                </div>
 
-                            <strong>@review.OverallRating</strong>
+                                <div class="metric-card">
+                                    <div class="metric-header">
+                                        <span>
+                                            <i class="bi bi-bell"></i>
+                                            Service
+                                        </span>
+                                        <strong>@review.ServiceRating/5</strong>
+                                    </div>
 
-                            <span>/ 5</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width:@(review.ServiceRating * 20)%"></div>
+                                    </div>
+                                </div>
 
-                        </div>
+                                <div class="metric-card">
+                                    <div class="metric-header">
+                                        <span>
+                                            <i class="bi bi-lamp"></i>
+                                            Atmosphere
+                                        </span>
+                                        <strong>@review.AtmosphereRating/5</strong>
+                                    </div>
 
-                    </div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width:@(review.AtmosphereRating * 20)%"></div>
+                                    </div>
+                                </div>
 
-                    <div class="review-stars" aria-hidden="true">
+                                <div class="metric-card">
+                                    <div class="metric-header">
+                                        <span>
+                                            <i class="bi bi-wallet2"></i>
+                                            Price Level
+                                        </span>
+                                        <strong>@(Convert.ToInt32(review.PriceRating) > 0 ? new string('$', Math.Clamp(Convert.ToInt32(review.PriceRating), 1, 5)) : "N/A")</strong>
+                                    </div>
 
-                        @for (int i = 1; i <= 5; i++)
-                        {
-                            if (i <= review.OverallRating)
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width:@(review.PriceRating * 20)%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(review.ResponseText))
                             {
-                                <i class="bi bi-star-fill"></i>
+                                <div class="restaurant-response">
+                                    <div class="response-title">
+                                        <i class="bi bi-reply"></i>
+                                        <strong>Response from @Model.RestaurantName</strong>
+                                    </div>
+
+                                    <p>@review.ResponseText</p>
+
+                                    <small>@review.ResponseDate?.ToString("MMM dd, yyyy", System.Globalization.CultureInfo.InvariantCulture)</small>
+                                </div>
                             }
-                            else
+                            else if (ViewData["CanReply"] is true)
                             {
-                                <i class="bi bi-star"></i>
+                                <details class="review-reply">
+                                    <summary class="reply-summary">
+                                        <i class="bi bi-reply"></i>
+                                        Reply
+                                    </summary>
+
+                                    <form asp-controller="ReviewResponse"
+                                          asp-action="Reply"
+                                          method="post"
+                                          class="reply-form">
+                                        <input type="hidden" name="restaurantID" value="@Model.RestaurantID" />
+                                        <input type="hidden" name="reviewID" value="@review.ReviewID" />
+
+                                        <textarea name="responseText"
+                                                  class="reply-textarea"
+                                                  placeholder="Write your response..."
+                                                  rows="4"
+                                                  maxlength="2000"
+                                                  required></textarea>
+
+                                        <button type="submit" class="reply-submit">
+                                            Submit Reply
+                                        </button>
+                                    </form>
+                                </details>
                             }
-                        }
-
-                    </div>
-
-                    <p class="review-content">@review.ReviewText</p>
-
-                    <div class="review-ratings">
-
-                        <div class="review-rating-item">
-
-                            <div class="review-rating-label">
-
-                                <i class="bi bi-fork-knife"></i>
-                                <span>Food</span>
-
-                            </div>
-
-                            <strong>@review.FoodRating/5</strong>
-
-                            <div class="review-rating-bar" style="--rating-width: @(foodPercentage)%;"></div>
-
                         </div>
-
-                        <div class="review-rating-item">
-
-                            <div class="review-rating-label">
-
-                                <i class="bi bi-bell"></i>
-                                <span>Service</span>
-
-                            </div>
-
-                            <strong>@review.ServiceRating/5</strong>
-
-                            <div class="review-rating-bar" style="--rating-width: @(servicePercentage)%;"></div>
-
-                        </div>
-
-                        <div class="review-rating-item">
-
-                            <div class="review-rating-label">
-
-                                <i class="bi bi-wallet2"></i>
-                                <span>Price Level</span>
-
-                            </div>
-
-                            <strong>@review.PriceRating/5</strong>
-
-                            <div class="review-rating-bar" style="--rating-width: @(pricePercentage)%;"></div>
-
-                        </div>
-
-                    </div>
-
-                    @if (!string.IsNullOrWhiteSpace(review.ResponseText))
-                    {
-                        <div class="restaurant-response">
-
-                            <div class="restaurant-response-header">
-
-                                <i class="bi bi-arrow-return-right"></i>
-
-                                <strong>Response from @Model.RestaurantName</strong>
-
-                            </div>
-
-                            <p>@review.ResponseText</p>
-
-                            <small>@review.ResponseDate?.ToString("MMMM dd, yyyy")</small>
-
-                        </div>
-                    }
-                    else if (ViewData["CanReply"] is true)
-                    {
-                        <details class="review-reply">
-
-                            <summary class="review-secondary-button">
-
-                                <i class="bi bi-reply"></i>
-                                Reply
-
-                            </summary>
-
-                            <form asp-controller="ReviewResponse"
-                                  asp-action="Reply"
-                                  method="post">
-
-                                <input type="hidden" name="restaurantID"
-                                       value="@Model.RestaurantID" />
-
-                                <input type="hidden" name="reviewID"
-                                       value="@review.ReviewID" />
-
-                                <textarea name="responseText"
-                                          placeholder="Write your response..."
-                                          rows="3"
-                                          maxlength="2000"
-                                          aria-label="Your response"
-                                          required></textarea>
-
-                                <button type="submit" class="review-primary-button">
-
-                                    <i class="bi bi-send"></i>
-                                    Submit Reply
-
-                                </button>
-
-                            </form>
-
-                        </details>
-                    }
-
-                </div>
-            }
+                    </article>
+                }
+            </div>
         }
-
     </section>
-
 </div>
