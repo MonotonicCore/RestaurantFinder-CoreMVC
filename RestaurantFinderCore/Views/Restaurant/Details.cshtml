@@ -2,6 +2,8 @@
 
 @{
     ViewData["Title"] = Model.RestaurantName;
+    var galleryPhotos = Model.PhotoGallery.Where(photo => !string.IsNullOrWhiteSpace(photo.ImageURL)).ToList();
+    int galleryCount = galleryPhotos.Count > 0 ? galleryPhotos.Count : (string.IsNullOrWhiteSpace(Model.ImageURL) ? 0 : 1);
 }
 
 @section Styles {
@@ -9,7 +11,7 @@
 }
 
 <div class="restaurant-page">
-    <section class="restaurant-hero @(string.IsNullOrEmpty(Model.ImageURL) ? "restaurant-hero-no-image" : "")">
+    <section class="restaurant-hero restaurant-hero-no-image">
         <div class="restaurant-hero-content">
             <span class="hero-label">Restaurant Profile</span>
 
@@ -41,14 +43,59 @@
                 }
             </div>
         </div>
+    </section>
 
-        @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
+    <section class="details-block photo-carousel" aria-label="Restaurant photo gallery">
+        <div class="details-title">
+            <i class="bi bi-images"></i>
+            <h2>Photo Gallery</h2>
+        </div>
+
+        @if (galleryCount > 0)
         {
-            <div class="restaurant-hero-image">
-                <img src="@Url.Content(Model.ImageURL)"
-                     alt="@Model.RestaurantName"
-                     class="hero-image"
-                     onerror="this.closest('.restaurant-hero').classList.add('restaurant-hero-no-image'); this.parentElement.remove();" />
+            <div class="photo-carousel-body" data-count="@galleryCount">
+                @if (galleryCount > 1)
+                {
+                    <button type="button" class="photo-carousel-button photo-carousel-prev" aria-label="Previous photo">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                }
+
+                <div class="photo-carousel-viewport">
+                    <div class="photo-carousel-track">
+                        @if (galleryPhotos.Count > 0)
+                        {
+                            foreach (var photo in galleryPhotos)
+                            {
+                                <div class="photo-carousel-item">
+                                    <img src="@Url.Content(photo.ImageURL)"
+                                         alt="@(string.IsNullOrWhiteSpace(photo.Caption) ? Model.RestaurantName : photo.Caption)" />
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="photo-carousel-item">
+                                <img src="@Url.Content(Model.ImageURL)"
+                                     alt="@Model.RestaurantName" />
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                @if (galleryCount > 1)
+                {
+                    <button type="button" class="photo-carousel-button photo-carousel-next" aria-label="Next photo">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="photo-carousel-empty">
+                <i class="bi bi-images"></i>
+                <span>No photos available yet.</span>
             </div>
         }
     </section>
@@ -332,3 +379,7 @@
         }
     </section>
 </div>
+
+@section Scripts {
+    <script src="~/js/RestaurantPhotoGallery.js" asp-append-version="true"></script>
+}

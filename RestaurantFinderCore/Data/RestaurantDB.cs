@@ -123,5 +123,30 @@ namespace RestaurantFinderCore.Data
             return cuisines;
         }
 
+        public List<RestaurantPhoto> GetRestaurantPhotosByRestaurantID(int restaurantID)
+        {
+            SqlCommand cmd = new SqlCommand("sp_GetRestaurantPhotosByRestaurantID");
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@RestaurantID", restaurantID);
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            List<RestaurantPhoto> photos = new List<RestaurantPhoto>();
+
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                RestaurantPhoto photo = new RestaurantPhoto();
+
+                photo.PhotoID = Convert.ToInt32(row["PhotoID"]);
+                photo.RestaurantID = Convert.ToInt32(row["RestaurantID"]);
+                photo.ImageURL = row["ImageURL"].ToString() ?? "";
+                photo.Caption = row["Caption"].ToString() ?? "";
+
+                photos.Add(photo);
+            }
+
+            return photos;
+        }
+
     }
 }

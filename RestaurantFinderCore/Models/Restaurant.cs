@@ -33,5 +33,7 @@
         public string Cuisine { get; set; } = "";
 
         public List<Review> Reviews { get; set; } = new List<Review>();
+
+        public List<RestaurantPhoto> PhotoGallery { get; set; } = new List<RestaurantPhoto>();
     }
 }
