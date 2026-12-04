@@ -218,5 +218,60 @@ namespace RestaurantFinderCore.Data
             cmd.Parameters.Add("@AtmosphereRating", SqlDbType.Int).Value = review.AtmosphereRating;
             cmd.Parameters.Add("@PriceRating", SqlDbType.Int).Value = review.PriceRating;
         }
+
+        public ReviewVoteResult VoteReview(int reviewID, int userID, int voteValue)
+        {
+            using SqlCommand cmd = new SqlCommand("sp_ReviewVote");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ReviewID", SqlDbType.Int).Value = reviewID;
+            cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userID;
+            cmd.Parameters.Add("@VoteValue", SqlDbType.Int).Value = voteValue;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            if (ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+            {
+                throw new InvalidOperationException("Unable to retrieve review vote result.");
+            }
+
+            DataRow row = ds.Tables[0].Rows[0];
+
+            ReviewVoteResult result = new ReviewVoteResult();
+
+            result.HelpfulCount = Convert.ToInt32(row["HelpfulCount"]);
+            result.NotHelpfulCount = Convert.ToInt32(row["NotHelpfulCount"]);
+            result.UserVote = Convert.ToInt32(row["UserVote"]);
+
+            return result;
+        }
+        public Dictionary<int, int> GetUserVotes(int restaurantID, int userID)
+        {
+            using SqlCommand cmd = new SqlCommand("sp_ReviewGetUserVotes");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@RestaurantID", SqlDbType.Int).Value = restaurantID;
+            cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userID;
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            Dictionary<int, int> votes = new Dictionary<int, int>();
+
+            if (ds.Tables.Count == 0)
+            {
+                return votes;
+            }
+
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                int reviewID = Convert.ToInt32(row["ReviewID"]);
+                int voteValue = Convert.ToInt32(row["VoteValue"]);
+
+                votes[reviewID] = voteValue;
+            }
+
+            return votes;
+        }
+
     }
 }

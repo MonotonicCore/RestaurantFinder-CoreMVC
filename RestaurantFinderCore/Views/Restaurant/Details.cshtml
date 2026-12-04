@@ -2,6 +2,8 @@
 
 @{
     ViewData["Title"] = Model.RestaurantName;
+    var userVotes = ViewData["UserVotes"] as Dictionary<int, int> ?? new Dictionary<int, int>();
+    bool canVote = User.Identity?.IsAuthenticated == true;
     var galleryPhotos = Model.PhotoGallery.Where(photo => !string.IsNullOrWhiteSpace(photo.ImageURL)).ToList();
     int galleryCount = galleryPhotos.Count > 0 ? galleryPhotos.Count : (string.IsNullOrWhiteSpace(Model.ImageURL) ? 0 : 1);
 }
@@ -23,20 +25,14 @@
             </div>
 
             <div class="hero-actions">
-                <a asp-controller="Chat"
-                   asp-action="Index"
-                   asp-route-id="@Model.RestaurantID"
-                   class="hero-button hero-button-primary">
+                <a asp-controller="Chat" asp-action="Index" asp-route-id="@Model.RestaurantID" class="hero-button hero-button-primary">
                     <i class="bi bi-chat-dots"></i>
                     Join Live Chat
                 </a>
 
                 @if (!string.IsNullOrEmpty(Model.WebsiteURL))
                 {
-                    <a href="@Model.WebsiteURL"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="hero-button hero-button-secondary">
+                    <a href="@Model.WebsiteURL" target="_blank" rel="noopener noreferrer" class="hero-button hero-button-secondary">
                         <i class="bi bi-box-arrow-up-right"></i>
                         Visit Website
                     </a>
@@ -68,16 +64,14 @@
                             foreach (var photo in galleryPhotos)
                             {
                                 <div class="photo-carousel-item">
-                                    <img src="@Url.Content(photo.ImageURL)"
-                                         alt="@(string.IsNullOrWhiteSpace(photo.Caption) ? Model.RestaurantName : photo.Caption)" />
+                                    <img src="@Url.Content(photo.ImageURL)" alt="@(string.IsNullOrWhiteSpace(photo.Caption) ? Model.RestaurantName : photo.Caption)" />
                                 </div>
                             }
                         }
                         else
                         {
                             <div class="photo-carousel-item">
-                                <img src="@Url.Content(Model.ImageURL)"
-                                     alt="@Model.RestaurantName" />
+                                <img src="@Url.Content(Model.ImageURL)" alt="@Model.RestaurantName" />
                             </div>
                         }
                     </div>
@@ -181,17 +175,12 @@
             @if (User.IsInRole("Reviewer"))
             {
                 <div class="reviews-actions">
-                    <a asp-controller="Review"
-                       asp-action="Create"
-                       asp-route-id="@Model.RestaurantID"
-                       class="reviews-action-button reviews-action-primary">
+                    <a asp-controller="Review" asp-action="Create" asp-route-id="@Model.RestaurantID" class="reviews-action-button reviews-action-primary">
                         <i class="bi bi-pencil-square"></i>
                         Write a Review
                     </a>
 
-                    <a asp-controller="MyReviews"
-                       asp-action="Index"
-                       class="reviews-action-button reviews-action-secondary">
+                    <a asp-controller="MyReviews" asp-action="Index" class="reviews-action-button reviews-action-secondary">
                         <i class="bi bi-person-lines-fill"></i>
                         My Reviews
                     </a>
@@ -224,6 +213,8 @@
             <div class="reviews-list">
                 @foreach (var review in Model.Reviews)
                 {
+                    int userVote = userVotes.TryGetValue(review.ReviewID, out int existingVote) ? existingVote : 0;
+
                     <article class="review-card">
                         <div class="review-card-header">
                             <div class="reviewer-block">
@@ -243,6 +234,18 @@
                                         </span>
                                     }
                                 </div>
+                            </div>
+
+                            <div class="review-vote-summary" aria-live="polite">
+                                <span>
+                                    <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                    Helpful: <strong class="review-summary-helpful-count">@review.HelpfulCount</strong>
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                    Not Helpful: <strong class="review-summary-not-helpful-count">@review.NotHelpfulCount</strong>
+                                </span>
                             </div>
 
                             <div class="overall-score-card">
@@ -352,19 +355,11 @@
                                         Reply
                                     </summary>
 
-                                    <form asp-controller="ReviewResponse"
-                                          asp-action="Reply"
-                                          method="post"
-                                          class="reply-form">
+                                    <form asp-controller="ReviewResponse" asp-action="Reply" method="post" class="reply-form">
                                         <input type="hidden" name="restaurantID" value="@Model.RestaurantID" />
                                         <input type="hidden" name="reviewID" value="@review.ReviewID" />
 
-                                        <textarea name="responseText"
-                                                  class="reply-textarea"
-                                                  placeholder="Write your response..."
-                                                  rows="4"
-                                                  maxlength="2000"
-                                                  required></textarea>
+                                        <textarea name="responseText" class="reply-textarea" placeholder="Write your response..." rows="4" maxlength="1000" required></textarea>
 
                                         <button type="submit" class="reply-submit">
                                             Submit Reply
@@ -372,6 +367,52 @@
                                     </form>
                                 </details>
                             }
+                        </div>
+
+                        <div class="review-vote-bar">
+
+                            <button type="button" class="review-vote-toggle" aria-expanded="false" aria-controls="review-vote-panel-@review.ReviewID">
+                                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                                <span>Was this review helpful?</span>
+                            </button>
+
+                            <div class="review-vote-panel" id="review-vote-panel-@review.ReviewID" inert>
+
+                                <div class="review-vote-panel-inner">
+
+                                    <form asp-controller="ReviewVote" asp-action="Vote" method="post" class="review-vote-form">
+
+                                        <input type="hidden" name="reviewID" value="@review.ReviewID" />
+
+                                        <div class="review-vote-actions">
+
+                                            <button type="submit" name="voteValue" value="1" class="review-vote-button" aria-pressed="@(userVote == 1 ? "true" : "false")" disabled="@(!canVote)">
+                                                <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                                Helpful
+                                                <span class="review-helpful-count">@review.HelpfulCount</span>
+                                            </button>
+
+                                            <button type="submit" name="voteValue" value="-1" class="review-vote-button" aria-pressed="@(userVote == -1 ? "true" : "false")" disabled="@(!canVote)">
+                                                <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                                Not Helpful
+                                                <span class="review-not-helpful-count">@review.NotHelpfulCount</span>
+                                            </button>
+
+                                        </div>
+
+                                        @if (!canVote)
+                                        {
+                                            <p class="review-vote-status">Sign in to vote.</p>
+                                        }
+
+                                        <p class="review-vote-error" role="status"></p>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
                         </div>
                     </article>
                 }
@@ -382,4 +423,5 @@
 
 @section Scripts {
     <script src="~/js/RestaurantPhotoGallery.js" asp-append-version="true"></script>
+    <script src="~/js/ReviewVote.js" asp-append-version="true"></script>
 }

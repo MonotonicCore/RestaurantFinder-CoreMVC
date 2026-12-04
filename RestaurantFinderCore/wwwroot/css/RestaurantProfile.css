@@ -99,8 +99,6 @@
 }
 
 
-/* restaurant photo gallery */
-
 .photo-carousel {
     margin-top: 24px;
     min-height: 286px;
@@ -211,8 +209,23 @@
     font-size: 32px;
 }
 
+.photo-carousel-body[data-count="1"] .photo-carousel-item {
+    display: flex;
+    justify-content: center;
 
-/* restaurant info */
+    background-color: transparent;
+    height: 240px;
+}
+
+.photo-carousel-body[data-count="1"] .photo-carousel-item img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    border-radius: 18px;
+}
+
 
 .restaurant-details-card {
     margin-top: 24px;
@@ -314,8 +327,6 @@
     color: #666666;
 }
 
-
-/* customer reviews */
 
 .restaurant-reviews-section {
     margin-top: 34px;
@@ -423,13 +434,16 @@
 }
 
 .review-card-header {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
 
+    gap: 18px;
     margin-bottom: 20px;
+}
+
+.review-card-header .overall-score-card {
+    justify-self: end;
 }
 
 .reviewer-block {
@@ -453,6 +467,10 @@
     background-color: #f2f2f2;
     color: #353535;
     font-size: 22px;
+}
+
+.reviewer-meta {
+    min-width: 0;
 }
 
 .reviewer-meta h3 {
@@ -601,8 +619,6 @@
 }
 
 
-/* restaurant representative responses */
-
 .restaurant-response {
     margin-top: 0;
     padding: 18px 20px;
@@ -695,25 +711,212 @@
     background-color: #4a4a4a;
 }
 
-.photo-carousel-body[data-count="1"] .photo-carousel-item {
+
+.review-vote-summary {
     display: flex;
     justify-content: center;
+    align-items: center;
+
+    align-self: center;
+    justify-self: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+    padding: 10px 15px;
 
     background-color: transparent;
-    height: 240px;
+    color: #353535;
+
+    font-size: 14px;
 }
 
-.photo-carousel-body[data-count="1"] .photo-carousel-item img {
-    width: auto;
-    max-width: 100%;
-    height: 100%;
-    object-fit: contain;
+.review-vote-summary > span {
+    display: inline-flex;
+    align-items: center;
 
-    border-radius: 18px;
+    gap: 7px;
+
+    color: #353535;
+    white-space: nowrap;
 }
 
+.review-vote-summary > span + span {
+    padding-left: 16px;
+    border-left: 1px solid #cccccc;
+}
 
-/* responsive layout */
+.review-vote-summary i {
+    color: #353535;
+    font-size: 17px;
+}
+
+.review-vote-summary strong {
+    color: #353535;
+
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.review-vote-bar {
+    margin: 18px -25px -25px;
+
+    background-color: #353535;
+    color: white;
+
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+}
+
+.review-vote-toggle {
+    width: 100%;
+    min-height: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5px 15px;
+
+    background-color: transparent;
+    color: white;
+
+    border: none;
+
+    position: relative;
+    cursor: pointer;
+}
+
+.review-vote-toggle span {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.review-vote-toggle i {
+    font-size: 16px;
+    color: white;
+
+    transition: transform 0.25s ease;
+}
+
+.review-vote-bar.is-expanded .review-vote-toggle i {
+    transform: rotate(180deg);
+}
+
+.review-vote-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+
+    transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+}
+
+.review-vote-bar.is-expanded .review-vote-panel {
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+}
+
+.review-vote-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.review-vote-form {
+    padding: 4px 15px 18px;
+}
+
+.review-vote-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.review-vote-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    padding: 10px 20px;
+
+    background-color: #505050;
+    color: white;
+
+    border: none;
+    border-radius: 999px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.review-vote-button i,
+.review-vote-button span {
+    color: inherit;
+}
+
+.review-vote-button:hover:not(:disabled) {
+    background-color: #666666;
+}
+
+.review-vote-button[aria-pressed="true"],
+.review-vote-button[aria-pressed="true"]:hover:not(:disabled) {
+    background-color: white;
+    color: #353535;
+}
+
+.review-vote-button span {
+    font-weight: 600;
+}
+
+.review-vote-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.review-vote-form[aria-busy="true"] .review-vote-button {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.review-vote-toggle:focus-visible,
+.review-vote-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
+.review-vote-button[aria-pressed="true"]:focus-visible {
+    outline-color: #353535;
+}
+
+.review-vote-status,
+.review-vote-error {
+    margin: 10px 0 0;
+
+    color: #eeeeee;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.review-vote-error:empty {
+    display: none;
+}
+
 
 @media (max-width: 1000px) {
     .restaurant-details-grid {
@@ -776,17 +979,72 @@
     .photo-carousel-item {
         height: 190px;
     }
+
+    .review-card-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .review-vote-summary {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        justify-self: center;
+        align-self: center;
+
+        max-width: 100%;
+        padding: 10px 0;
+
+        font-size: 13px;
+    }
+
+    .review-vote-bar {
+        margin: 18px -22px -22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .review-card-header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .review-card-header .overall-score-card {
+        justify-self: start;
+    }
+
+    .review-vote-summary {
+        grid-row: auto;
+        justify-self: center;
+
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    .review-vote-summary > span + span {
+        padding-left: 10px;
+    }
 }
 
 @media (max-width: 380px) {
     .review-side {
         grid-template-columns: 1fr;
     }
+
+    .review-vote-summary > span + span {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .review-vote-button {
+        width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .photo-carousel-item img,
-    .photo-carousel-button {
+    .photo-carousel-button,
+    .review-vote-panel,
+    .review-vote-toggle i,
+    .review-vote-button {
         transition: none;
     }
 

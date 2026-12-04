@@ -17,17 +17,20 @@ namespace RestaurantFinderCore.Controllers
         private readonly IHttpClientFactory httpClientFactory;
         private readonly IConfiguration configuration;
         private readonly IWebHostEnvironment environment;
+        private readonly ReviewDB reviewDB;
 
         public RestaurantController(
             RestaurantDB restaurantDB,
             IHttpClientFactory httpClientFactory,
             IConfiguration configuration,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            ReviewDB reviewDB)
         {
             this.restaurantDB = restaurantDB;
             this.httpClientFactory = httpClientFactory;
             this.configuration = configuration;
             this.environment = environment;
+            this.reviewDB = reviewDB;
         }
 
         public async Task<IActionResult> Details(int id)
@@ -47,6 +50,18 @@ namespace RestaurantFinderCore.Controllers
 
             client.DefaultRequestHeaders.TryAddWithoutValidation("Cookie", Request.Headers["Cookie"].ToString());
 
+            Dictionary<int, int> userVotes = new Dictionary<int, int>();
+
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                if (int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int voterID))
+                {
+                    userVotes = reviewDB.GetUserVotes(id, voterID);
+                }
+            }
+
+            ViewData["UserVotes"] = userVotes;
+
             try
             {
                 string url = configuration["ReviewApiBaseUrl"] + $"api/reviews/{id}";
@@ -56,6 +71,27 @@ namespace RestaurantFinderCore.Controllers
             catch (HttpRequestException)
             {
                 ViewData["ReviewError"] = "Unable to load reviews.";
+            }
+
+            ViewData["CanReply"] = false;
+
+            if (User.IsInRole("Representative"))
+            {
+                string? userID = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (int.TryParse(userID, out int representativeID))
+                {
+                    List<Restaurant> ownedRestaurants = restaurantDB.GetRestaurantsByRepresentative(representativeID);
+
+                    foreach (Restaurant ownedRestaurant in ownedRestaurants)
+                    {
+                        if (ownedRestaurant.RestaurantID == id)
+                        {
+                            ViewData["CanReply"] = true;
+                            break;
+                        }
+                    }
+                }
             }
 
             return View(restaurant);
