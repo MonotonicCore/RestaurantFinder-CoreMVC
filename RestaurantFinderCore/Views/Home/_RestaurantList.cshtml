@@ -125,6 +125,18 @@
                         <span>Price</span>
                     </div>
 
+                    <div class="MetricCard">
+
+                        <i class="bi bi-lamp"></i>
+
+                        <strong>@(card.AtmosphereRating?.ToString("0.0") ?? "N/A")</strong>
+
+                        <div class="MetricBar" style="--rating-width: @((card.AtmosphereRating ?? 0) * 20)%;"></div>
+
+                        <span>Atmosphere</span>
+
+                    </div>
+
                 </div>
 
                 @if (!string.IsNullOrWhiteSpace(restaurant.Description))

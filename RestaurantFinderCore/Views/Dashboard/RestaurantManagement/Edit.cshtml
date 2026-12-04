@@ -1,0 +1,253 @@
+﻿@model RestaurantFinderCore.Models.RestaurantForm
+
+@{
+    ViewData["Title"] = "Edit Restaurant";
+
+    var cuisines = ViewData["Cuisines"] as List<string> ?? new List<string>();
+
+    int restaurantID = (int)ViewData["RestaurantID"]!;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/RestaurantManagement.css" asp-append-version="true" />
+}
+
+<div class="management-container">
+
+    <section class="management-banner">
+
+        <span>Restaurant Management</span>
+
+        <h1>Edit Restaurant</h1>
+
+        <p>Update your restaurant information and photos.</p>
+
+    </section>
+
+    <form asp-controller="RestaurantManagement" asp-action="Edit" asp-route-id="@restaurantID" method="post" enctype="multipart/form-data" class="management-form">
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <section class="management-card">
+
+            <h2>
+                <i class="bi bi-shop"></i>
+                Restaurant Information
+            </h2>
+
+            <div class="management-field">
+
+                <label asp-for="RestaurantName">Restaurant Name</label>
+
+                <input asp-for="RestaurantName" required />
+
+                <span asp-validation-for="RestaurantName"></span>
+
+            </div>
+
+            <div class="management-field">
+
+                <label asp-for="Address">Street Address</label>
+
+                <input asp-for="Address" required />
+
+                <span asp-validation-for="Address"></span>
+
+            </div>
+
+            <div class="management-row location-row">
+
+                <div class="management-field">
+
+                    <label asp-for="City">City</label>
+
+                    <input asp-for="City" required />
+
+                    <span asp-validation-for="City"></span>
+
+                </div>
+
+                <div class="management-field">
+
+                    <label asp-for="State">State</label>
+
+                    <input asp-for="State" maxlength="2" placeholder="PA" required />
+
+                    <span asp-validation-for="State"></span>
+
+                </div>
+
+                <div class="management-field">
+
+                    <label asp-for="ZipCode">Zip Code</label>
+
+                    <input asp-for="ZipCode" required />
+
+                    <span asp-validation-for="ZipCode"></span>
+
+                </div>
+
+            </div>
+
+            <div class="management-field">
+
+                <label asp-for="Cuisine">Cuisine</label>
+
+                <select asp-for="Cuisine" required>
+
+                    <option value="">Select Cuisine</option>
+
+                    @foreach (string cuisine in cuisines)
+                    {
+                        <option value="@cuisine">@cuisine</option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="Cuisine"></span>
+
+            </div>
+
+            <div class="management-field">
+
+                <label asp-for="Description">Description</label>
+
+                <textarea asp-for="Description" rows="5" required></textarea>
+
+                <span asp-validation-for="Description"></span>
+
+            </div>
+
+        </section>
+
+        <section class="management-card">
+
+            <h2>
+                <i class="bi bi-telephone"></i>
+                Contact Information
+            </h2>
+
+            <div class="management-row">
+
+                <div class="management-field">
+
+                    <label asp-for="Phone">Phone</label>
+
+                    <input asp-for="Phone" type="tel" />
+
+                    <span asp-validation-for="Phone"></span>
+
+                </div>
+
+                <div class="management-field">
+
+                    <label asp-for="OwnerName">Owner Name</label>
+
+                    <input asp-for="OwnerName" />
+
+                    <span asp-validation-for="OwnerName"></span>
+
+                </div>
+
+            </div>
+
+            <div class="management-row">
+
+                <div class="management-field">
+
+                    <label asp-for="WebsiteURL">Website</label>
+
+                    <input asp-for="WebsiteURL" placeholder="https://" />
+
+                    <span asp-validation-for="WebsiteURL"></span>
+
+                </div>
+
+                <div class="management-field">
+
+                    <label asp-for="SocialMediaURL">Social Media</label>
+
+                    <input asp-for="SocialMediaURL" placeholder="https://" />
+
+                    <span asp-validation-for="SocialMediaURL"></span>
+
+                </div>
+
+            </div>
+
+            <div class="management-field">
+
+                <label asp-for="Hours">Business Hours</label>
+
+                <input asp-for="Hours" placeholder="Mon-Sun 11AM-10PM" />
+
+                <span asp-validation-for="Hours"></span>
+
+            </div>
+
+        </section>
+
+        <section class="management-card">
+
+            <h2>
+                <i class="bi bi-images"></i>
+                Restaurant Photos
+            </h2>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ExistingImageURL))
+            {
+                <div class="existing-restaurant-photo">
+
+                    <label>Current Cover Photo</label>
+
+                    <img src="@Url.Content(Model.ExistingImageURL)" alt="@Model.RestaurantName" />
+
+                </div>
+            }
+            else
+            {
+                <p class="photo-upload-note">No restaurant photos available yet.</p>
+            }
+
+            <div class="management-field">
+
+                <label asp-for="Photos">Replace Photos</label>
+
+                <input asp-for="Photos" type="file" accept=".jpg,.jpeg,.png" multiple />
+
+                <small class="photo-upload-note">
+                    Upload up to 5 photos. The first photo will be used as the cover image.
+                </small>
+
+                <small class="photo-upload-note">
+                    Leave empty to keep your existing photos.
+                    Uploading new photos will replace your current gallery.
+                </small>
+
+                <span asp-validation-for="Photos"></span>
+
+            </div>
+
+        </section>
+
+        <div class="management-actions">
+
+            <a asp-controller="Dashboard" asp-action="Index" class="management-button management-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+
+            </a>
+
+            <button type="submit" class="management-button management-primary">
+
+                <i class="bi bi-check-circle"></i>
+                Save Changes
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

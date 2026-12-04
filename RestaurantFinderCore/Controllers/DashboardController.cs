@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantFinderCore.Data;
+using RestaurantFinderCore.Models;
 using System.Security.Claims;
 
 namespace RestaurantFinderCore.Controllers
@@ -15,19 +16,17 @@ namespace RestaurantFinderCore.Controllers
             this.restaurantDB = restaurantDB;
         }
 
-        //Migrated from Project 2 Dashboard.aspx.cs
         public IActionResult Index()
         {
+            List<Restaurant> restaurants = new List<Restaurant>();
+
             if (User.IsInRole("Representative") &&
-                int.TryParse(
-                    User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
-                    out int userID))
+                int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int userID))
             {
-                ViewData["RestaurantID"] =
-                    restaurantDB.GetRestaurantByRepresentative(userID);
+                restaurants = restaurantDB.GetRestaurantsByRepresentative(userID);
             }
 
-            return View();
+            return View(restaurants);
         }
     }
 }

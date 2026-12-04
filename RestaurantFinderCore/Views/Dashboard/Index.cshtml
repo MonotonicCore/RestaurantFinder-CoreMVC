@@ -1,11 +1,11 @@
-﻿@{
+﻿@model List<RestaurantFinderCore.Models.Restaurant>
+
+@{
     ViewData["Title"] = "Dashboard";
 }
 
 @section Styles {
-    <link rel="stylesheet"
-          href="~/css/Dashboard.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
 }
 
 <div class="dashboard-container">
@@ -25,9 +25,7 @@
 
             <p>View, edit and manage your restaurant reviews.</p>
 
-            <a asp-controller="MyReviews"
-               asp-action="Index"
-               class="btn btn-dark">
+            <a asp-controller="MyReviews" asp-action="Index" class="btn btn-dark">
                 My Reviews
             </a>
 
@@ -36,50 +34,101 @@
 
     @if (User.IsInRole("Representative"))
     {
-        <div class="dashboard-card">
+        <section class="representative-section">
 
-            <i class="bi bi-shop dashboard-icon"></i>
+            <div class="representative-header">
 
-            <h3>Restaurant Representative Dashboard</h3>
+                <div>
+                    <h2>My Restaurants</h2>
+                    <p>Manage your restaurants and customer reviews.</p>
+                </div>
 
-            <p>Manage your restaurant and customer reviews.</p>
+                <span class="restaurant-count">
+                    @Model.Count @(Model.Count == 1 ? "Restaurant" : "Restaurants")
+                </span>
 
-            @if (ViewData["RestaurantID"] is int restaurantID)
-            {
-                <a asp-controller="Restaurant"
-                   asp-action="Details"
-                   asp-route-id="@restaurantID"
-                   class="btn btn-dark">
-                    My Restaurant
+            </div>
+
+            <div class="managed-restaurant-list">
+
+                @foreach (var restaurant in Model)
+                {
+                    <div class="managed-restaurant-card">
+
+                        <div class="managed-restaurant-image">
+
+                            @if (!string.IsNullOrWhiteSpace(restaurant.ImageURL))
+                            {
+                                <img src="@Url.Content(restaurant.ImageURL)"
+                                     alt="@restaurant.RestaurantName"
+                                     onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+
+                                <i class="bi bi-shop" hidden></i>
+                            }
+                            else
+                            {
+                                <i class="bi bi-shop"></i>
+                            }
+
+                        </div>
+
+                        <div class="managed-restaurant-content">
+
+                            <h3>@restaurant.RestaurantName</h3>
+
+                            <p>
+                                <i class="bi bi-geo-alt"></i>
+                                @restaurant.City, @restaurant.State
+                            </p>
+
+                            <p>@restaurant.Address</p>
+
+                            <div class="managed-restaurant-actions">
+
+                                <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID"
+                                   class="btn btn-dark">
+                                    View Profile
+                                </a>
+
+                                <a asp-controller="RestaurantManagement" asp-action="Edit" asp-route-id="@restaurant.RestaurantID"
+                                   class="btn btn-outline-dark">
+                                    Edit Restaurant
+                                </a>
+
+                                <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@restaurant.RestaurantID" asp-fragment="reviews"
+                                   class="btn btn-outline-dark">
+                                    Reviews
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+                <a asp-controller="RestaurantManagement" asp-action="Create" class="add-restaurant-card">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    <h3>Add Restaurant</h3>
+
+                    <p>Register and manage a new restaurant.</p>
+
                 </a>
 
-                <a asp-controller="Restaurant"
-                   asp-action="Details"
-                   asp-route-id="@restaurantID"
-                   asp-fragment="reviews"
-                   class="btn btn-outline-dark">
-                    Restaurant Reviews
-                </a>
-            }
-            else
-            {
-                <p>You have no restaurant assigned.</p>
-            }
+            </div>
 
-        </div>
+        </section>
     }
 
     <div class="dashboard-bottom">
 
-        <a asp-controller="Home"
-           asp-action="MainPage"
-           class="btn btn-outline-dark">
+        <a asp-controller="Home" asp-action="MainPage" class="btn btn-outline-dark">
             Browse Restaurants
         </a>
 
-        <form asp-controller="Authentication"
-              asp-action="Logout"
-              method="post">
+        <form asp-controller="Authentication" asp-action="Logout" method="post">
 
             <button type="submit" class="btn btn-dark">
                 Logout

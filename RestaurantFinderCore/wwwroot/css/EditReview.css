@@ -57,6 +57,8 @@
     background-color: #454545;
 
     transform: rotate(45deg);
+
+    pointer-events: none;
 }
 
 .EditReviewHeader::before {
@@ -79,8 +81,10 @@
     padding: 40px;
 
     background-color: white;
+    color: #353535;
 
     border-radius: 20px;
+
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
@@ -119,6 +123,7 @@
 
 .ReviewField label i {
     font-size: 16px;
+    color: #353535;
 }
 
 .ReviewField input,
@@ -134,11 +139,19 @@
 
     outline: none;
 
-    transition: border-color 0.3s;
+    font-size: 15px;
+
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.ReviewField input:hover,
+.ReviewField select:hover {
+    background-color: #f5f5f5;
 }
 
 .ReviewField input:focus,
 .ReviewField select:focus {
+    background-color: #f5f5f5;
     border-bottom-color: #353535;
 }
 
@@ -153,40 +166,69 @@
     justify-content: space-between;
     align-items: center;
 
-    gap: 15px;
-    padding: 20px;
+    gap: 20px;
+    padding: 25px;
 
-    background-color: #eeeeee;
+    background-color: #353535;
+    color: white;
 
-    border-radius: 12px;
+    border-radius: 15px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-.OverallRatingField label {
+.OverallRatingLabel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.OverallRatingLabel > span {
     display: flex;
     align-items: center;
 
-    gap: 10px;
+    gap: 12px;
 
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.OverallRatingLabel > span i {
+    font-size: 24px;
+}
+
+.OverallRatingLabel small {
+    color: #cccccc;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.OverallRatingResult {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.OverallRatingResult strong {
+    color: white;
+
+    font-size: 26px;
     font-weight: 600;
-    color: #353535;
 }
 
-.OverallRatingField label i {
-    font-size: 22px;
-}
+#CalculatedStars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.OverallRatingField select {
-    padding: 10px 15px;
+    gap: 5px;
 
-    background-color: white;
-    color: #353535;
-
-    border: none;
-    border-radius: 8px;
-
-    outline: none;
-
-    cursor: pointer;
+    color: white;
+    font-size: 16px;
 }
 
 .RatingFields {
@@ -194,6 +236,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 25px;
+    margin-top: 10px;
 }
 
 .RatingFields select {
@@ -208,22 +251,27 @@
 
 .ReviewContent textarea {
     width: 100%;
-    min-height: 150px;
+    min-height: 180px;
 
     padding: 20px;
 
     border: none;
-    border-radius: 12px;
+    border-radius: 15px;
 
     background-color: #f5f5f5;
     color: #353535;
 
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.8;
 
     outline: none;
     resize: vertical;
 
     transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.ReviewContent textarea:hover {
+    background-color: #eeeeee;
 }
 
 .ReviewContent textarea:focus {
@@ -233,7 +281,24 @@
 }
 
 .ReviewContent textarea::placeholder {
-    color: #999999;
+    color: #888888;
+}
+
+.ReviewTextInformation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: -10px;
+}
+
+.CharacterLimit {
+    margin-left: auto;
+
+    color: #777777;
+    font-size: 12px;
 }
 
 .ReviewActions {
@@ -289,14 +354,17 @@
     transform: translateY(-2px);
 }
 
+.EditReviewForm input:focus-visible,
 .EditReviewForm select:focus-visible,
+.EditReviewForm textarea:focus-visible,
 .ReviewActions a:focus-visible,
 .ReviewActions button:focus-visible {
     outline: 2px solid #808080;
     outline-offset: 4px;
 }
 
-.ReviewValidation.validation-summary-valid {
+.ReviewValidation.validation-summary-valid,
+.FieldValidation.field-validation-valid {
     display: none;
 }
 
@@ -315,6 +383,19 @@
 .ReviewValidation ul {
     margin: 0;
     padding-left: 20px;
+}
+
+.FieldValidation.field-validation-error {
+    color: #353535;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.EditReviewForm .input-validation-error {
+    box-shadow: 0 0 0 2px #808080;
 }
 
 @media (max-width: 760px) {
@@ -337,6 +418,10 @@
 
         gap: 25px;
     }
+
+    .OverallRatingField {
+        padding: 20px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -346,9 +431,19 @@
         gap: 20px;
     }
 
+    .EditReviewForm {
+        padding: 20px;
+    }
+
     .OverallRatingField {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .OverallRatingLabel {
+        align-items: center;
     }
 
     .ReviewActions {

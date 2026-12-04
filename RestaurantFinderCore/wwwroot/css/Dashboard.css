@@ -13,6 +13,8 @@
     gap: 30px;
 }
 
+/* Welcome Banner */
+
 .dashboard-welcome {
     padding: 45px;
 
@@ -35,6 +37,8 @@
 
     position: relative;
     z-index: 1;
+
+    overflow-wrap: anywhere;
 }
 
 .dashboard-welcome p {
@@ -72,6 +76,8 @@
 
     background-color: #505050;
 }
+
+/* Dashboard Cards */
 
 .dashboard-card {
     display: flex;
@@ -141,6 +147,8 @@
     color: #cccccc;
 }
 
+/* Dashboard Buttons */
+
 .dashboard-container .btn {
     padding: 12px 30px;
 
@@ -186,6 +194,277 @@
     transform: translateY(-2px);
 }
 
+/* Restaurant Management */
+
+.representative-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.representative-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    padding: 0 5px;
+}
+
+.representative-header h2 {
+    font-size: 28px;
+    font-weight: 500;
+
+    color: #353535;
+
+    margin: 0 0 10px;
+}
+
+.representative-header p {
+    color: #666666;
+
+    margin: 0;
+}
+
+.restaurant-count {
+    padding: 10px 20px;
+
+    background-color: #353535;
+    color: white;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+}
+
+.managed-restaurant-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.managed-restaurant-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: white;
+    color: #353535;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.managed-restaurant-card:hover {
+    transform: translateY(-5px);
+
+    background-color: #353535;
+    color: white;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.managed-restaurant-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 200px;
+
+    margin: 15px 15px 0;
+
+    background-color: #eeeeee;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+.managed-restaurant-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.4s;
+}
+
+.managed-restaurant-image [hidden] {
+    display: none;
+}
+
+.managed-restaurant-image i {
+    font-size: 45px;
+    color: #666666;
+}
+
+.managed-restaurant-card:hover .managed-restaurant-image img {
+    transform: scale(1.04);
+}
+
+.managed-restaurant-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: 12px;
+    padding: 25px;
+}
+
+.managed-restaurant-content h3 {
+    font-size: 24px;
+    font-weight: 500;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.managed-restaurant-content p {
+    font-size: 14px;
+    color: #666666;
+
+    margin: 0;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s;
+}
+
+.managed-restaurant-card:hover .managed-restaurant-content p {
+    color: #cccccc;
+}
+
+.managed-restaurant-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.managed-restaurant-actions .btn {
+    padding: 10px 18px;
+
+    font-size: 13px;
+}
+
+.managed-restaurant-card:hover .btn-dark {
+    background-color: white;
+    color: #353535;
+}
+
+.managed-restaurant-card:hover .btn-outline-dark {
+    background-color: #505050;
+    color: white;
+}
+
+.managed-restaurant-card:hover .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Add Restaurant Card */
+
+.add-restaurant-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    padding: 35px;
+
+    min-height: 350px;
+
+    background-color: white;
+    color: #353535;
+
+    border-radius: 20px;
+
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.add-restaurant-card i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    background-color: #eeeeee;
+    color: #353535;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.add-restaurant-card h3 {
+    font-size: 24px;
+    font-weight: 500;
+
+    margin: 0;
+}
+
+.add-restaurant-card p {
+    color: #666666;
+
+    margin: 0;
+
+    font-size: 14px;
+
+    transition: color 0.3s;
+}
+
+.add-restaurant-card:hover {
+    transform: translateY(-5px);
+
+    background-color: #353535;
+    color: white;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.add-restaurant-card:hover i {
+    background-color: #505050;
+    color: white;
+}
+
+.add-restaurant-card:hover p {
+    color: #cccccc;
+}
+
+.add-restaurant-card:only-child {
+    grid-column: 1 / -1;
+
+    min-height: 250px;
+}
+
+/* Dashboard Bottom */
+
 .dashboard-bottom {
     display: flex;
     justify-content: space-between;
@@ -211,6 +490,8 @@
     color: white;
 }
 
+/* Responsive Layout */
+
 @media (max-width: 760px) {
     .dashboard-container {
         margin: 30px auto;
@@ -224,7 +505,6 @@
 
     .dashboard-welcome h1 {
         font-size: 28px;
-        overflow-wrap: anywhere;
     }
 
     .dashboard-card {
@@ -234,6 +514,30 @@
     .dashboard-card h3 {
         font-size: 22px;
     }
+
+    .representative-header h2 {
+        font-size: 24px;
+    }
+
+    .managed-restaurant-list {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .managed-restaurant-content {
+        padding: 20px;
+    }
+
+    .managed-restaurant-actions .btn {
+        flex: 1 1 auto;
+
+        text-align: center;
+    }
+
+    .add-restaurant-card {
+        min-height: 240px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -242,7 +546,11 @@
     }
 
     .dashboard-card:hover,
-    .dashboard-card:hover .btn:hover {
+    .dashboard-card:hover .btn:hover,
+    .managed-restaurant-card:hover,
+    .managed-restaurant-card:hover .btn:hover,
+    .managed-restaurant-card:hover .managed-restaurant-image img,
+    .add-restaurant-card:hover {
         transform: none;
     }
 }

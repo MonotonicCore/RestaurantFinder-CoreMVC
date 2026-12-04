@@ -14,20 +14,21 @@ namespace RestaurantFinderCore.Data
             this.db = db;
         }
 
-        //Migrated from Project 2 ReviewDB.GetReviews()
         public List<Review> GetReviews(int restaurantID)
         {
-            SqlCommand cmd = new SqlCommand(
-                "sp_ReviewGetByRestaurant");
-
+            using SqlCommand cmd = new SqlCommand("sp_ReviewGetByRestaurant");
             cmd.CommandType = CommandType.StoredProcedure;
 
-            cmd.Parameters.AddWithValue(
-                "@RestaurantID", restaurantID);
+            cmd.Parameters.AddWithValue("@RestaurantID", restaurantID);
 
             DataSet ds = db.GetDataSet(cmd);
 
             List<Review> reviews = new List<Review>();
+
+            if (ds.Tables.Count == 0)
+            {
+                return reviews;
+            }
 
             foreach (DataRow row in ds.Tables[0].Rows)
             {
@@ -39,50 +40,27 @@ namespace RestaurantFinderCore.Data
                 review.ReviewText = row["ReviewText"].ToString() ?? "";
                 review.ReviewDate = Convert.ToDateTime(row["ReviewDate"]);
 
-                review.OverallRating = Convert.ToInt32(row["OverallRating"]);
-                review.FoodRating = Convert.ToInt32(row["FoodRating"]);
-                review.ServiceRating = Convert.ToInt32(row["ServiceRating"]);
-                review.PriceRating = Convert.ToInt32(row["PriceRating"]);
+                if (row.Table.Columns.Contains("VisitDate") && row["VisitDate"] != DBNull.Value)
+                {
+                    review.VisitDate = Convert.ToDateTime(row["VisitDate"]);
+                }
+
+                ReadRatings(review, row);
 
                 review.HelpfulCount = Convert.ToInt32(row["HelpfulCount"]);
                 review.NotHelpfulCount = Convert.ToInt32(row["NotHelpfulCount"]);
                 review.ResponseText = row["ResponseText"].ToString() ?? "";
-
-                review.ResponseDate = row["ResponseDate"] == DBNull.Value
-                    ? null
-                    : Convert.ToDateTime(row["ResponseDate"]);
+                review.ResponseDate = row["ResponseDate"] == DBNull.Value ? null : Convert.ToDateTime(row["ResponseDate"]);
 
                 reviews.Add(review);
             }
 
             return reviews;
         }
-        //Migrated from Project 2 ReviewDB.AddReview()
-        public int AddReview(Review review)
-        {
-            SqlCommand cmd = new SqlCommand("sp_ReviewAdd");
 
-            cmd.CommandType = CommandType.StoredProcedure;
-
-            cmd.Parameters.AddWithValue("@RestaurantID", review.RestaurantID);
-            cmd.Parameters.AddWithValue("@UserID", review.UserID);
-            cmd.Parameters.AddWithValue("@ReviewerName", review.ReviewerName);
-            cmd.Parameters.AddWithValue("@VisitDate", review.VisitDate);
-            cmd.Parameters.AddWithValue("@ReviewText", review.ReviewText);
-            cmd.Parameters.AddWithValue("@OverallRating", review.OverallRating);
-            cmd.Parameters.AddWithValue("@FoodRating", review.FoodRating);
-            cmd.Parameters.AddWithValue("@ServiceRating", review.ServiceRating);
-            cmd.Parameters.AddWithValue("@AtmosphereRating", review.AtmosphereRating);
-            cmd.Parameters.AddWithValue("@PriceRating", review.PriceRating);
-
-            DataSet ds = db.GetDataSet(cmd);
-
-            return Convert.ToInt32(ds.Tables[0].Rows[0]["ReviewID"]);
-        }
-        //Migrated from Project 2 ReviewDB.GetUserReviews()
         public List<Review> GetUserReviews(int userID)
         {
-            SqlCommand cmd = new SqlCommand("sp_ReviewGetByUser");
+            using SqlCommand cmd = new SqlCommand("sp_ReviewGetByUser");
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.AddWithValue("@UserID", userID);
@@ -91,6 +69,11 @@ namespace RestaurantFinderCore.Data
 
             List<Review> reviews = new List<Review>();
 
+            if (ds.Tables.Count == 0)
+            {
+                return reviews;
+            }
+
             foreach (DataRow row in ds.Tables[0].Rows)
             {
                 Review review = new Review();
@@ -98,13 +81,13 @@ namespace RestaurantFinderCore.Data
                 review.ReviewID = Convert.ToInt32(row["ReviewID"]);
                 review.RestaurantName = row["RestaurantName"].ToString() ?? "";
                 review.ReviewText = row["ReviewText"].ToString() ?? "";
-                review.VisitDate = Convert.ToDateTime(row["VisitDate"]);
 
-                review.OverallRating = Convert.ToInt32(row["OverallRating"]);
-                review.FoodRating = Convert.ToInt32(row["FoodRating"]);
-                review.ServiceRating = Convert.ToInt32(row["ServiceRating"]);
-                review.AtmosphereRating = Convert.ToInt32(row["AtmosphereRating"]);
-                review.PriceRating = Convert.ToInt32(row["PriceRating"]);
+                if (row["VisitDate"] != DBNull.Value)
+                {
+                    review.VisitDate = Convert.ToDateTime(row["VisitDate"]);
+                }
+
+                ReadRatings(review, row);
 
                 reviews.Add(review);
             }
@@ -112,10 +95,9 @@ namespace RestaurantFinderCore.Data
             return reviews;
         }
 
-        //Migrated from Project 2 ReviewDB.GetReview()
         public EditReviewForm? GetReview(int reviewID, int userID)
         {
-            SqlCommand cmd = new SqlCommand("sp_ReviewGetOne");
+            using SqlCommand cmd = new SqlCommand("sp_ReviewGetOne");
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.AddWithValue("@ReviewID", reviewID);
@@ -123,47 +105,64 @@ namespace RestaurantFinderCore.Data
 
             DataSet ds = db.GetDataSet(cmd);
 
-            if (ds.Tables[0].Rows.Count == 0)
+            if (ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+            {
                 return null;
+            }
 
             DataRow row = ds.Tables[0].Rows[0];
 
-            return new EditReviewForm
+            EditReviewForm review = new EditReviewForm
             {
                 ReviewID = reviewID,
-                VisitDate = Convert.ToDateTime(row["VisitDate"]),
+                VisitDate = row["VisitDate"] == DBNull.Value ? null : Convert.ToDateTime(row["VisitDate"]),
                 ReviewText = row["ReviewText"].ToString() ?? "",
-                OverallRating = Convert.ToInt32(row["OverallRating"]),
                 FoodRating = Convert.ToInt32(row["FoodRating"]),
                 ServiceRating = Convert.ToInt32(row["ServiceRating"]),
-                AtmosphereRating = Convert.ToInt32(row["AtmosphereRating"]),
+                AtmosphereRating = ReadAtmosphereRating(row),
                 PriceRating = Convert.ToInt32(row["PriceRating"])
             };
+
+            return review;
         }
 
-        //Migrated from Project 2 ReviewDB.UpdateReview()
+        public int AddReview(Review review)
+        {
+            using SqlCommand cmd = new SqlCommand("sp_ReviewAdd");
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@RestaurantID", review.RestaurantID);
+            cmd.Parameters.AddWithValue("@UserID", review.UserID);
+            cmd.Parameters.AddWithValue("@ReviewerName", review.ReviewerName);
+
+            AddReviewParameters(cmd, review);
+
+            DataSet ds = db.GetDataSet(cmd);
+
+            if (ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+            {
+                throw new InvalidOperationException("The database did not return a review ID.");
+            }
+
+            return Convert.ToInt32(ds.Tables[0].Rows[0]["ReviewID"]);
+        }
+
         public int UpdateReview(Review review)
         {
-            SqlCommand cmd = new SqlCommand("sp_ReviewUpdate");
+            using SqlCommand cmd = new SqlCommand("sp_ReviewUpdate");
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.AddWithValue("@ReviewID", review.ReviewID);
             cmd.Parameters.AddWithValue("@UserID", review.UserID);
-            cmd.Parameters.AddWithValue("@VisitDate", review.VisitDate);
-            cmd.Parameters.AddWithValue("@ReviewText", review.ReviewText);
-            cmd.Parameters.AddWithValue("@OverallRating", review.OverallRating);
-            cmd.Parameters.AddWithValue("@FoodRating", review.FoodRating);
-            cmd.Parameters.AddWithValue("@ServiceRating", review.ServiceRating);
-            cmd.Parameters.AddWithValue("@AtmosphereRating", review.AtmosphereRating);
-            cmd.Parameters.AddWithValue("@PriceRating", review.PriceRating);
+
+            AddReviewParameters(cmd, review);
 
             return db.DoUpdate(cmd);
         }
 
-        //Migrated from Project 2 ReviewDB.DeleteReview()
         public int DeleteReview(int reviewID, int userID)
         {
-            SqlCommand cmd = new SqlCommand("sp_ReviewDelete");
+            using SqlCommand cmd = new SqlCommand("sp_ReviewDelete");
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.AddWithValue("@ReviewID", reviewID);
@@ -171,11 +170,10 @@ namespace RestaurantFinderCore.Data
 
             return db.DoUpdate(cmd);
         }
-        //Migrated from Project 2 ReviewDB.AddResponse()
+
         public int AddResponse(int reviewID, int representativeID, string responseText)
         {
-            SqlCommand cmd = new SqlCommand("sp_ReviewResponseAdd");
-
+            using SqlCommand cmd = new SqlCommand("sp_ReviewResponseAdd");
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.AddWithValue("@ReviewID", reviewID);
@@ -183,6 +181,42 @@ namespace RestaurantFinderCore.Data
             cmd.Parameters.AddWithValue("@ResponseText", responseText);
 
             return db.DoUpdate(cmd);
+        }
+
+        private static void ReadRatings(Review review, DataRow row)
+        {
+            review.OverallRating = Convert.ToDecimal(row["OverallRating"]);
+            review.FoodRating = Convert.ToInt32(row["FoodRating"]);
+            review.ServiceRating = Convert.ToInt32(row["ServiceRating"]);
+            review.AtmosphereRating = ReadAtmosphereRating(row);
+            review.PriceRating = Convert.ToInt32(row["PriceRating"]);
+        }
+
+        private static int ReadAtmosphereRating(DataRow row)
+        {
+            if (row["AtmosphereRating"] == DBNull.Value)
+            {
+                return 0;
+            }
+
+            return Convert.ToInt32(row["AtmosphereRating"]);
+        }
+
+        private static void AddReviewParameters(SqlCommand cmd, Review review)
+        {
+            cmd.Parameters.Add("@VisitDate", SqlDbType.DateTime).Value = review.VisitDate;
+            cmd.Parameters.Add("@ReviewText", SqlDbType.NVarChar, 2000).Value = review.ReviewText;
+
+            SqlParameter overallRating = cmd.Parameters.Add("@OverallRating", SqlDbType.Decimal);
+
+            overallRating.Precision = 2;
+            overallRating.Scale = 1;
+            overallRating.Value = review.OverallRating;
+
+            cmd.Parameters.Add("@FoodRating", SqlDbType.Int).Value = review.FoodRating;
+            cmd.Parameters.Add("@ServiceRating", SqlDbType.Int).Value = review.ServiceRating;
+            cmd.Parameters.Add("@AtmosphereRating", SqlDbType.Int).Value = review.AtmosphereRating;
+            cmd.Parameters.Add("@PriceRating", SqlDbType.Int).Value = review.PriceRating;
         }
     }
 }

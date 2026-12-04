@@ -21,7 +21,7 @@
 
         <input asp-for="ReviewID" type="hidden" />
 
-        <div asp-validation-summary="All" class="ReviewValidation"></div>
+        <div asp-validation-summary="ModelOnly" class="ReviewValidation"></div>
 
         <section class="VisitInformation">
 
@@ -36,6 +36,8 @@
 
                 <input asp-for="VisitDate" type="date" />
 
+                <span asp-validation-for="VisitDate" class="FieldValidation"></span>
+
             </div>
 
         </section>
@@ -46,17 +48,24 @@
 
             <div class="OverallRatingField">
 
-                <label asp-for="OverallRating">
-                    <i class="bi bi-star"></i>
-                    Overall Rating
-                </label>
+                <div class="OverallRatingLabel">
 
-                <select asp-for="OverallRating">
-                    @for (int i = 1; i <= 5; i++)
-                    {
-                        <option value="@i">@i Stars</option>
-                    }
-                </select>
+                    <span>
+                        <i class="bi bi-star"></i>
+                        Overall Rating
+                    </span>
+
+                    <small>Automatically calculated</small>
+
+                </div>
+
+                <div class="OverallRatingResult">
+
+                    <strong id="CalculatedRating" aria-live="polite">@(Model.AtmosphereRating == 0 ? "N/A" : $"{Model.OverallRating:0.0} / 5")</strong>
+
+                    <div id="CalculatedStars" aria-hidden="true"></div>
+
+                </div>
 
             </div>
 
@@ -69,12 +78,14 @@
                         Food Quality
                     </label>
 
-                    <select asp-for="FoodRating">
+                    <select asp-for="FoodRating" required>
                         @for (int i = 1; i <= 5; i++)
                         {
-                            <option value="@i">@i Stars</option>
+                            <option value="@i">@i @(i == 1 ? "Star" : "Stars")</option>
                         }
                     </select>
+
+                    <span asp-validation-for="FoodRating" class="FieldValidation"></span>
 
                 </div>
 
@@ -85,12 +96,14 @@
                         Service
                     </label>
 
-                    <select asp-for="ServiceRating">
+                    <select asp-for="ServiceRating" required>
                         @for (int i = 1; i <= 5; i++)
                         {
-                            <option value="@i">@i Stars</option>
+                            <option value="@i">@i @(i == 1 ? "Star" : "Stars")</option>
                         }
                     </select>
+
+                    <span asp-validation-for="ServiceRating" class="FieldValidation"></span>
 
                 </div>
 
@@ -101,12 +114,18 @@
                         Atmosphere
                     </label>
 
-                    <select asp-for="AtmosphereRating">
+                    <select asp-for="AtmosphereRating" required>
+
+                        <option value="">Select Atmosphere Rating</option>
+
                         @for (int i = 1; i <= 5; i++)
                         {
-                            <option value="@i">@i Stars</option>
+                            <option value="@i">@i @(i == 1 ? "Star" : "Stars")</option>
                         }
+
                     </select>
+
+                    <span asp-validation-for="AtmosphereRating" class="FieldValidation"></span>
 
                 </div>
 
@@ -117,12 +136,14 @@
                         Price Level
                     </label>
 
-                    <select asp-for="PriceRating">
+                    <select asp-for="PriceRating" required>
                         @for (int i = 1; i <= 5; i++)
                         {
                             <option value="@i">@(new string('$', i))</option>
                         }
                     </select>
+
+                    <span asp-validation-for="PriceRating" class="FieldValidation"></span>
 
                 </div>
 
@@ -134,10 +155,17 @@
 
             <h2>Your Review</h2>
 
-            <textarea asp-for="ReviewText"
-                      rows="5"
-                      aria-label="Your Review"
-                      placeholder="Share your dining experience..."></textarea>
+            <textarea asp-for="ReviewText" rows="5" maxlength="2000" aria-label="Your Review" placeholder="Share your dining experience..."></textarea>
+
+            <div class="ReviewTextInformation">
+
+                <span asp-validation-for="ReviewText" class="FieldValidation"></span>
+
+                <span class="CharacterLimit">
+                    Maximum 2,000 characters
+                </span>
+
+            </div>
 
         </section>
 
@@ -157,3 +185,7 @@
     </form>
 
 </div>
+
+@section Scripts {
+    <script src="~/js/ReviewRating.js" asp-append-version="true"></script>
+}

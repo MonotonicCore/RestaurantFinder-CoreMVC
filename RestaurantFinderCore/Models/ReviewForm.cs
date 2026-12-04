@@ -11,8 +11,13 @@ namespace RestaurantFinderCore.Models
         [StringLength(2000)]
         public string ReviewText { get; set; } = "";
 
-        [Range(1, 5)]
-        public int OverallRating { get; set; } = 5;
+        public decimal OverallRating
+        {
+            get
+            {
+                return Math.Round((FoodRating + ServiceRating + AtmosphereRating) / 3.0m, 1);
+            }
+        }
 
         [Range(1, 5)]
         public int FoodRating { get; set; } = 5;
