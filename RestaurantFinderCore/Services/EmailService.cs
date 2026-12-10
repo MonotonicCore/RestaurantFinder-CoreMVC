@@ -1,4 +1,5 @@
-﻿using System.Net.Mail;
+﻿using System.Net;
+using System.Net.Mail;
 
 namespace RestaurantFinderCore.Services
 {
@@ -17,17 +18,24 @@ namespace RestaurantFinderCore.Services
         {
             using MailMessage message = new MailMessage();
 
-            message.From = new MailAddress(
-                configuration["Email:From"]!);
+            message.From = new MailAddress(configuration["Email:From"]!);
 
             message.To.Add(recipientEmail);
             message.Subject = subject;
             message.Body = body;
-
             using SmtpClient client = new SmtpClient(
-                "smtp.temple.edu", 25);
+                configuration["Email:Host"]!,
+                configuration.GetValue<int>("Email:Port", 587));
 
+            client.EnableSsl = configuration.GetValue<bool>("Email:EnableSsl", true);
             client.DeliveryMethod = SmtpDeliveryMethod.Network;
+
+            if (!string.IsNullOrWhiteSpace(configuration["Email:Username"]))
+            {
+                client.Credentials = new NetworkCredential(
+                    configuration["Email:Username"],
+                    configuration["Email:Password"]);
+            }
 
             await client.SendMailAsync(message);
         }

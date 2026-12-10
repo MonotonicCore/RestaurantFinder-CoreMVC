@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 
-//using System.Data.SqlClient;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
@@ -9,24 +8,12 @@ namespace RestaurantFinderCore.Helpers
 {
     public class DBConnect
     {
-        // constructor already retrieves the connection string from configuration, this was kept incase we lose it
-        // !!! so remove this when project is done ( credentials are stored in User Secrets. )
-
-        // Main Connection String - used for the published web application and project submissions.
-        String SqlConnectString = "server=127.0.0.1,5555;Database=YOUR_DATABASE_HERE;User id=YOUR_USERNAME_HERE;Password=YOUR_PASSWORD_HERE; TrustServerCertificate=true";
-
-        // Home Connection String - used for working from home using SSH Tunneling.
 
 
         SqlConnection myConnectionSql;
         SqlCommand objCmd;
         SqlDataReader objDataReader;
         DataSet ds;
-
-        //public DBConnect()
-        //{
-        //    myConnectionSql = new SqlConnection(SqlConnectString);
-        //}
 
         public DBConnect(IConfiguration configuration)
         {
